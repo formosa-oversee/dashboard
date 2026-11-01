@@ -127,7 +127,7 @@ export default function About({ stats }) {
           <UnorderedList spacing={2} color="gray.700" fontSize="lg" lineHeight={1.8}>
             <ListItem><b>各國政府的裁罰與通報：</b>中國大陸各地生態環境部門的處罰決定、企業環境信息依法披露系統與生態環境部通報；越南省級處分決定；南韓環境資訊公開系統；印尼 PROPER 評等。</ListItem>
             <ListItem><b>美國 EPA ECHO：</b>水污染、空氣污染、有害廢棄物違規與聯邦執法案件。</ListItem>
-            <ListItem><b>Violation Tracker（Good Jobs First）：</b>美國與歐盟、南韓、香港等地的執法與罰款紀錄，經書信同意非營利使用。</ListItem>
+            <ListItem><b>Violation Tracker（Good Jobs First）：</b>美國與歐盟、南韓、香港等地的執法與罰款紀錄，經同意非營利使用。</ListItem>
             <ListItem><b>法院判決、公司文件與媒體：</b>判決書、企業自己揭露的永續報告書與申報資料，以及互相獨立的媒體報導。</ListItem>
           </UnorderedList>
           <Text color="gray.500" fontSize="sm" mt={4}>

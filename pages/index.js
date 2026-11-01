@@ -35,7 +35,7 @@ const StatItem = ({ value, label }) => (
 const SOURCES = [
   { title: '美國 EPA ECHO', body: '台灣上市公司美國廠區的水污染、空氣污染、有害廢棄物違規與聯邦執法案件。' },
   { title: '各國政府的裁罰公告', body: '中國大陸各地生態環境部門的處罰決定、企業環境信息依法披露系統與生態環境部通報；越南省級處分決定；南韓環境資訊公開系統；印尼 PROPER 評等。' },
-  { title: 'Violation Tracker', body: 'Good Jobs First 整理的美國與歐盟、南韓、香港等地的執法與罰款紀錄，經書信同意非營利使用。' },
+  { title: 'Violation Tracker', body: 'Good Jobs First 整理的美國與歐盟、南韓、香港等地的執法與罰款紀錄，經同意非營利使用。' },
   { title: '法院、公司文件與媒體', body: '判決書、企業自己揭露的永續報告書與申報資料，以及至少兩家互相獨立的媒體報導。' },
 ];
 

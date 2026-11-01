@@ -8,11 +8,12 @@ import {
 } from '@chakra-ui/react';
 import { FaExternalLinkAlt, FaCalendarAlt, FaNewspaper, FaBuilding, FaChevronRight, FaFilter, FaChevronDown, FaCheck, FaMapMarkerAlt, FaArchive } from 'react-icons/fa';
 import { getCompanyData, getAllCompanyIds } from '../../lib/gcs-api-server';
-import { OFFENSE_CATEGORIES, VT_SNAPSHOT_NOTE, offenseInfo, authorityLabel, formatUSD } from '../../lib/enforcement';
+import { OFFENSE_CATEGORIES, offenseInfo, authorityLabel, formatUSD } from '../../lib/enforcement';
 import { ECHO_PROGRAMS, ECHO_PROGRAMS_NOTE, RECORD_KINDS, programInfo } from '../../lib/echo-programs';
 import Layout from '../../components/Layout';
 import { CompanyReports, EventReportLinks } from '../../components/report/CompanyReports';
 import Link from 'next/link';
+import EnforcementSource from '../../components/EnforcementSource';
 import { EVENT_TYPES, EVENT_STATUSES, eventPeriod } from '../../lib/news-labels';
 
 const FacilityCard = ({ facility, companyId }) => {
@@ -214,11 +215,11 @@ const EnforcementPanel = ({ records }) => {
     <VStack align="stretch" spacing={4}>
       <Text fontSize="sm" color="gray.600">
         美國聯邦與州政府，以及歐盟、南韓、香港等其他國家主管機關，對這家公司和依持股歸屬到它的子公司、關聯企業的執法與罰款紀錄。
-        資料來自 Good Jobs First 整理的 Violation Tracker 與 Violation Tracker Global（{records[0].snapshotDate} 快照），{VT_SNAPSHOT_NOTE}。
         只收錄有罰款或和解金額的案件，沒有紀錄不代表沒有違規；台灣母公司取得控制以前的罰款不列入。
       </Text>
+      <EnforcementSource snapshotDate={records[0].snapshotDate} />
       <Text fontSize="sm" color="gray.600">
-        在 Violation Tracker 查看：
+        查看來源紀錄：
         {parents.map(([url, name], i) => (
           <span key={url}>
             {i > 0 && '、'}
@@ -237,7 +238,7 @@ const EnforcementPanel = ({ records }) => {
       </HStack>
       <Text fontWeight="semibold">
         {filtered.length} 筆，罰款合計 {formatUSD(total)}
-        {dupCount > 0 && <Text as="span" fontWeight="normal" fontSize="sm" color="gray.600">（Violation Tracker 標為與其他紀錄重複計算的 {dupCount} 筆不計入）</Text>}
+        {dupCount > 0 && <Text as="span" fontWeight="normal" fontSize="sm" color="gray.600">（來源標為與其他紀錄重複計算的 {dupCount} 筆不計入）</Text>}
       </Text>
       <Box borderWidth="1px" borderRadius="lg" overflowX="auto">
         <Table variant="simple" size="sm">

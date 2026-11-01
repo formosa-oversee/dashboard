@@ -1,6 +1,7 @@
 import { Box, Container, Heading, Text, Button, Stack, Flex, SimpleGrid, Icon, HStack, VStack, Link as ChakraLink } from '@chakra-ui/react';
 import Link from 'next/link';
 import Layout from '../components/Layout';
+import EnforcementSource from '../components/EnforcementSource';
 import ReportCarousel from '../components/report/ReportCarousel';
 import { FaGlobeAsia, FaSitemap, FaFileAlt } from 'react-icons/fa';
 import { listReports } from '../lib/reports';
@@ -35,7 +36,7 @@ const StatItem = ({ value, label }) => (
 const SOURCES = [
   { title: '美國 EPA ECHO', body: '台灣上市公司美國廠區的水污染、空氣污染、有害廢棄物違規與聯邦執法案件。' },
   { title: '各國政府的裁罰公告', body: '中國大陸各地生態環境部門的處罰決定、企業環境信息依法披露系統與生態環境部通報；越南省級處分決定；南韓環境資訊公開系統；印尼 PROPER 評等。' },
-  { title: 'Violation Tracker', body: 'Good Jobs First 整理的美國與歐盟、南韓、香港等地的執法與罰款紀錄，經同意非營利使用。' },
+  { title: '執法與罰款紀錄', body: '美國與歐盟、南韓、香港等地的執法與罰款紀錄，以非營利用途使用。', enforcementSource: true },
   { title: '法院、公司文件與媒體', body: '判決書、企業自己揭露的永續報告書與申報資料，以及至少兩家互相獨立的媒體報導。' },
 ];
 
@@ -134,6 +135,7 @@ export default function Home({ stats }) {
                   <Box key={s.title} bg="white" p={4} rounded="md" borderWidth="1px" borderColor="gray.100">
                     <Text fontWeight="bold" color="gray.800">{s.title}</Text>
                     <Text fontSize="sm" color="gray.600" mt={1}>{s.body}</Text>
+                    {s.enforcementSource && <EnforcementSource mt={2} />}
                   </Box>
                 ))}
               </VStack>

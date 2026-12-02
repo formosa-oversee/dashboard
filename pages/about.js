@@ -1,9 +1,10 @@
 import Head from 'next/head';
-import Link from 'next/link';
+import styles from '../components/report/Publication.module.css';
+import enforcement from '../data/enforcement.json';
 import {
-  Box, Container, Heading, Text, SimpleGrid, VStack, HStack, Icon, Badge, Divider, Link as ChakraLink, ListItem, UnorderedList
+  Box, Heading, Text, SimpleGrid, VStack, HStack, Icon, Badge, Divider, Link as ChakraLink, ListItem, UnorderedList
 } from '@chakra-ui/react';
-import { FaInfoCircle, FaInstagram, FaEnvelope, FaGithub, FaSitemap, FaFileAlt, FaComments } from 'react-icons/fa';
+import { FaInstagram, FaEnvelope, FaGithub } from 'react-icons/fa';
 import Layout from '../components/Layout';
 import EnforcementSource from '../components/EnforcementSource';
 import { getSiteStats } from '../lib/gcs-api-server';
@@ -14,22 +15,19 @@ import { SITE } from '../lib/site';
  * 與「行動方案 2.0 國際聯結行動成果」（訪談過的國際組織）；數字由 getSiteStats 在 build 時計算。
  */
 
-const Section = ({ title, children }) => (
-  <Box as="section" py={{ base: 8, md: 10 }}>
-    <Heading as="h2" size="lg" color="green.600" mb={5}>{title}</Heading>
+const Section = ({ id, title, children }) => (
+  <Box as="section" id={id} py={{ base: 8, md: 10 }}>
+    <Heading as="h2" size="lg" color="green.900" mb={5}>{title}</Heading>
     {children}
   </Box>
 );
 
 const Para = (props) => <Text fontSize="lg" color="gray.700" lineHeight={1.9} mb={4} {...props} />;
 
-const MethodCard = ({ icon, title, children }) => (
-  <Box bg="white" p={6} rounded="lg" borderWidth="1px" borderColor="gray.100" shadow="sm">
-    <HStack spacing={3} mb={3}>
-      <Icon as={icon} color="green.500" boxSize={6} />
-      <Heading as="h3" size="md" color="gray.800">{title}</Heading>
-    </HStack>
-    <Text color="gray.600" lineHeight={1.8}>{children}</Text>
+const MethodCard = ({ title, children }) => (
+  <Box borderTopWidth="1px" borderColor="green.100" pt={4}>
+    <Heading as="h3" size="md" color="green.900">{title}</Heading>
+    <Text color="gray.700" lineHeight={1.85} mt={2}>{children}</Text>
   </Box>
 );
 
@@ -53,7 +51,7 @@ const TEAM = [
   { name: '徐梁育', role: '法規研析', work: '企業股權關聯查核與案件事證建檔' },
 ];
 
-export default function About({ stats }) {
+export default function About({ stats, snapshotDate }) {
   return (
     <Layout>
       <Head>
@@ -61,20 +59,15 @@ export default function About({ stats }) {
         <meta name="description" content={`${SITE.name}｜${SITE.tagline}：追蹤台灣上市公司在海外工廠的環境違規與污染事件。`} />
       </Head>
 
-      <Box bg="green.50" py={10}>
-        <Container maxW="container.lg">
-          <HStack spacing={3}>
-            <Icon as={FaInfoCircle} color="green.500" boxSize={7} />
-            <Heading as="h1" size="xl" color="green.600">關於我們</Heading>
-          </HStack>
-          <Text fontSize="xl" color="green.700" mt={3}>{SITE.name}｜{SITE.tagline}</Text>
-          <Text color="gray.600" mt={3} maxW="container.md" lineHeight={1.8}>
-            建立台灣跨國企業海外環境與人權問責的資料基礎：釐清母子公司架構、串聯第一線的違規事證，讓台灣企業在海外的表現也被看見。
-          </Text>
-        </Container>
-      </Box>
-
-      <Container maxW="container.lg">
+      <div className={styles.infoPage}><div className={styles.aboutWrap}>
+        <header className={styles.aboutHead}>
+          <h1>關於我們</h1>
+          <p>{SITE.name}｜{SITE.tagline}</p>
+          <p>我們整理海外工廠的環境紀錄，沿持股關係找到台灣母公司，也把當地居民、政府與企業的說法連回原始文件。</p>
+        </header>
+        <nav className={styles.aboutNav} aria-label="關於我們的內容">
+          <a href="#method">查證方法</a><a href="#sources">資料來源與規模</a><a href="#team">團隊</a><a href="#contact">聯絡與更正</a>
+        </nav>
         <Section title="為什麼做這件事">
           <Para>
             台灣企業不只在台灣生產，也在東南亞、中國大陸、美國、歐洲等地設廠、投資與採購。各國的環境法規、勞動條件與資訊公開程度不一，企業在不同國家可能面臨污染、勞權、土地與社群衝突的風險。
@@ -89,15 +82,15 @@ export default function About({ stats }) {
 
         <Divider />
 
-        <Section title="我們怎麼做">
+        <Section title="我們怎麼做" id="method">
           <SimpleGrid columns={{ base: 1, md: 3 }} spacing={6}>
-            <MethodCard icon={FaSitemap} title="追到台灣母公司">
+            <MethodCard title="追到台灣母公司">
               海外工廠常掛在多層境外控股公司底下。我們依公開資訊觀測站的子公司資料、財報與年報，把每一筆紀錄沿持股鏈歸屬到台灣上市公司，並確認事件發生時母公司已經控制這家公司。
             </MethodCard>
-            <MethodCard icon={FaFileAlt} title="逐筆查證、附上原件">
+            <MethodCard title="逐筆查證、附上原件">
               每個事件至少要有一份官方、法院或公司文件，或兩家互相獨立的媒體報導；每個來源都附原始網址與網頁封存。指控寫明是誰的說法，對公司有利的事實也一併寫出。
             </MethodCard>
-            <MethodCard icon={FaComments} title="讓企業回應">
+            <MethodCard title="讓企業回應">
               參考國際企業評比的做法，評比報告發布前會正式發函給列名企業，附上具體事證，邀請說明，並公開回應情形。
             </MethodCard>
           </SimpleGrid>
@@ -111,7 +104,7 @@ export default function About({ stats }) {
 
         <Divider />
 
-        <Section title="資料來源與目前規模">
+        <Section title="資料來源與目前規模" id="sources">
           <SimpleGrid columns={{ base: 2, md: 4 }} spacing={4} mb={6}>
             {[
               [stats.eventCount, `個污染事件，分布在 ${stats.eventCountryCount} 個國家`],
@@ -119,7 +112,7 @@ export default function About({ stats }) {
               [stats.epaViolationCount, `筆美國 EPA 違規紀錄，${stats.epaFacilityCount} 座廠區`],
               [stats.companyCount, '家台灣上市公司'],
             ].map(([value, label]) => (
-              <Box key={label} bg="green.50" p={4} rounded="md" textAlign="center">
+              <Box key={label} borderTopWidth="1px" borderColor="green.200" py={4}>
                 <Text fontSize="2xl" fontWeight="bold" color="green.700">{value.toLocaleString()}</Text>
                 <Text fontSize="sm" color="gray.600">{label}</Text>
               </Box>
@@ -130,7 +123,7 @@ export default function About({ stats }) {
             <ListItem><b>美國 EPA ECHO：</b>水污染、空氣污染、有害廢棄物違規與聯邦執法案件。</ListItem>
             <ListItem>
               <b>執法與罰款紀錄：</b>美國與歐盟、南韓、香港等地的執法與罰款紀錄，以非營利用途使用。
-              <EnforcementSource mt={2} />
+              <EnforcementSource mt={2} snapshotDate={snapshotDate} />
             </ListItem>
             <ListItem><b>法院判決、公司文件與媒體：</b>判決書、企業自己揭露的永續報告書與申報資料，以及互相獨立的媒體報導。</ListItem>
           </UnorderedList>
@@ -155,7 +148,7 @@ export default function About({ stats }) {
           </Text>
           <SimpleGrid columns={{ base: 1, md: 2 }} spacing={4}>
             {ORGS.map((org) => (
-              <Box key={org.name} p={4} rounded="md" borderWidth="1px" borderColor="gray.100" bg="white">
+              <Box key={org.name} py={4} borderTopWidth="1px" borderColor="green.100">
                 <HStack spacing={2} align="baseline" flexWrap="wrap">
                   <Text fontWeight="bold" color="gray.800">{org.name}</Text>
                   <Badge colorScheme="green" variant="subtle">{org.country}</Badge>
@@ -168,13 +161,13 @@ export default function About({ stats }) {
 
         <Divider />
 
-        <Section title="團隊">
+        <Section title="團隊" id="team">
           <Text color="gray.600" mb={5}>
             我們是教育部青年發展署「Young飛全球行動計畫」的團隊，成員分別來自 ESG 研究、資料工程、NGO 倡議與法規研析領域。
           </Text>
           <SimpleGrid columns={{ base: 1, sm: 2, md: 4 }} spacing={4}>
             {TEAM.map((m) => (
-              <Box key={m.name} p={5} rounded="lg" bg="white" borderWidth="1px" borderColor="gray.100" shadow="sm">
+              <Box key={m.name} pt={4} borderTopWidth="1px" borderColor="green.100">
                 <Text fontSize="lg" fontWeight="bold" color="gray.800">{m.name}</Text>
                 <Text fontSize="sm" color="green.700" fontWeight="semibold" mt={1}>{m.role}</Text>
                 <Text fontSize="sm" color="gray.600" mt={2}>{m.work}</Text>
@@ -185,7 +178,7 @@ export default function About({ stats }) {
 
         <Divider />
 
-        <Section title="接下來">
+        <Section title="行動計畫">
           <UnorderedList spacing={2} color="gray.700" fontSize="lg" lineHeight={1.8}>
             <ListItem>2026 年 11 月發布《台資企業海外永續表現評比報告》，並舉辦線上專題發表會。</ListItem>
             <ListItem>對評比報告列名的企業正式發函徵詢意見，並在平台公開回應情形。</ListItem>
@@ -195,7 +188,7 @@ export default function About({ stats }) {
 
         <Divider />
 
-        <Section title="聯絡我們">
+        <Section title="聯絡我們" id="contact">
           <Text color="gray.600" mb={4}>
             發現資料有誤、想提供線索，或想合作，歡迎聯絡我們。企業對收錄內容有說明或更正，也請來信，我們會補進事件的來源。
           </Text>
@@ -211,11 +204,11 @@ export default function About({ stats }) {
             </ChakraLink>
           </VStack>
         </Section>
-      </Container>
+      </div></div>
     </Layout>
   );
 }
 
 export async function getStaticProps() {
-  return { props: { stats: getSiteStats() } };
+  return { props: { stats: getSiteStats(), snapshotDate: enforcement.snapshotDate } };
 }

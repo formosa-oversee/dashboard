@@ -1,3 +1,4 @@
+import { withOrigin } from '../lib/record-navigation';
 import { Fragment, useState } from 'react';
 import L from 'leaflet';
 import { Marker, Circle, Popup, Tooltip, useMap, useMapEvents } from 'react-leaflet';
@@ -76,12 +77,25 @@ const ClusterMarker = ({ points }) => {
     points.reduce((sum, point) => sum + point.lng, 0) / points.length
   ];
 
+  const expand = () => {
+    const positions = points.map(point => [point.lat, point.lng]);
+    const options = {padding:[48,48],maxZoom:15};
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) map.fitBounds(positions, {...options, animate:false});
+    else map.flyToBounds(positions, {...options, duration:1});
+  };
   return (
     <Marker
       position={center}
       icon={clusterIcon(events)}
+      title={points.length + ' 個相鄰地點，點選放大'}
       eventHandlers={{
-        click: () => map.flyToBounds(points.map((point) => [point.lat, point.lng]), { padding: [48, 48], maxZoom: 15, duration: 1 })
+        click: expand,
+        keypress: e => {
+          if (e.originalEvent.key === 'Enter' || e.originalEvent.key === ' ') {
+            e.originalEvent.preventDefault();
+            expand();
+          }
+        }
       }}
     >
       <Tooltip direction="top" opacity={0.95}>
@@ -95,22 +109,18 @@ const ClusterMarker = ({ points }) => {
   );
 };
 
-const EventItem = ({ item }) => {
+const EventItem = ({ item, origin }) => {
   const type = EVENT_TYPES[item.type] || { label: item.type, color: 'gray' };
   const status = EVENT_STATUSES[item.status] || { label: item.status, color: 'gray' };
-  const primary = item.companies[0];
+
 
   return (
     <Box>
-      {primary ? (
-        <Link href={`/companies/tw-${primary.code}#${item.eventId}`} legacyBehavior passHref>
-          <Text as="a" fontWeight="bold" fontSize="sm" color="blue.700" _hover={{ textDecoration: 'underline' }}>
-            {item.title}
-          </Text>
-        </Link>
-      ) : (
-        <Text as="div" fontWeight="bold" fontSize="sm" color="gray.800">{item.title}</Text>
-      )}
+      <Link href={withOrigin('/events/' + item.eventId, origin)} legacyBehavior passHref>
+        <Text as="a" fontWeight="bold" fontSize="sm" color="blue.700" _hover={{ textDecoration: 'underline' }}>
+          {item.title}
+        </Text>
+      </Link>
       <HStack spacing={1} mt={1} flexWrap="wrap">
         <Badge colorScheme={type.color} variant="subtle" fontSize="10px">{type.label}</Badge>
         <Badge colorScheme={status.color} variant="subtle" fontSize="10px">{status.label}</Badge>
@@ -118,10 +128,10 @@ const EventItem = ({ item }) => {
       </HStack>
       {item.companies.length > 0 && (
         <Wrap spacing={1} mt={1} fontSize="xs" color="gray.600">
-          <WrapItem>掛在：</WrapItem>
+          <WrapItem>關聯公司</WrapItem>
           {item.companies.map((c) => (
             <WrapItem key={c.code}>
-              <Link href={`/companies/tw-${c.code}#${item.eventId}`} legacyBehavior passHref>
+              <Link href={withOrigin('/companies/tw-' + c.code, origin, item.eventId)} legacyBehavior passHref>
                 <Text as="a" color="green.600" _hover={{ textDecoration: 'underline' }}>{c.short} {c.code}</Text>
               </Link>
             </WrapItem>
@@ -132,12 +142,12 @@ const EventItem = ({ item }) => {
   );
 };
 
-const EventPopup = ({ point }) => {
+const EventPopup = ({ point, origin }) => {
   const sites = [...new Set(point.items.map((item) => item.plantSite))];
   const precision = LOCATION_PRECISIONS[point.precision];
 
   return (
-    <Box minW="280px" maxW={`${POPUP_MAX_W}px`} fontFamily="body">
+    <Box minW="min(240px, 56vw)" maxW={`${POPUP_MAX_W}px`} fontFamily="body">
       <Text as="div" fontSize="xs" color="gray.500">{sites.join('；')}</Text>
       <Text as="div" fontSize="xs" color={point.precision === 'facility' ? 'gray.500' : 'orange.600'} mb={2}>
         {precision.label}{point.precision === 'facility' ? '' : `：${precision.note}`}
@@ -148,7 +158,7 @@ const EventPopup = ({ point }) => {
       <Divider mb={2} />
       <VStack spacing={3} align="stretch" maxH="260px" overflowY="auto" pr={1}>
         {point.items.map((item) => (
-          <EventItem key={`${item.eventId}-${item.plantSite}`} item={item} />
+          <EventItem key={`${item.eventId}-${item.plantSite}`} item={item} origin={origin} />
         ))}
       </VStack>
       {point.echoFacilities.length > 0 && (
@@ -157,7 +167,7 @@ const EventPopup = ({ point }) => {
           <Text as="div" fontSize="xs" color="gray.600" mb={1}>同一地點的 EPA 廠區：</Text>
           <VStack spacing={0} align="flex-start">
             {point.echoFacilities.map((f) => (
-              <Link key={f.facilityId} href={`/companies/${f.companyId}/facilities/${f.facilityId}`} legacyBehavior passHref>
+              <Link key={f.facilityId} href={withOrigin(`/companies/${f.companyId}/facilities/${f.facilityId}`,origin)} legacyBehavior passHref>
                 <Text as="a" fontSize="xs" color="green.600" _hover={{ textDecoration: 'underline' }}>{f.name}</Text>
               </Link>
             ))}
@@ -168,7 +178,7 @@ const EventPopup = ({ point }) => {
   );
 };
 
-const PointMarker = ({ point }) => {
+const PointMarker = ({ point, origin }) => {
   const count = point.items.length;
   const tooltipTitle = count > 1 ? `${count} 個污染事件` : point.items[0].title;
   const sites = [...new Set(point.items.map((item) => item.plantSite))];
@@ -183,7 +193,7 @@ const PointMarker = ({ point }) => {
           pathOptions={{ color: EVENT_COLOR, weight: 1, dashArray: '4 4', fillColor: EVENT_COLOR, fillOpacity: 0.08 }}
         />
       )}
-      <Marker position={[point.lat, point.lng]} icon={pinIcon(count, isCoarse(point.precision))}>
+      <Marker position={[point.lat, point.lng]} icon={pinIcon(count, isCoarse(point.precision))} title={sites.join('、') + '，' + tooltipTitle}>
         <Tooltip direction="top" opacity={0.95}>
           <Box fontSize="xs" w="max-content" maxW={TOOLTIP_MAX_W} whiteSpace="normal" lineHeight={1.5}>
             <Text as="div" fontWeight="bold">{tooltipTitle}</Text>
@@ -193,15 +203,15 @@ const PointMarker = ({ point }) => {
             )}
           </Box>
         </Tooltip>
-        <Popup minWidth={280} maxWidth={POPUP_MAX_W}>
-          <EventPopup point={point} />
+        <Popup minWidth={160} maxWidth={Math.min(POPUP_MAX_W, window.innerWidth - 80)}>
+          <EventPopup point={point} origin={origin} />
         </Popup>
       </Marker>
     </>
   );
 };
 
-const MapEventLayer = ({ points = [] }) => {
+const MapEventLayer = ({ points = [], origin }) => {
   const map = useMap();
   const [zoom, setZoom] = useState(() => map.getZoom());
   useMapEvents({ zoomend: () => setZoom(map.getZoom()) });
@@ -212,7 +222,7 @@ const MapEventLayer = ({ points = [] }) => {
         <Fragment key={cluster.points.map((point) => point.key).join('|')}>
           {cluster.points.length > 1
             ? <ClusterMarker points={cluster.points} />
-            : <PointMarker point={cluster.points[0]} />}
+            : <PointMarker point={cluster.points[0]} origin={origin} />}
         </Fragment>
       ))}
     </>

@@ -1,3 +1,25 @@
+/* GenRyu Min TW SemiBold by ButTaiwan. Serve only the glyphs each title needs.
+   Source: https://github.com/ButTaiwan/genryu-font · SIL OFL 1.1 in public/fonts/genryu. */
+@font-face {
+  font-family: 'GenRyu Lead';
+  src: url('/fonts/genryu/lead.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GenRyu Titles';
+  src: url('/fonts/genryu/titles.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+/* New event titles can use characters outside the initial title subset. */
+@font-face {
+  font-family: 'GenRyu TW';
+  src: local('GenRyuMin2TW-SB'), url('/fonts/genryu/complete.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
 html,
 body {
   padding: 0;

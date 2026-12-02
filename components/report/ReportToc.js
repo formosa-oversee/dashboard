@@ -57,8 +57,12 @@ const useReading = (items, articleRef, onProgress) => {
 const jumpTo = (id, delay = 0) => (e) => {
   e.preventDefault();
   setTimeout(() => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-    history.replaceState(null, '', `#${id}`);
+    const destination = document.getElementById(id);
+    if (!destination) return;
+    destination.setAttribute('tabindex', '-1');
+    destination.focus({ preventScroll: true });
+    destination.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    history.replaceState(history.state, '', '#' + id);
   }, delay);
 };
 

@@ -37,7 +37,7 @@ export const R = {
   alertTint: '#f5e3de',
   bar: '#c2c7c8',
 
-  serif: '"Noto Serif TC", "Songti TC", "PMingLiU", serif',
+  serif: '"GenRyu Titles", "Songti TC", "PMingLiU", serif',
   sans: '"Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif',
 
   measure: '680px',
@@ -48,7 +48,3 @@ export const R = {
 export const toneColors = (name) => (name === 'water'
   ? { mark: R.water, text: R.waterText, tint: R.waterTint }
   : { mark: R.accent, text: R.accentText, tint: R.accentTint });
-
-// 只在專題頁載入的襯線字（全站的 Noto Sans TC 在 _app.js）
-export const SERIF_FONT_URL =
-  'https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&display=swap';

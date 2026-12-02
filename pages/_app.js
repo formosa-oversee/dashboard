@@ -1,5 +1,6 @@
 import { ChakraProvider } from '@chakra-ui/react';
 import theme from '../lib/theme';
+import { EditionProvider } from '../lib/edition';
 import Head from 'next/head';
 import '../styles/globals.css';
 import { useEffect } from 'react';
@@ -25,23 +26,7 @@ function MyApp({ Component, pageProps }) {
       <Head>
         <title>Formosa Oversee - 台資企業海外永續資訊揭露平台</title>
         <meta name="description" content="追蹤台灣上市公司在海外工廠的環境違規與污染事件：各國政府裁罰、美國 EPA、法院、公司文件與媒體報導，逐筆查證並歸屬到台灣母公司" />
-        <link rel="icon" href="/favicon.ico" />
-        {/* Preconnect to Google Fonts for faster loading */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* Load font as external stylesheet to avoid inlining */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap"
-          rel="stylesheet"
-          media="print"
-          onLoad="this.media='all'"
-        />
-        <noscript>
-          <link
-            href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap"
-            rel="stylesheet"
-          />
-        </noscript>
+        <link rel="icon" type="image/svg+xml" href="/brand-mark.svg" />
         <script dangerouslySetInnerHTML={{
           __html: `
             // 檢查是否是從 404 頁面重定向過來的
@@ -56,7 +41,7 @@ function MyApp({ Component, pageProps }) {
           `
         }} />
       </Head>
-      <Component {...pageProps} />
+      <EditionProvider><Component {...pageProps} /></EditionProvider>
     </ChakraProvider>
   );
 }

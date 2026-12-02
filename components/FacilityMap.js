@@ -1,10 +1,10 @@
-import { MapContainer, TileLayer, CircleMarker, Circle, Tooltip } from 'react-leaflet';
+import { MapContainer, CircleMarker, Circle, Tooltip } from 'react-leaflet';
 import { Box, Text } from '@chakra-ui/react';
 import 'leaflet/dist/leaflet.css';
 import MapResizeHandler from './MapResizeHandler';
 import { getPollutionLevel } from '../lib/pollution-scale';
 import { getCoordinateAccuracy } from '../lib/coordinate-precision';
-import { BASEMAP_URL, BASEMAP_ATTRIBUTION } from '../lib/basemap';
+import BasemapLayer from './BasemapLayer';
 
 /**
  * 單一廠區地圖：只畫這座廠區，供廠區詳情頁使用。
@@ -26,9 +26,9 @@ const FacilityMap = ({ lat, lng, name, violationCount = 0, city, state }) => {
       minZoom={3}
       // 頁面下半部是很長的違規表格，開滾輪縮放會綁架頁面捲動，改用 +/- 按鈕
       scrollWheelZoom={false}
-      style={{ height: '100%', width: '100%' }}
+      style={{ height: '100%', width: '100%', background:'#e6efec' }}
     >
-      <TileLayer url={BASEMAP_URL} attribution={BASEMAP_ATTRIBUTION} />
+      <BasemapLayer />
 
       <MapResizeHandler />
 

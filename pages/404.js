@@ -1,6 +1,6 @@
 import Head from 'next/head';
 import Link from 'next/link';
-import { Box, Container, Heading, Text, Button, HStack } from '@chakra-ui/react';
+import styles from '../components/report/Publication.module.css';
 import Layout from '../components/Layout';
 
 /**
@@ -24,17 +24,18 @@ export default function NotFound() {
         <title>找不到頁面｜Formosa Oversee</title>
         <script dangerouslySetInnerHTML={{ __html: TRAILING_SLASH_REDIRECT }} />
       </Head>
-      <Container maxW="container.md" py={{ base: 16, md: 24 }} textAlign="center">
-        <Text fontSize="sm" fontWeight="bold" letterSpacing="0.2em" color="gray.500">404</Text>
-        <Heading as="h2" size="xl" color="green.600" mt={3}>找不到這個頁面</Heading>
-        <Text color="gray.600" mt={4}>網址可能打錯了，或這個頁面已經移除。</Text>
-        <HStack spacing={3} justify="center" mt={8} flexWrap="wrap">
-          <Link href="/" legacyBehavior passHref><Button as="a" colorScheme="green">回首頁</Button></Link>
-          <Link href="/companies" legacyBehavior passHref><Button as="a" variant="outline" colorScheme="green">企業列表</Button></Link>
-          <Link href="/reports" legacyBehavior passHref><Button as="a" variant="outline" colorScheme="green">專題報導</Button></Link>
-        </HStack>
-        <Box h={{ base: 8, md: 16 }} />
-      </Container>
+      <div className={styles.infoPage}><section className={styles.missing}>
+        <p className={styles.meta}>404</p>
+        <h1>找不到這個頁面</h1>
+        <p className={styles.deck}>可以用公司名稱、地點或事件關鍵字查找紀錄。</p>
+        <form action="/search" role="search">
+          <input type="search" name="q" aria-label="查詢公司、地點或事件" placeholder="公司、地點或事件" required />
+          <button type="submit">搜尋</button>
+        </form>
+        <nav className={styles.links} aria-label="其他入口">
+          <Link href="/">回首頁</Link><Link href="/companies">企業列表</Link><Link href="/reports">專題報導</Link>
+        </nav>
+      </section></div>
     </Layout>
   );
 }

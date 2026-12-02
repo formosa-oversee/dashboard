@@ -45,6 +45,7 @@ const CompanyMultiSelect = ({ options, value, onChange }) => {
                 <InputLeftElement pointerEvents="none" color="gray.400"><FaSearch /></InputLeftElement>
                 <Input
                   ref={searchRef}
+                  aria-label="搜尋代號或公司名稱"
                   placeholder="搜尋代號或公司名稱"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}

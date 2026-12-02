@@ -2,6 +2,10 @@
 
 Next.js 14 靜態匯出的企業違規監測 dashboard。資料在 build 時由 CSV 轉成 `data/epa-data.json`，前端不打 API。
 
+## 介面設計與改版
+
+處理 UI／UX 時，先讀 [UI／UX 改版 SOP](docs/ui-ux-sop.md)，沿用首頁定案，依頁面任務做本機版本與驗證。
+
 ## 資料管線
 
 - 來源：EPA ECHO（美國）CSV，存放於私有 GCS bucket `gs://epa_echo_data/`（GCP 專案 `formosa-oversee`）。

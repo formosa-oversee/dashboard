@@ -1,17 +1,20 @@
+import IndexedTab from '../components/IndexedTab';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import dynamic from 'next/dynamic';
+import { useRouter } from 'next/router';
+import { useEdition } from '../lib/edition';
+import { recordOrigin, withOrigin } from '../lib/record-navigation';
+import { updatePlaceQuery } from '../components/PlaceSearch';
+import styles from '../styles/Atlas.module.css';
 import Head from 'next/head';
-import {
-  Box, Container, Heading, Text, SimpleGrid, HStack, VStack, Wrap, WrapItem,
-  Stat, StatLabel, StatNumber, StatHelpText, Select, Button, ButtonGroup,
-  Badge, Center, Spinner, Divider, Icon, Grid, GridItem, Card, CardBody, Checkbox, Link as ChakraLink,
-  Tabs, TabList, TabPanels, Tab, TabPanel
-} from '@chakra-ui/react';
-import { FaMapMarkedAlt, FaIndustry, FaExclamationTriangle, FaFlag, FaMapMarkerAlt, FaBuilding, FaGlobeAsia, FaExpand, FaCompress, FaTimes } from 'react-icons/fa';
+import { Box, Text, HStack, VStack, Wrap, WrapItem, Button, ButtonGroup, Center,
+  Spinner, Icon, Checkbox, Select, Tabs, TabList, TabPanels, TabPanel } from '@chakra-ui/react';
+import { FaExpand, FaCompress, FaTimes } from 'react-icons/fa';
 import Layout from '../components/Layout';
 import CompanyMultiSelect from '../components/CompanyMultiSelect';
 import { getMapData, getMapEvents } from '../lib/gcs-api-server';
-import { POLLUTION_LEVELS, getPollutionLevel } from '../lib/pollution-scale';
+import { POLLUTION_LEVELS } from '../lib/pollution-scale';
 import { LOCATION_PRECISIONS, MAP_EVENT_COLOR, PRECISION_ORDER } from '../lib/news-labels';
 
 // Leaflet 直接碰 window，靜態匯出時不能參與 SSR，只能在瀏覽器端載入
@@ -29,7 +32,7 @@ const PollutionMap = dynamic(() => import('../components/PollutionMap'), {
 
 const NEWS_SPEC_URL = 'https://github.com/formosa-oversee/dashboard/blob/main/docs/pollution-news-spec.md';
 
-// 視角按鈕。事件分布在美國、亞洲、歐洲，預設仍看美國本土（EPA 廠區都在這裡）
+// 地區視角共用於一般與劇院模式。
 const VIEWS = [
   { key: 'us', label: '美國', target: { lat: 39.5, lng: -98.35, zoom: 4 } },
   { key: 'asia', label: '亞洲', target: { bounds: [[-6, 98], [40, 136]] } },
@@ -63,21 +66,6 @@ const PinGlyph = ({ hollow = false, count = null, ring = false }) => (
       )}
     </svg>
   </Box>
-);
-
-const StatCard = ({ icon, label, value, helpText, color = 'green.500' }) => (
-  <Card shadow="sm" borderWidth="1px" borderColor="gray.100">
-    <CardBody>
-      <Stat>
-        <HStack spacing={2} mb={1}>
-          <Icon as={icon} color={color} boxSize={4} />
-          <StatLabel color="gray.600" fontSize="sm">{label}</StatLabel>
-        </HStack>
-        <StatNumber fontSize="2xl" color="gray.800">{value}</StatNumber>
-        {helpText && <StatHelpText fontSize="xs" mb={0}>{helpText}</StatHelpText>}
-      </Stat>
-    </CardBody>
-  </Card>
 );
 
 const EventLegend = () => (
@@ -126,73 +114,6 @@ const Legend = () => (
   </Wrap>
 );
 
-const HotspotItem = ({ facility, rank, onFocus }) => {
-  const level = getPollutionLevel(facility.violationCount);
-
-  return (
-    <Box
-      as="button"
-      onClick={() => onFocus(facility)}
-      textAlign="left"
-      w="100%"
-      px={3}
-      py={2}
-      borderRadius="md"
-      borderWidth="1px"
-      borderColor="gray.100"
-      _hover={{ bg: 'green.50', borderColor: 'green.200' }}
-      transition="all 0.2s"
-    >
-      <HStack spacing={3} align="flex-start">
-        <Text fontSize="xs" color="gray.400" fontWeight="bold" minW="18px" pt="2px">
-          {rank}
-        </Text>
-        <Box flex="1" minW={0}>
-          <Text fontSize="sm" fontWeight="medium" color="gray.800" noOfLines={1}>
-            {facility.name}
-          </Text>
-          <Text fontSize="xs" color="gray.500" noOfLines={1}>
-            {facility.companyName}
-          </Text>
-        </Box>
-        <VStack spacing={0} align="flex-end">
-          <Badge style={{ backgroundColor: level.color }} color="white" fontSize="10px">
-            {facility.violationCount}
-          </Badge>
-          <Text fontSize="10px" color="gray.400">{facility.state}</Text>
-        </VStack>
-      </HStack>
-    </Box>
-  );
-};
-
-const EventListItem = ({ event, onFocus }) => (
-  <Box
-    as="button"
-    onClick={() => onFocus(event)}
-    textAlign="left"
-    w="100%"
-    px={3}
-    py={2}
-    borderRadius="md"
-    borderWidth="1px"
-    borderColor="gray.100"
-    _hover={{ bg: 'blue.50', borderColor: 'blue.200' }}
-    transition="all 0.2s"
-  >
-    <Text fontSize="sm" fontWeight="medium" color="gray.800" noOfLines={2}>
-      {event.title}
-    </Text>
-    <Text fontSize="xs" color="gray.500" noOfLines={1}>
-      {event.period} · {event.companies.map((c) => c.short).join('、') || '—'}
-    </Text>
-    <Text fontSize="xs" color="gray.400" noOfLines={2}>
-      {event.locations.map((l) => l.plantSite).join('；')}
-      {event.locations.some((l) => l.precision !== 'facility') && '（不是廠區位置）'}
-    </Text>
-  </Box>
-);
-
 // 圖層勾選與視角按鈕：頁面上與劇院模式的浮動工具列共用
 const MapControls = ({ showFacilities, setShowFacilities, showEvents, setShowEvents, onView, size = 'sm' }) => (
   <Wrap spacing={4} align="center">
@@ -206,10 +127,11 @@ const MapControls = ({ showFacilities, setShowFacilities, showEvents, setShowEve
         </Checkbox>
       </HStack>
     </WrapItem>
-    <WrapItem>
-      <ButtonGroup size={size} isAttached variant="outline" bg="white">
+    <WrapItem alignItems="center" gap={2}>
+      <Text as="span" fontSize="xs" color="gray.600">視角</Text>
+      <ButtonGroup aria-label="地圖視角" size={size} isAttached variant="outline" bg="white">
         {VIEWS.map((view) => (
-          <Button key={view.key} onClick={() => onView(view.target)}>{view.label}</Button>
+          <Button key={view.key} onClick={() => onView(view)}>{view.label}</Button>
         ))}
       </ButtonGroup>
     </WrapItem>
@@ -217,13 +139,29 @@ const MapControls = ({ showFacilities, setShowFacilities, showEvents, setShowEve
 );
 
 export default function MapPage({ facilities, summary, eventPoints, eventSummary }) {
-  const [scope, setScope] = useState('all');
-  const [stateFilter, setStateFilter] = useState('all');
+  const router = useRouter();
+  const edition = useEdition();
+  const q = router.query;
+  const scope = q.scope === 'violations' ? 'violations' : 'all';
+  const stateFilter = typeof q.state === 'string' ? q.state : 'all';
+  const showFacilities = q.facilities !== '0';
+  const showEvents = q.events !== '0';
+  const country = typeof q.country === 'string' ? q.country : '';
+  const companiesParam = typeof q.companies === 'string' ? q.companies : '';
+  const companyCodes = useMemo(() => companiesParam.split(',').filter(Boolean), [companiesParam]);
   const [flyToTarget, setFlyToTarget] = useState(null);
-  const [showFacilities, setShowFacilities] = useState(true);
-  const [showEvents, setShowEvents] = useState(true);
-  const [companyCodes, setCompanyCodes] = useState([]);
+  const [viewport, setViewport] = useState(null);
+  const mapPath = new URL(router.asPath, 'https://local.invalid');
+  if (viewport) mapPath.searchParams.set('camera', viewport);
+  const origin = mapPath.pathname + mapPath.search;
+  const previous = recordOrigin(q.from);
+  const tab = q.list || (edition === 'company' ? 'facilities' : 'events');
+  const patch = changes => updatePlaceQuery(router, changes);
+  const setShowFacilities = show => patch({facilities:show ? '' : '0'});
+  const setShowEvents = show => patch({events:show ? '' : '0'});
   const mapRef = useRef(null);
+  const theaterButton = useRef(null);
+  const closeButton = useRef(null);
   // 劇院模式：地圖撐滿整個視窗（蓋過導覽列），Esc 離開；支援的瀏覽器可再切成真正的全螢幕
   const [theater, setTheater] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
@@ -238,13 +176,24 @@ export default function MapPage({ facilities, summary, eventPoints, eventSummary
 
   useEffect(() => {
     if (!theater) return undefined;
-    const onKey = (e) => { if (e.key === 'Escape' && !document.fullscreenElement) setTheater(false); };
+    closeButton.current?.focus();
+    const onKey = e => {
+      if (e.key === 'Escape' && !document.fullscreenElement) setTheater(false);
+      if (e.key !== 'Tab') return;
+      const items = Array.from(mapRef.current?.querySelectorAll('button, input, a[href], [tabindex="0"]') || [])
+        .filter(el => !el.disabled && el.getBoundingClientRect().width > 0);
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus(); }
+      if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus(); }
+    };
     const { overflow } = document.body.style;
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = overflow;
       window.removeEventListener('keydown', onKey);
+      theaterButton.current?.focus({preventScroll:true});
     };
   }, [theater]);
 
@@ -307,11 +256,12 @@ export default function MapPage({ facilities, summary, eventPoints, eventSummary
   const companySet = useMemo(() => new Set(companyCodes), [companyCodes]);
 
   // 事件可能掛在多家公司，只要有一家被選就顯示；同座標剩下的事件重新決定標記精度（取最粗）
+  const countries = useMemo(() => [...new Set(['美國', ...eventPoints.flatMap(p => p.items.map(i => i.country).filter(Boolean))])].sort((a,b) => a.localeCompare(b,'zh-Hant')), [eventPoints]);
   const visibleEventPoints = useMemo(() => {
-    if (companySet.size === 0) return eventPoints;
+    if (companySet.size === 0 && !country) return eventPoints;
     return eventPoints
       .map((point) => {
-        const items = point.items.filter((item) => item.companies.some((c) => companySet.has(c.code)));
+        const items = point.items.filter(item => (!country || item.country === country) && (!companySet.size || item.companies.some(c => companySet.has(c.code))));
         if (items.length === 0) return null;
         const precision = items.reduce(
           (coarsest, item) => (PRECISION_ORDER.indexOf(item.precision) > PRECISION_ORDER.indexOf(coarsest) ? item.precision : coarsest),
@@ -320,7 +270,7 @@ export default function MapPage({ facilities, summary, eventPoints, eventSummary
         return { ...point, items, precision };
       })
       .filter(Boolean);
-  }, [eventPoints, companySet]);
+  }, [eventPoints, companySet, country]);
 
   // 地圖上一個座標一個標記；清單要一個事件一列，所以從標記反推回事件，地點各自保留
   const eventList = useMemo(() => {
@@ -348,24 +298,55 @@ export default function MapPage({ facilities, summary, eventPoints, eventSummary
 
   const visibleFacilities = useMemo(() => {
     return facilities.filter((f) => {
+      if (country && country !== '美國') return false;
       if (scope === 'violations' && f.violationCount === 0) return false;
       if (stateFilter !== 'all' && (f.state || '未知') !== stateFilter) return false;
       if (companySet.size > 0 && !companySet.has(f.companyCode)) return false;
       return true;
     });
-  }, [facilities, scope, stateFilter, companySet]);
+  }, [facilities, scope, stateFilter, companySet, country]);
 
-  // 選了公司就把地圖移到結果（例：選台玻時人還在美國視角會什麼都看不到）；清空時不動，留在原本的視角。
-  // 只在選擇改變時移動，切換圖層或州別不會把地圖拉走
+  // Respect restored camera coordinates before selecting an edition's opening region.
+  // Reframing is driven by geography/company selection; changing a legend layer keeps the current view.
+  const region = q.region || (edition === 'company' ? 'us' : 'asia');
   useEffect(() => {
-    if (companyCodes.length === 0) return;
-    const bounds = [
-      ...(showFacilities ? visibleFacilities.map((f) => [f.lat, f.lng]) : []),
-      ...(showEvents ? visibleEventPoints.map((p) => [p.lat, p.lng]) : []),
-    ];
-    if (bounds.length > 0) setFlyToTarget({ bounds, maxZoom: COMPANY_FIT_MAX_ZOOM, nonce: Date.now() });
-  }, [companyCodes]);
-
+    if (!router.isReady) return;
+    const coords = typeof q.camera === 'string' ? q.camera.split(',').map(Number) : [];
+    if (coords.length === 3 && coords.every(Number.isFinite) && Math.abs(coords[0]) <= 85 && Math.abs(coords[1]) <= 180 && coords[2] >= 2 && coords[2] <= 19) {
+      setFlyToTarget({lat:coords[0],lng:coords[1],zoom:coords[2],immediate:true});
+      return;
+    }
+    if (q.region && VIEWS.some(v => v.key === region)) {
+      setFlyToTarget({...VIEWS.find(v => v.key === region).target,immediate:true});
+      return;
+    }
+    if (country || companySet.size) {
+      const bounds = [...(showFacilities ? visibleFacilities.map(f => [f.lat,f.lng]) : []),
+        ...(showEvents ? visibleEventPoints.map(p => [p.lat,p.lng]) : [])];
+      if (bounds.length) { setFlyToTarget({bounds,maxZoom:COMPANY_FIT_MAX_ZOOM,immediate:true}); return; }
+    }
+    const preset = VIEWS.find(v => v.key === region) || VIEWS[0];
+    setFlyToTarget({...preset.target, immediate:true});
+  }, [router.isReady, companiesParam, country, region, q.region, edition]);
+  // Keep camera movement shareable without feeding every Leaflet moveend back into flyTo.
+  useEffect(() => {
+    if (!viewport || !router.isReady) return;
+    const timer = window.setTimeout(() => {
+      const url = new URL(window.location.href);
+      if (url.pathname !== '/map' || url.searchParams.get('camera') === viewport) return;
+      url.searchParams.set('camera', viewport);
+      router.replace(url.pathname + url.search + url.hash, undefined, {shallow:true, scroll:false});
+    }, 280);
+    const cancel = () => window.clearTimeout(timer);
+    // A detail link can start loading while the camera is settling after popup auto-pan.
+    // A pending shallow replace must never cancel that navigation.
+    router.events.on('routeChangeStart', cancel);
+    return () => { cancel(); router.events.off('routeChangeStart', cancel); };
+  }, [viewport, router.isReady, router.events]);
+  const changeView = view => {
+    patch({ region:view.key, camera:'' });
+    setFlyToTarget({ ...view.target, nonce:Date.now() });
+  };
   const visibleViolationCount = useMemo(
     () => visibleFacilities.reduce((sum, f) => sum + f.violationCount, 0),
     [visibleFacilities]
@@ -403,164 +384,47 @@ export default function MapPage({ facilities, summary, eventPoints, eventSummary
         />
       </Head>
 
-      <Box bg="green.50" py={10}>
-        <Container maxW="container.xl">
-          <VStack spacing={3} align="flex-start">
-            <HStack spacing={3}>
-              <Icon as={FaMapMarkedAlt} color="green.500" boxSize={7} />
-              <Heading as="h1" size="xl" color="green.600">污染地圖</Heading>
-            </HStack>
-            <Text color="gray.600" maxW="container.md">
-              圓點是台灣上市公司在美國的廠區，以及各廠區累計的 EPA ECHO 環境違規記錄，圓點越大越紅代表違規筆數越高。
-              藍色定位針是台灣上市公司在各國的污染事件，來自官方文件、法院判決、公司文件與媒體報導。
-              兩種資料性質不同，數字分開計算、不加總。點選圓點或定位針可查看明細。
-            </Text>
-          </VStack>
-        </Container>
-      </Box>
-
-      <Container maxW="container.xl" py={8}>
-        <Text fontSize="sm" fontWeight="bold" color="gray.600" mb={2}>美國 EPA 廠區</Text>
-        <SimpleGrid columns={{ base: 2, md: 4 }} spacing={4} mb={6}>
-          <StatCard
-            icon={FaIndustry}
-            label="已定位廠區"
-            value={summary.mappedCount}
-            helpText={`共 ${summary.facilityTotal} 座廠區`}
-          />
-          <StatCard
-            icon={FaExclamationTriangle}
-            label="違規記錄"
-            value={summary.mappedViolationCount.toLocaleString()}
-            helpText={`可歸屬至地圖廠區，總計 ${summary.violationTotal.toLocaleString()} 筆`}
-            color="red.500"
-          />
-          <StatCard
-            icon={FaExclamationTriangle}
-            label="有違規的廠區"
-            value={summary.withViolationCount}
-            helpText={`占已定位廠區 ${Math.round((summary.withViolationCount / summary.mappedCount) * 100)}%`}
-            color="orange.500"
-          />
-          <StatCard
-            icon={FaFlag}
-            label="涵蓋州數"
-            value={summary.stateCount}
-            helpText={`${summary.companyCount} 家上市公司`}
-          />
-        </SimpleGrid>
-
-        <Text fontSize="sm" fontWeight="bold" color="gray.600" mb={2}>污染事件（全球）</Text>
-        <SimpleGrid columns={{ base: 2, md: 4 }} spacing={4} mb={8}>
-          <StatCard
-            icon={FaMapMarkerAlt}
-            label="污染事件"
-            value={eventSummary.eventCount}
-            helpText={`${eventSummary.mappedLocationCount} 個地點`}
-            color="blue.600"
-          />
-          <StatCard
-            icon={FaBuilding}
-            label="涉及上市公司"
-            value={eventSummary.companyCount}
-            helpText="事件掛到的公司頁"
-            color="blue.600"
-          />
-          <StatCard
-            icon={FaGlobeAsia}
-            label="國家"
-            value={eventSummary.countryCount}
-            helpText="事件發生地"
-            color="blue.600"
-          />
-        </SimpleGrid>
-
-        {/* 圖層與視角 */}
-        <Box mb={3}>
-          <MapControls showFacilities={showFacilities} setShowFacilities={setShowFacilities}
-            showEvents={showEvents} setShowEvents={setShowEvents}
-            onView={(target) => setFlyToTarget({ ...target, nonce: Date.now() })} />
-        </Box>
-
-        {/* 公司篩選（兩個圖層都套用） */}
-        <Wrap spacing={4} align="center" mb={3}>
-          <WrapItem>
-            <Text fontSize="sm" color="gray.600" pt={1}>公司：</Text>
-          </WrapItem>
-          <WrapItem>
-            <CompanyMultiSelect options={companyOptions} value={companyCodes} onChange={setCompanyCodes} />
-          </WrapItem>
-          {companyCodes.length > 0 && (
-            <WrapItem>
-              <Text fontSize="sm" color="gray.500" pt={1}>
-                符合 {visibleFacilities.length} 座 EPA 廠區、{eventList.length} 個污染事件
-              </Text>
-            </WrapItem>
-          )}
-        </Wrap>
-
-        {/* EPA 廠區篩選（不影響污染事件） */}
-        <Wrap spacing={4} align="center" mb={4} opacity={showFacilities ? 1 : 0.5}>
-          <WrapItem>
-            <Text fontSize="sm" color="gray.600">EPA 廠區：</Text>
-          </WrapItem>
-          <WrapItem>
-            <ButtonGroup size="sm" isAttached variant="outline" isDisabled={!showFacilities}>
-              <Button
-                colorScheme="green"
-                variant={scope === 'all' ? 'solid' : 'outline'}
-                onClick={() => setScope('all')}
-              >
-                全部廠區
-              </Button>
-              <Button
-                colorScheme="green"
-                variant={scope === 'violations' ? 'solid' : 'outline'}
-                onClick={() => setScope('violations')}
-              >
-                僅有違規
-              </Button>
-            </ButtonGroup>
-          </WrapItem>
-          <WrapItem>
-            <Select
-              size="sm"
-              maxW="220px"
-              value={stateFilter}
-              onChange={(e) => setStateFilter(e.target.value)}
-              borderColor="gray.200"
-              isDisabled={!showFacilities}
-            >
-              <option value="all">全部州別（{stateOptions.length}）</option>
-              {stateOptions.map(([state, count]) => (
-                <option key={state} value={state}>
-                  {state}（{count} 座）
-                </option>
-              ))}
+      <div className={styles.page}>
+        <header className={styles.top}><h1>污染地圖</h1>
+          <Link className={styles.link} href={previous?.path.startsWith('/places') ? previous.href : '/places'}>{previous?.path.startsWith('/places') ? '返回地點清單' : '以地點清單瀏覽'} →</Link>
+        </header>
+        <p className={styles.summary}>藍色定位針標示各地的環境事件，圓點標示美國 EPA 廠區及其違規筆數。</p>
+        <div className={styles.bar}>
+          <MapControls showFacilities={showFacilities} setShowFacilities={setShowFacilities} showEvents={showEvents} setShowEvents={setShowEvents} onView={changeView} />
+          <label className={styles.field}>地點
+            <Select w="auto" size="sm" value={country} onChange={e => patch({country:e.target.value,region:'',camera:'',from:''})}>
+              <option value="">所有國家或地區</option>{countries.map(c => <option key={c}>{c}</option>)}
             </Select>
-          </WrapItem>
-          <WrapItem>
-            <Text fontSize="sm" color="gray.500">
-              顯示 {visibleFacilities.length} 座廠區 · {visibleViolationCount.toLocaleString()} 筆違規
-            </Text>
-          </WrapItem>
-        </Wrap>
-
-        <Grid templateColumns={{ base: '1fr', lg: '2.4fr 1fr' }} gap={6}>
-          <GridItem>
+          </label>
+        </div>
+        {!showFacilities && !showEvents && <p className={styles.note} role="status">目前已隱藏地圖標記。勾選圖層即可查看位置。</p>}
+        <details className={styles.disclosure}>
+          <summary>篩選公司與美國廠區{companyCodes.length > 0 && ' · ' + companyCodes.length + ' 家企業'}{stateFilter !== 'all' && ' · '+stateFilter}{scope === 'violations' && ' · 僅有違規'}</summary>
+          <div className={styles.filters}>
+            <div className={styles.field}>公司 <CompanyMultiSelect options={companyOptions} value={companyCodes} onChange={codes => patch({companies:codes.join(','),region:'',camera:''})} /></div>
+            <label className={styles.field}>EPA 廠區<Select w="auto" size="sm" value={scope} isDisabled={!showFacilities} onChange={e => patch({scope:e.target.value==='all'?'':e.target.value})}>
+              <option value="all">全部廠區</option><option value="violations">僅有違規</option></Select></label>
+            <label className={styles.field}>州別<Select w="auto" size="sm" value={stateFilter} isDisabled={!showFacilities} onChange={e => patch({state:e.target.value==='all'?'':e.target.value})}>
+              <option value="all">全部州別（{stateOptions.length}）</option>{stateOptions.map(([state,count]) => <option value={state} key={state}>{state}（{count} 座）</option>)}</Select></label>
+          </div>
+          <p className={styles.summary} role="status">{eventList.length} 起事件 · {visibleFacilities.length} 座 EPA 廠區 · {visibleViolationCount.toLocaleString()} 筆 EPA 違規</p>
+        </details>
+        <div className={styles.sheet}>
+          <div>
             <Box
               ref={mapRef}
               position={theater ? 'fixed' : 'relative'}
               inset={theater ? 0 : undefined}
               zIndex={theater ? 1400 : undefined}
               bg="white"
-              h={theater ? '100dvh' : { base: '420px', md: '600px' }}
-              borderRadius={theater ? 0 : 'lg'}
+              h={theater ? '100dvh' : { base: 'clamp(290px, 52svh, 460px)', lg: 'clamp(420px, 65svh, 670px)' }}
+              borderRadius={theater ? 0 : '4px'}
               overflow="hidden"
               borderWidth={theater ? 0 : '1px'}
               borderColor="gray.200"
               shadow="sm"
               role={theater ? 'dialog' : undefined}
+              aria-modal={theater || undefined}
               aria-label={theater ? '污染地圖（劇院模式）' : undefined}
             >
               {/* 地圖右上角：一般模式只有「劇院模式」按鈕；劇院模式是圖層、視角與離開的浮動工具列 */}
@@ -571,7 +435,7 @@ export default function MapPage({ facilities, summary, eventPoints, eventSummary
                     <WrapItem>
                       <MapControls showFacilities={showFacilities} setShowFacilities={setShowFacilities}
                         showEvents={showEvents} setShowEvents={setShowEvents}
-                        onView={(target) => setFlyToTarget({ ...target, nonce: Date.now() })} size="xs" />
+                        onView={changeView} size="xs" />
                     </WrapItem>
                     <WrapItem>
                       <HStack spacing={2}>
@@ -581,7 +445,7 @@ export default function MapPage({ facilities, summary, eventPoints, eventSummary
                             {fullscreen ? '結束全螢幕' : '全螢幕'}
                           </Button>
                         )}
-                        <Button size="xs" colorScheme="green" leftIcon={<Icon as={FaTimes} />} onClick={exitTheater}>
+                        <Button ref={closeButton} size="xs" colorScheme="green" leftIcon={<Icon as={FaTimes} />} onClick={exitTheater}>
                           離開（Esc）
                         </Button>
                       </HStack>
@@ -589,7 +453,7 @@ export default function MapPage({ facilities, summary, eventPoints, eventSummary
                   </Wrap>
                 </Box>
               ) : (
-                <Button position="absolute" top={3} right={3} zIndex={1000} size="sm" bg="white" shadow="md"
+                <Button ref={theaterButton} position="absolute" top={3} right={3} zIndex={1000} size="sm" bg="white" shadow="md"
                   variant="outline" leftIcon={<Icon as={FaExpand} />} onClick={() => setTheater(true)}>
                   劇院模式
                 </Button>
@@ -600,80 +464,56 @@ export default function MapPage({ facilities, summary, eventPoints, eventSummary
                 showFacilities={showFacilities}
                 showEvents={showEvents}
                 flyToTarget={flyToTarget}
+                onViewport={setViewport}
+                origin={origin}
               />
             </Box>
 
-            <VStack mt={4} p={4} bg="gray.50" borderRadius="md" spacing={3} align="stretch">
-              <Legend />
-              <EventLegend />
-            </VStack>
-
-            <Text fontSize="xs" color="gray.500" mt={3}>
-              {summary.unmappedCount > 0 &&
-                `註：${summary.facilityTotal} 座廠區中有 ${summary.unmappedCount} 座因原始資料缺少經緯度而未顯示於地圖。`}
-              {summary.coarseCoordinateCount > 0 &&
-                `已定位的 ${summary.mappedCount} 座中，有 ${summary.coarseCoordinateCount} 座的原始座標精度較粗（誤差 100 公尺以上），僅供區位參考；各廠區的實際精度標註於廠區詳情頁。`}
-            </Text>
-            <Text fontSize="xs" color="gray.500" mt={1}>
-              污染事件的收錄門檻、持股歸屬與座標來源見
-              <ChakraLink href={NEWS_SPEC_URL} isExternal color="green.600" mx={1}>收錄規格</ChakraLink>
-              。美國事件的座標取自同址的 EPA 廠區，定位針的尖端對準該點。
-              {LOCATION_PRECISIONS['industrial-park'].label}或城鎮的事件，標記不是廠房位置。
-            </Text>
-          </GridItem>
-
-          <GridItem>
-            <Card shadow="sm" borderWidth="1px" borderColor="gray.100" h="100%">
-              <CardBody>
-                <Tabs size="sm" variant="soft-rounded" colorScheme="green" isLazy>
-                  <TabList mb={3}>
-                    <Tab>污染事件（{eventList.length}）</Tab>
-                    <Tab>EPA 違規熱點</Tab>
-                  </TabList>
-                  <TabPanels>
-                    <TabPanel p={0}>
-                      <Text fontSize="xs" color="gray.500" mb={3}>
-                        依事件起始日新到舊。點選可將地圖移至事件地點
-                      </Text>
-                      <Divider mb={3} />
-                      <VStack spacing={2} align="stretch" maxH={{ base: '480px', lg: '640px' }} overflowY="auto" pr={1}>
-                        {eventList.map((event) => (
-                          <EventListItem key={event.id} event={event} onFocus={focusEvent} />
-                        ))}
-                        {eventList.length === 0 && (
-                          <Text fontSize="sm" color="gray.500">選取的公司沒有污染事件。</Text>
-                        )}
-                      </VStack>
-                    </TabPanel>
-                    <TabPanel p={0}>
-                      <Text fontSize="xs" color="gray.500" mb={3}>
-                        點選可將地圖移至該廠區
-                      </Text>
-                      <Divider mb={3} />
-                      {hotspots.length > 0 ? (
-                        <VStack spacing={2} align="stretch">
-                          {hotspots.map((facility, index) => (
-                            <HotspotItem
-                              key={`${facility.companyId}-${facility.facilityId}`}
-                              facility={facility}
-                              rank={index + 1}
-                              onFocus={focusFacility}
-                            />
-                          ))}
-                        </VStack>
-                      ) : (
-                        <Text fontSize="sm" color="gray.500">
-                          目前篩選條件下沒有帶違規記錄的廠區。
-                        </Text>
-                      )}
-                    </TabPanel>
-                  </TabPanels>
-                </Tabs>
-              </CardBody>
-            </Card>
-          </GridItem>
-        </Grid>
-      </Container>
+            <details className={styles.details}>
+              <summary>圖例、定位精度與資料來源</summary>
+              <EventLegend /><Legend />
+              <p className={styles.note}>{summary.facilityTotal} 座 EPA 廠區中，{summary.unmappedCount} 座缺少座標。已定位的 {summary.mappedCount} 座中有 {summary.coarseCoordinateCount} 座精度較粗，誤差可達 100 公尺以上。各廠區詳情頁列有原始精度。</p>
+              <p className={styles.note}>美國事件使用同址 EPA 廠區的座標。工業區、城鎮或地區層級的定位針用來辨認區位。<a className={styles.link} href={NEWS_SPEC_URL} target="_blank" rel="noreferrer">事件收錄規格 ↗</a></p>
+            </details>
+            <details className={styles.details}><summary>地圖資料涵蓋範圍</summary>
+              <div className={styles.stats}>
+                <div><h3>全球環境事件</h3><p>{eventSummary.eventCount} 起事件 · {eventSummary.mappedLocationCount} 個地點</p><p className={styles.note}>{eventSummary.countryCount} 個國家，涉及 {eventSummary.companyCount} 家台灣上市公司。{eventSummary.locationTotal > eventSummary.mappedLocationCount && `另有 ${eventSummary.locationTotal - eventSummary.mappedLocationCount} 個事件地點尚無座標。`}</p></div>
+                <div><h3>美國 EPA 廠區</h3><p>{summary.mappedCount} 座已定位 · {summary.stateCount} 州</p><p className={styles.note}>{summary.companyCount} 家上市公司，{summary.withViolationCount} 座已定位廠區有違規紀錄（占 {summary.mappedCount ? Math.round(summary.withViolationCount / summary.mappedCount * 100) : 0}%）。全庫 {summary.violationTotal.toLocaleString()} 筆 EPA 違規中，{summary.mappedViolationCount.toLocaleString()} 筆可歸屬至已定位廠區。</p></div>
+              </div>
+            </details>
+          </div>
+          <section className={styles.rail} aria-label="地圖紀錄">
+            <h2>地圖紀錄</h2>
+            <Tabs size="sm" variant="line" colorScheme="green" isLazy index={tab === 'facilities' ? 1 : 0} onChange={i => patch({list:i ? 'facilities':'events'})}>
+              <TabList><IndexedTab index={0}>環境事件（{eventList.length}）</IndexedTab><IndexedTab index={1}>EPA 違規熱點</IndexedTab></TabList>
+              <TabPanels>
+                <TabPanel p={0}>
+                  {!eventList.length && <p className={styles.meta}>目前篩選範圍內沒有已收錄的事件。</p>}
+                  <Box as="ul" maxH={{base:'28rem',lg:'60svh'}} overflowY="auto">
+                    {eventList.map(e => <li key={e.id}>
+                      <span className={styles.meta}>{e.period}</span>
+                      <Link className={styles.railTitle} href={withOrigin('/events/'+e.id, origin)}>{e.title}</Link>
+                      <p className={styles.meta}>{e.companies.map(c => c.short).join('、')} · {e.locations.map(l => l.plantSite).join('、')}</p>
+                      <button className={styles.locate} onClick={() => focusEvent(e)}>地圖定位</button>
+                    </li>)}
+                  </Box>
+                </TabPanel>
+                <TabPanel p={0}>
+                  {!hotspots.length && <p className={styles.meta}>目前篩選範圍內沒有已收錄違規的 EPA 廠區。</p>}
+                  <Box as="ul" maxH={{base:'28rem',lg:'60svh'}} overflowY="auto">
+                    {hotspots.map(f => <li key={f.companyId+'-'+f.facilityId}>
+                      <span className={styles.meta}>{f.state} · {f.violationCount.toLocaleString()} 筆 EPA 違規</span>
+                      <Link className={styles.railTitle} href={withOrigin('/companies/'+f.companyId+'/facilities/'+f.facilityId, origin)}>{f.name}</Link>
+                      <p className={styles.meta}>{f.companyName}</p>
+                      <button className={styles.locate} onClick={() => focusFacility(f)}>地圖定位</button>
+                    </li>)}
+                  </Box>
+                </TabPanel>
+              </TabPanels>
+            </Tabs>
+          </section>
+        </div>
+      </div>
     </Layout>
   );
 }

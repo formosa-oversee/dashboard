@@ -1,12 +1,16 @@
+import { nextRecord, recordOrigin } from '../../lib/record-navigation';
 import { useRef } from 'react';
+import { useRouter } from 'next/router';
+import { useEdition } from '../../lib/edition';
+import styles from '../../components/report/Publication.module.css';
 import Head from 'next/head';
 import Link from 'next/link';
-import { Box, Container, Grid, GridItem, Heading, Text, SimpleGrid, Link as ChakraLink } from '@chakra-ui/react';
+import { Box, Container, Grid, GridItem, Heading, Text } from '@chakra-ui/react';
 import Layout from '../../components/Layout';
 import ReportHero from '../../components/report/ReportHero';
 import { ReportToc, MobileToc } from '../../components/report/ReportToc';
 import { StatRow } from '../../components/report/Figures';
-import { R, SERIF_FONT_URL } from '../../components/report/tokens';
+import { R } from '../../components/report/tokens';
 import { ARTICLES } from '../../content/reports';
 import { REPORTS, getReport, getSiblingReports, reportPath } from '../../lib/reports';
 import { getReportRelations } from '../../lib/reports-server';
@@ -24,78 +28,41 @@ const KeyNumbers = ({ title, items }) => (
   </Box>
 );
 
-const RelatedCard = ({ href, label, title, text }) => (
-  <Link href={href} legacyBehavior passHref>
-    <ChakraLink display="block" bg="#ffffff" borderWidth="1px" borderColor={R.rule} p={5}
-      _hover={{ borderColor: R.accent, textDecoration: 'none' }}>
-      <Text fontSize="12px" fontWeight={700} letterSpacing="0.1em" color={R.accentText}>{label}</Text>
-      <Text fontFamily={R.serif} fontWeight={700} fontSize="1.05rem" lineHeight={1.6} color={R.ink} mt={2}>{title}</Text>
-      {text && <Text fontSize="13.5px" color={R.inkSoft} mt={2} lineHeight={1.7}>{text}</Text>}
-    </ChakraLink>
-  </Link>
-);
-
-const ReportEnd = ({ report, relations, revisions }) => {
+function ReportEnd({ report, relations, revisions, edition, origin }) {
+  const current = reportPath(report) + '#related';
+  const companies = relations.companies.map(c => ({ key: c.id, path: '/companies/' + c.id, label: c.name + '（' + c.code + '）' }));
+  const events = relations.events.map(e => ({ key: e.id, path: '/events/' + e.id, label: e.title }));
+  const related = [
+    { title: '相關事件', records: events },
+    { title: '相關企業', records: companies },
+  ];
+  if (edition === 'company') related.reverse();
   const siblings = getSiblingReports(report);
-  return (
-    <Box bg={R.paperDeep} borderTopWidth="1px" borderColor={R.rule}>
-      <Container maxW="1200px" py={{ base: 12, md: 16 }}>
-        <Grid templateColumns={COLUMNS} columnGap={{ lg: 16 }}>
-          <Box display={{ base: 'none', lg: 'block' }} />
-          <Box>
-            {(siblings.length > 0 || relations.companies.length > 0 || relations.events.length > 0) && (
-              <>
-                <Heading as="h2" fontFamily={R.serif} fontWeight={900} fontSize="1.5rem" color={R.ink} mb={6}>延伸閱讀</Heading>
-                <SimpleGrid columns={{ base: 1, md: 2 }} spacing={4} mb={12}>
-                  {siblings.map(r => (
-                    <RelatedCard key={r.slug} href={reportPath(r)} label={`專題報導｜${r.kicker}`}
-                      title={r.headline} text={`${r.title}・閱讀約 ${r.readingMinutes} 分鐘`} />
-                  ))}
-                  {relations.companies.map(c => (
-                    <RelatedCard key={c.id} href={`/companies/${c.id}`} label="公司頁"
-                      title={`${c.name}（${c.code}）`} text="美國 EPA 違規紀錄、境外污染事件與罰款紀錄" />
-                  ))}
-                  {relations.events.map(e => (
-                    <RelatedCard key={e.id} href={`/companies/${e.companyId}#${e.id}`} label="污染事件" title={e.title} />
-                  ))}
-                </SimpleGrid>
-              </>
-            )}
-
-            {revisions.length > 0 && (
-              <>
-                <Heading as="h2" fontFamily={R.serif} fontWeight={700} fontSize="1.15rem" color={R.ink} mb={4}>修訂紀錄</Heading>
-                <Box as="ul" listStyleType="none" pl={0} m={0}>
-                  {revisions.map(r => (
-                    <Grid as="li" key={r.date} templateColumns={{ base: '1fr', sm: '7.5em 1fr' }} columnGap={4}
-                      py={2.5} borderTopWidth="1px" borderColor={R.rule} fontSize="14px" lineHeight={1.75}>
-                      <Text fontWeight={700} color={R.inkSoft}>{r.date}</Text>
-                      <Text color={R.inkSoft}>{r.text}</Text>
-                    </Grid>
-                  ))}
-                </Box>
-              </>
-            )}
-
-            <Text fontSize="13px" color={R.muted} mt={8} lineHeight={1.8}>
-              {report.credit || `執行單位：${report.org}。${report.note || ''}`}
-            </Text>
-            <Link href="/reports" legacyBehavior passHref>
-              <ChakraLink display="inline-block" mt={6} fontSize="14px" fontWeight={700} color={R.accentText}>
-                ← 所有專題報導
-              </ChakraLink>
-            </Link>
-          </Box>
-        </Grid>
-      </Container>
-    </Box>
-  );
-};
+  return <footer className={styles.reportEnd}>
+    <div className={styles.endWidth}>
+      <h2 id="related">延伸閱讀</h2>
+      {related.filter(group => group.records.length).map(group =>
+        <section key={group.title}><h3>{group.title}</h3><ul>
+          {group.records.map(r => <li key={r.key}><Link href={nextRecord(r.path, current, origin)}>{r.label}</Link></li>)}
+        </ul></section>)}
+      {siblings.length > 0 && <section><h3>同一企業的其他專題</h3><ul>
+        {siblings.map(r => <li key={r.slug}><Link href={nextRecord(reportPath(r), current, origin)}>{r.headline}</Link></li>)}
+      </ul></section>}
+      {revisions.length > 0 && <section><h3>修訂紀錄</h3><ul>
+        {revisions.map(r => <li key={r.date}><time>{r.date}</time>　{r.text}</li>)}
+      </ul></section>}
+      <p className={styles.byline}>{report.credit || [report.org, report.note].filter(Boolean).join('。')}</p>
+      <Link className={styles.back} href={origin?.href || '/reports'}>← {origin?.label || '所有專題報導'}</Link>
+    </div>
+  </footer>;
+}
 
 export default function ReportPage({ slug, toc, keyNumbers, revisions, relations }) {
   const report = getReport(slug);
   const Article = ARTICLES[slug];
   const articleRef = useRef(null);
+  const edition = useEdition();
+  const origin = recordOrigin(useRouter().query.from);
 
   return (
     <Layout>
@@ -105,10 +72,9 @@ export default function ReportPage({ slug, toc, keyNumbers, revisions, relations
         <meta property="og:type" content="article" />
         <meta property="og:title" content={`${report.headline}｜${report.title}`} />
         <meta property="og:description" content={report.deck} />
-        <link rel="stylesheet" href={SERIF_FONT_URL} />
       </Head>
       <Box bg={R.paper} color={R.ink} fontFamily={R.sans}>
-        <ReportHero report={report} companies={relations.companies} />
+        <ReportHero report={report} origin={origin} sourcesId={toc.find(item => /來源|參考|附錄/.test(item.label))?.id} />
         {keyNumbers && <KeyNumbers {...keyNumbers} />}
         <MobileToc items={toc} articleRef={articleRef} />
         <Container maxW="1200px">
@@ -116,12 +82,12 @@ export default function ReportPage({ slug, toc, keyNumbers, revisions, relations
             <GridItem display={{ base: 'none', lg: 'block' }}>
               <ReportToc items={toc} articleRef={articleRef} />
             </GridItem>
-            <GridItem as="article" ref={articleRef} minW={0} pb={{ base: 16, md: 24 }}>
+            <GridItem as="article" id="article-start" scrollMarginTop={R.anchorOffset} ref={articleRef} minW={0} pb={{ base: 16, md: 24 }}>
               <Article />
             </GridItem>
           </Grid>
         </Container>
-        <ReportEnd report={report} relations={relations} revisions={revisions} />
+        <ReportEnd report={report} relations={relations} revisions={revisions} edition={edition} origin={origin} />
       </Box>
     </Layout>
   );

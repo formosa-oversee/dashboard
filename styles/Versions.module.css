@@ -1,0 +1,15 @@
+.wrap {width:min(100%,1060px);margin:auto;padding:clamp(36px,6vw,92px) clamp(20px,5vw,68px) 72px;}
+.wrap header {max-width:640px;margin-bottom:clamp(28px,4vw,54px);}
+.wrap h1 {font:600 clamp(38px,5vw,62px)/1.25 'GenRyu Titles','GenRyu TW',serif;}
+.wrap header p,.options section>p,.note {color:#465c4d;line-height:1.8;margin-top:12px;}
+.options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px);}
+.options section {display:flex;flex-direction:column;align-items:flex-start;border-top:2px solid #284d39;padding-top:20px;}
+.options h2 {font:600 clamp(27px,3vw,36px)/1.4 'GenRyu Titles','GenRyu TW',serif;}
+.sample {border-block:1px solid #c5cfc4;width:100%;margin:20px 0;flex:1;padding:20px 0;}
+.sample small,.sample p {font-size:14px;color:#516455;}
+.sample h3 {font-size:20px;line-height:1.6;font-weight:600;margin:6px 0;}
+.choose {display:inline-flex;align-items:center;gap:14px;min-height:44px;background:#234b39;color:white;border-radius:4px;padding:9px 15px;}
+.links {display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:10px;}
+.links a {display:inline-flex;align-items:center;min-height:38px;font-size:14px;text-decoration:underline;text-underline-offset:4px;}
+.note {margin-top:32px;font-size:14px;}
+@media(max-width:650px){.options {grid-template-columns:1fr;}.sample {margin:12px 0;padding:12px 0;}}

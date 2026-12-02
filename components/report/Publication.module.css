@@ -1,0 +1,61 @@
+.width { width:min(100% - clamp(36px, 9vw, 144px), 1180px); margin-inline:auto; }
+.archive,.mast,.reportEnd { background:#fbfaf6; color:#172f28; }
+.archive { padding-block:clamp(40px,6vw,86px) 84px; }
+.indexHead { display:flex; align-items:baseline; gap:18px; }
+.indexHead h1,.aboutHead h1,.missing h1 { font:600 clamp(35px,4.4vw,63px)/1.18 'GenRyu Titles','Songti TC',serif; letter-spacing:-.025em; }
+.indexHead span,.meta,.byline,.rowMeta,.photo figcaption { font:400 .82rem/1.6 system-ui,sans-serif; color:#54635a; }
+.filters,.links { display:flex; align-items:center; flex-wrap:wrap; gap:4px 24px; }
+.filters { border-bottom:1px solid #bfc8bd; margin:20px 0 clamp(26px,4vw,52px); }
+.filters a,.back,.links a { display:inline-flex; align-items:center; min-height:44px; font-size:.92rem; }
+.filters a { border-bottom:2px solid transparent; margin-bottom:-1px; }
+.filters a[aria-current] { border-color:#285440; font-weight:650; color:#163d2d; }
+.feature,.spread { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); align-items:center; gap:clamp(24px,5vw,84px); }
+.featureCopy h2,.headline { font:600 clamp(28px,3.15vw,48px)/1.32 'GenRyu Titles','Songti TC',serif; letter-spacing:-.015em; text-wrap:balance; margin:12px 0 14px; }
+.photo,.photo img { width:100%; }
+.photo { margin:0; min-width:0; }
+.photo img { display:block; aspect-ratio:1.6; object-fit:cover; }
+.photo figcaption { margin:8px 0 0; font-size:.76rem; }
+.photo a,.links a,.back { text-decoration:underline; text-underline-offset:.23em; }
+.feature a:hover,.row a:hover,.reportEnd a:hover { text-decoration:underline; text-underline-offset:.17em; }
+.deck { font-size:clamp(16px,1.35vw,19px); line-height:1.85; color:#394e43; }
+.byline { margin-top:20px; }
+.list { margin-top:clamp(32px,6vw,80px); }
+.list > h2,.reportEnd h2 { font-size:clamp(22px,2.3vw,32px); font-weight:650; }
+.row { display:grid; grid-template-columns:minmax(94px,.6fr) minmax(0,3.4fr) minmax(120px,.8fr); gap:clamp(16px,3vw,48px); border-top:1px solid #cdd3c7; padding:clamp(20px,2.5vw,32px) 0; scroll-margin-top:20px; }
+.list > h2 { margin-bottom:15px; }
+.row .meta span,.rowMeta span { display:block; }
+.row h3 { font:620 clamp(19px,2vw,26px)/1.46 system-ui,sans-serif; }
+.rowDeck { margin-top:8px; line-height:1.8; color:#4b5b52; }
+.mast { padding:clamp(15px,2.5vw,36px) 0 clamp(34px,5vw,72px); border-bottom:1px solid #cdd3c7; }
+.spread { padding-top:clamp(14px,2.8vw,42px); }
+.spread .photo img { aspect-ratio:1.44; }
+.spread .links { margin-top:16px; }
+.reportEnd { border-top:1px solid #cdd3c7; padding:clamp(38px,7vw,84px) 0; }
+.endWidth,.aboutWrap,.missing { width:min(100% - 40px, 850px); margin:auto; }
+.reportEnd h2 { scroll-margin-top:76px; }
+.reportEnd section { display:grid; grid-template-columns:minmax(110px,.65fr) minmax(0,2.35fr); column-gap:30px; border-top:1px solid #cdd3c7; margin-top:20px; padding-top:18px; }
+.reportEnd h3 { font-size:.9rem; font-weight:650; }
+.reportEnd ul { list-style:none; margin:0; padding:0; }
+.reportEnd li { margin-bottom:12px; line-height:1.7; }
+.reportEnd li a { text-decoration:underline; text-decoration-color:#9cae9d; text-underline-offset:.2em; }
+.reportEnd .back { margin-top:16px; }
+.aboutWrap { padding-block:clamp(44px,6vw,86px); }
+.aboutHead { max-width:48rem; }
+.aboutHead p { max-width:40em; line-height:1.85; margin-top:14px; color:#40544a; }
+.aboutNav { display:flex; flex-wrap:wrap; gap:0 20px; padding:10px 0; border-block:1px solid #cdd3c7; margin:24px 0 4px; }
+.aboutNav a { display:inline-flex; align-items:center; min-height:40px; color:#26523c; }
+.aboutWrap section { scroll-margin-top:28px; }
+.missing { min-height:60vh; padding-block:clamp(54px,9vw,145px); }
+.missing .links { margin-top:24px; }
+.missing form { display:flex; gap:8px; max-width:450px; margin:24px 0 4px; }
+.missing input { min-width:0; flex:1; border:1px solid #8c9b91; padding:10px 13px; border-radius:5px; }
+.missing button { color:#fff; background:#28543f; border-radius:5px; padding:9px 16px; }
+.archive :is(a,button):focus-visible,.mast a:focus-visible,.reportEnd a:focus-visible,.missing :is(a,input,button):focus-visible { outline:2px solid #35684e; outline-offset:3px; }
+@media(max-width:760px) {
+  .feature,.spread { grid-template-columns:1fr; }
+  .featureCopy { grid-row:1; }
+  .row { grid-template-columns:1fr; gap:5px; }
+  .row .meta,.rowMeta { display:flex; align-items:center; gap:.65em; }
+  .reportEnd section { grid-template-columns:1fr; row-gap:12px; }
+}
+.infoPage { background:#fbfaf6; color:#172f28; }

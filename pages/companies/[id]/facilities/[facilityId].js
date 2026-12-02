@@ -1,435 +1,116 @@
-import { useState, useMemo } from 'react';
-import {
-  Box, Container, Heading, Text, Tabs, TabList, TabPanels, Tab, TabPanel,
-  Table, Thead, Tbody, Tr, Th, Td, Badge, HStack, VStack, Link as ChakraLink,
-  SimpleGrid, Card, CardBody, Divider, Icon, Breadcrumb, BreadcrumbItem, BreadcrumbLink,
-  Alert, AlertIcon, AlertTitle, AlertDescription, Button, Center, Spinner
-} from '@chakra-ui/react';
-import { FaExternalLinkAlt, FaBuilding, FaChevronRight, FaMapMarkerAlt, FaIndustry } from 'react-icons/fa';
+import { useMemo } from 'react';
+import Head from 'next/head';
+import { packEpaRecords, unpackEpaRecords, companyWebsite } from '../../../../lib/record-data';
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
 import { getCompanyData, getAllCompanyIds } from '../../../../lib/gcs-api-server';
 import { getCoordinateAccuracy } from '../../../../lib/coordinate-precision';
-import { ECHO_PROGRAMS_NOTE, RECORD_KINDS, programInfo } from '../../../../lib/echo-programs';
+import { ECHO_PROGRAMS_NOTE } from '../../../../lib/echo-programs';
+import { useEdition } from '../../../../lib/edition';
+import { recordOrigin } from '../../../../lib/record-navigation';
+import EpaRecordList, { epaRecord } from '../../../../components/EpaRecordList';
 import Layout from '../../../../components/Layout';
-import Link from 'next/link';
+import styles from '../../../../styles/Records.module.css';
 
-// Leaflet 直接碰 window，靜態匯出時不能參與 SSR，只能在瀏覽器端載入
-const FacilityMap = dynamic(() => import('../../../../components/FacilityMap'), {
-  ssr: false,
-  loading: () => (
-    <Center h="100%" bg="gray.50">
-      <Spinner size="md" color="green.500" thickness="3px" />
-    </Center>
-  ),
-});
+const FacilityMap = dynamic(() => import('../../../../components/FacilityMap'), { ssr: false });
+const present = value => value != null && value !== '' && value !== 'N/A';
 
-const FacilityDetail = ({ companyData, facility }) => {
-  if (!companyData || !facility) {
-    return (
-      <Layout>
-        <Container maxW="container.xl" py={10}>
-          <Alert status="error">
-            <AlertIcon />
-            <AlertTitle>無法載入廠區資訊！</AlertTitle>
-            <AlertDescription>請確認公司ID和廠區ID是否正確。</AlertDescription>
-          </Alert>
-        </Container>
-      </Layout>
-    );
-  }
-
-  const facilityInfo = {
-    facilityId: facility.facilityId,
-    name: facility.name,
-    registryId: facility.registryId,
-    address: facility.address,
-    city: facility.city,
-    state: facility.state,
-    zipCode: facility.zipCode,
-    country: facility.country,
-    shareholding: facility.shareholding,
-    latitude: facility.coordinates?.latitude,
-    longitude: facility.coordinates?.longitude,
-    programs: facility.programs,
-    echo: facility.echo
-  };
-
-  const parentCompany = {
-    name: companyData.name,
-    englishName: companyData.englishName,
-    companyCode: companyData.companyCode,
-    website: companyData.website,
-    address: companyData.address
-  };
-
-  // Filter violations for this facility using facilityId
-  const facilityViolations = companyData.violations?.filter(v =>
-    v.facilityId === facility.facilityId
-  ).map(v => ({
-    caseNumber: v.violationId,
-    date: v.date,
-    endDate: v.endDate,
-    type: v.violationTypeDesc || v.violationType || 'Environmental Violation',
-    violationCode: v.violationCode,
-    description: v.description,
-    comment: v.comment,
-    status: v.status,
-    source: v.source,
-    plantSite: v.plantSite,
-    fine: v.fine || 'N/A',
-    program: v.program || 'CWA',
-    kind: v.kind,
-    penaltyUSD: v.penaltyUSD,
-    sourceUrl: v.sourceUrl,
-    monitoringPeriodEndDate: v.monitoringPeriodEndDate,
-    valueReceivedDate: v.valueReceivedDate,
-    scheduleDate: v.scheduleDate,
-    actualDate: v.actualDate
-  })) || [];
-
-  // 地圖只在座標可解析時才畫；EPA 原始資料有部分廠區沒有經緯度
-  const mapLat = parseFloat(facilityInfo.latitude);
-  const mapLng = parseFloat(facilityInfo.longitude);
-  const hasCoordinates =
-    Number.isFinite(mapLat) && Number.isFinite(mapLng) && !(mapLat === 0 && mapLng === 0);
-  // 各廠區的座標精度差很大（小數 2 位到 7 位都有），說明文字照實寫
-  const coordinateAccuracy = hasCoordinates ? getCoordinateAccuracy(mapLat, mapLng) : null;
-
-  const getProgramBadges = () => {
-    const programs = [];
-    if (facilityInfo.programs?.air) programs.push({ name: '空氣污染監控', color: 'purple' });
-    if (facilityInfo.programs?.water) programs.push({ name: '水污染監控', color: 'blue' });
-    if (facilityInfo.programs?.waste) programs.push({ name: '廢棄物管理', color: 'orange' });
-    if (facilityInfo.programs?.toxics) programs.push({ name: '有毒物質', color: 'red' });
-    return programs.length > 0 ? programs : [{ name: '無監控', color: 'gray' }];
-  };
-
-  const getViolationTypeColor = (type) => {
-    if (!type) return 'gray';
-    if (type.toLowerCase().includes('air')) return 'red';
-    if (type.toLowerCase().includes('water')) return 'blue';
-    if (type.toLowerCase().includes('waste') || type.toLowerCase().includes('rcra')) return 'orange';
-    return 'gray';
-  };
-
-  const getViolationStatusColor = (status) => {
-    if (!status) return 'gray';
-    switch (status.toLowerCase()) {
-      case 'active': return 'red';
-      case 'concluded': return 'green';
-      case 'unknown': return 'yellow';
-      default: return 'gray';
-    }
-  };
-
-  return (
-    <Layout>
-      <Box bg="green.50" py={6}>
-        <Container maxW="container.xl">
-          <Breadcrumb spacing="8px" separator={<FaChevronRight color="gray.500" />}>
-            <BreadcrumbItem>
-              <Link href="/" legacyBehavior passHref>
-                <BreadcrumbLink>首頁</BreadcrumbLink>
-              </Link>
-            </BreadcrumbItem>
-
-            <BreadcrumbItem>
-              <Link href="/companies" legacyBehavior passHref>
-                <BreadcrumbLink>企業列表</BreadcrumbLink>
-              </Link>
-            </BreadcrumbItem>
-
-            <BreadcrumbItem>
-              <Link href={`/companies/${companyData.id}`} legacyBehavior passHref>
-                <BreadcrumbLink>{parentCompany.name}</BreadcrumbLink>
-              </Link>
-            </BreadcrumbItem>
-
-            <BreadcrumbItem isCurrentPage>
-              <BreadcrumbLink>{facilityInfo.name}</BreadcrumbLink>
-            </BreadcrumbItem>
-          </Breadcrumb>
-
-          <Heading mt={4} color="green.600">{facilityInfo.name}</Heading>
-          <Text fontSize="lg" color="gray.600">{facilityInfo.address}</Text>
-        </Container>
-      </Box>
-
-      <Container maxW="container.xl" py={10}>
-        {/* Facility Basic Info */}
-        <VStack spacing={8} align="stretch" mb={10}>
-          <Heading size="lg" color="green.600">廠區基本資訊</Heading>
-          <SimpleGrid columns={{ base: 1, md: 2 }} spacing={6}>
-            <Card variant="outline" borderWidth="1px" borderColor="gray.200" borderRadius="md">
-              <CardBody>
-                <VStack align="start" spacing={4}>
-                  <Heading size="md" color="green.600" mb={2}><Icon as={FaBuilding} mr={2} />設施資訊</Heading>
-                  <Divider />
-                  {Object.entries({
-                    "設施名稱": facilityInfo.name,
-                    "設施 ID": facilityInfo.facilityId,
-                    "登記 ID": facilityInfo.registryId,
-                    "地址": facilityInfo.address,
-                    "城市": facilityInfo.city,
-                    "州/省": facilityInfo.state,
-                    "郵遞區號": facilityInfo.zipCode,
-                    "國家": facilityInfo.country,
-                    "持股比例": facilityInfo.shareholding || 'N/A',
-                  }).map(([key, value]) => (
-                    <HStack key={key} width="100%" justifyContent="space-between">
-                      <Text fontWeight="bold" color="gray.600">{key}:</Text>
-                      <Text color="gray.800" textAlign="right">{value || 'N/A'}</Text>
-                    </HStack>
-                  ))}
-                </VStack>
-              </CardBody>
-            </Card>
-
-            <Card variant="outline" borderWidth="1px" borderColor="gray.200" borderRadius="md">
-              <CardBody>
-                <VStack align="start" spacing={4}>
-                  <Heading size="md" color="green.600" mb={2}><Icon as={FaIndustry} mr={2} />母公司資訊</Heading>
-                  <Divider />
-                  {Object.entries({
-                    "公司名稱": parentCompany.name,
-                    "英文名稱": parentCompany.englishName,
-                    "公司代號": parentCompany.companyCode,
-                    "公司地址": parentCompany.address,
-                    "官方網站": parentCompany.website && parentCompany.website !== 'N/A' ? (
-                      <ChakraLink href={parentCompany.website} isExternal color="teal.500">
-                        查看網站 <Icon as={FaExternalLinkAlt} mx="2px" />
-                      </ChakraLink>
-                    ) : 'N/A',
-                  }).map(([key, value]) => (
-                    <HStack key={key} width="100%" justifyContent="space-between">
-                      <Text fontWeight="bold" color="gray.600">{key}:</Text>
-                      <Box textAlign="right">{typeof value === 'string' ? value : value || 'N/A'}</Box>
-                    </HStack>
-                  ))}
-                  <Link href={`/companies/${companyData.id}`} legacyBehavior passHref>
-                    <Button as="a" colorScheme="green" size="sm" w="100%" mt={4}>
-                      查看母公司詳情
-                    </Button>
-                  </Link>
-                </VStack>
-              </CardBody>
-            </Card>
-          </SimpleGrid>
-
-          {/* Environmental Programs */}
-          <Card variant="outline" borderWidth="1px" borderColor="gray.200" borderRadius="md">
-            <CardBody>
-              <VStack align="start" spacing={4}>
-                <Heading size="md" color="green.600" mb={2}>環境監控項目</Heading>
-                <Divider />
-                <HStack flexWrap="wrap" gap={3}>
-                  {getProgramBadges().map((program, idx) => (
-                    <Badge key={idx} colorScheme={program.color} px={3} py={2} borderRadius="md" fontSize="0.9em">
-                      {program.name}
-                    </Badge>
-                  ))}
-                </HStack>
-                {facilityInfo.echo && (
-                  <VStack align="start" spacing={2} width="100%">
-                    {/* TRI／GHG 是 EPA 設施登記（廠區）層級、最近申報年度的數字，同廠區的設施頁都顯示同一份 */}
-                    {facilityInfo.echo.releases?.triOnSiteLb && (
-                      <Text fontSize="sm">
-                        有毒化學物質（TRI）廠內排放：{facilityInfo.echo.releases.triOnSiteLb.toLocaleString()} 磅
-                        （約 {Math.round(facilityInfo.echo.releases.triOnSiteLb * 0.4536).toLocaleString()} 公斤），最近申報年度
-                      </Text>
-                    )}
-                    {facilityInfo.echo.releases?.ghgCO2eTons && (
-                      <Text fontSize="sm">
-                        溫室氣體排放：{facilityInfo.echo.releases.ghgCO2eTons.toLocaleString()} 公噸 CO₂e，最近申報年度
-                      </Text>
-                    )}
-                    <ChakraLink href={facilityInfo.echo.dfrUrl} isExternal color="teal.600" fontSize="sm">
-                      EPA 設施報告（登記 ID {facilityInfo.echo.registryId}）<Icon as={FaExternalLinkAlt} mx="2px" boxSize={3} />
-                    </ChakraLink>
-                  </VStack>
-                )}
-              </VStack>
-            </CardBody>
-          </Card>
-
-          {/* Coordinates */}
-          {(facilityInfo.latitude || facilityInfo.longitude) && (
-            <Card variant="outline" borderWidth="1px" borderColor="gray.200" borderRadius="md">
-              <CardBody>
-                <VStack align="start" spacing={4}>
-                  <Heading size="md" color="green.600" mb={2}><Icon as={FaMapMarkerAlt} mr={2} />地理位置</Heading>
-                  <Divider />
-
-                  {hasCoordinates && (
-                    <Box
-                      w="100%"
-                      h={{ base: '260px', md: '340px' }}
-                      borderRadius="md"
-                      overflow="hidden"
-                      borderWidth="1px"
-                      borderColor="gray.200"
-                    >
-                      <FacilityMap
-                        lat={mapLat}
-                        lng={mapLng}
-                        name={facilityInfo.name}
-                        violationCount={facilityViolations.length}
-                        city={facilityInfo.city}
-                        state={facilityInfo.state}
-                      />
-                    </Box>
-                  )}
-
-                  <SimpleGrid columns={{ base: 1, sm: 2 }} spacing={4} width="100%">
-                    <HStack justifyContent="space-between">
-                      <Text fontWeight="bold" color="gray.600">緯度:</Text>
-                      <Text color="gray.800">{facilityInfo.latitude || 'N/A'}</Text>
-                    </HStack>
-                    <HStack justifyContent="space-between">
-                      <Text fontWeight="bold" color="gray.600">經度:</Text>
-                      <Text color="gray.800">{facilityInfo.longitude || 'N/A'}</Text>
-                    </HStack>
-                  </SimpleGrid>
-
-                  {hasCoordinates && (
-                    <>
-                      <Text fontSize="xs" color="gray.500">
-                        {coordinateAccuracy.showCircle
-                          ? `虛線圈為原始座標精度推估的誤差範圍（${coordinateAccuracy.label}）；圓點顏色對應違規筆數。`
-                          : `原始座標精度${coordinateAccuracy.label}；圓點顏色對應違規筆數。`}
-                      </Text>
-                      <Link href="/map" legacyBehavior passHref>
-                        <Button as="a" size="sm" variant="outline" colorScheme="green">
-                          在全站污染地圖檢視
-                        </Button>
-                      </Link>
-                    </>
-                  )}
-                </VStack>
-              </CardBody>
-            </Card>
-          )}
-        </VStack>
-
-        {/* Violations Table */}
-        <VStack spacing={6} align="stretch">
-          <Heading size="lg" color="green.600">環境違規記錄 ({facilityViolations.length})</Heading>
-          <Text fontSize="sm" color="gray.600">{ECHO_PROGRAMS_NOTE}</Text>
-          {facilityViolations.length > 0 ? (
-            <Box borderWidth="1px" borderRadius="lg" overflowX="auto">
-              <Table variant="simple" size="sm">
-                <Thead bg="gray.100">
-                  <Tr>
-                    <Th>案件編號</Th>
-                    <Th>發生日期</Th>
-                    <Th>類別</Th>
-                    <Th>監測期結束</Th>
-                    <Th>接收日期</Th>
-                    <Th>類型</Th>
-                    <Th>違規代碼</Th>
-                    <Th>描述</Th>
-                    <Th>備註</Th>
-                    <Th>狀態</Th>
-                    <Th isNumeric>罰款</Th>
-                  </Tr>
-                </Thead>
-                <Tbody>
-                  {facilityViolations.map((violation, index) => (
-                    <Tr key={index}>
-                      <Td>
-                        {violation.sourceUrl ? (
-                          <ChakraLink href={violation.sourceUrl} isExternal color="teal.600">
-                            {violation.caseNumber} <Icon as={FaExternalLinkAlt} mx="2px" boxSize={3} />
-                          </ChakraLink>
-                        ) : violation.caseNumber || 'N/A'}
-                      </Td>
-                      <Td whiteSpace="nowrap">{violation.date || 'N/A'}</Td>
-                      <Td minW="110px">
-                        <Badge colorScheme={programInfo(violation.program).color} fontSize="0.8em">{programInfo(violation.program).label}</Badge>
-                        {RECORD_KINDS[violation.kind] && <Text fontSize="xs" color="gray.500">{RECORD_KINDS[violation.kind]}</Text>}
-                      </Td>
-                      <Td whiteSpace="nowrap">{violation.monitoringPeriodEndDate || 'N/A'}</Td>
-                      <Td whiteSpace="nowrap">{violation.valueReceivedDate || 'N/A'}</Td>
-                      <Td>
-                        <Badge colorScheme={getViolationTypeColor(violation.type)} fontSize="0.8em" whiteSpace="normal">
-                          {violation.type || 'N/A'}
-                        </Badge>
-                      </Td>
-                      <Td>{violation.violationCode || 'N/A'}</Td>
-                      <Td maxW="300px">{violation.description || 'N/A'}</Td>
-                      <Td maxW="200px">{violation.comment || 'N/A'}</Td>
-                      <Td>
-                        <Badge colorScheme={getViolationStatusColor(violation.status)} fontSize="0.8em">
-                          {violation.status || 'N/A'}
-                        </Badge>
-                      </Td>
-                      <Td isNumeric whiteSpace="nowrap">{violation.penaltyUSD ? `US$${violation.penaltyUSD.toLocaleString()}` : '—'}</Td>
-                    </Tr>
-                  ))}
-                </Tbody>
-              </Table>
-            </Box>
-          ) : (
-            <Alert status="info">
-              <AlertIcon />
-              此廠區無相關違規記錄。
-            </Alert>
-          )}
-        </VStack>
-      </Container>
-    </Layout>
-  );
-};
-
-export default FacilityDetail;
-
-// getStaticPaths - 生成所有廠區頁面路徑
-export async function getStaticPaths() {
-  const companyIds = getAllCompanyIds();
-  const paths = [];
-
-  companyIds.forEach(companyId => {
-    const companyData = getCompanyData(companyId);
-    if (companyData && companyData.facilities) {
-      companyData.facilities.forEach(facility => {
-        paths.push({
-          params: {
-            id: companyId,
-            facilityId: facility.facilityId
-          }
-        });
-      });
-    }
-  });
-
-  return {
-    paths,
-    fallback: false
-  };
+function Fields({ entries }) {
+  return <dl className={styles.ledger}>{entries.map(([label, value]) =>
+    <div key={label}><dt>{label}</dt><dd>{present(value) ? value : '未載明'}</dd></div>
+  )}</dl>;
 }
 
-// getStaticProps - 載入特定廠區資料
+export default function FacilityDetail({ company, facility, epa }) {
+  const records = useMemo(() => unpackEpaRecords(epa).map(epaRecord), [epa]);
+  const { query } = useRouter();
+  const edition = useEdition();
+  const origin = recordOrigin(query.from);
+  const companyPath = '/companies/' + company.id;
+  const companyHref = origin?.path === companyPath ? origin.href : companyPath + '#facilities';
+  const back = origin || { href: companyHref, label: '返回' + company.name };
+  const lat = parseFloat(facility.coordinates?.latitude);
+  const lng = parseFloat(facility.coordinates?.longitude);
+  const located = Number.isFinite(lat) && Number.isFinite(lng) && !(lat === 0 && lng === 0);
+  const accuracy = located ? getCoordinateAccuracy(facility.coordinates.latitude, facility.coordinates.longitude) : null;
+  const echo = facility.echo;
+  const programs = Object.entries({air: '空氣污染監控', water: '水污染監控', waste: '廢棄物管理', toxics: '有毒物質'})
+    .filter(([key]) => facility.programs?.[key]).map(([, label]) => label);
+  const registry = <section id="facility-profile" key="facility-profile">
+    <h2 className={styles.sectionTitle}>廠區與母公司</h2>
+    <Fields entries={[
+      ['設施名稱', facility.name], ['設施 ID', facility.facilityId], ['登記 ID', facility.registryId],
+      ['地址', facility.address], ['城市', facility.city], ['州／省', facility.state],
+      ['郵遞區號', facility.zipCode], ['國家', facility.country], ['持股比例', facility.shareholding],
+      ['台灣母公司', <Link className={styles.action} href={companyHref}>{company.name}（{company.companyCode}）</Link>],
+      ['英文名稱', company.englishName], ['母公司地址', company.address],
+      ...(company.website ? [['官方網站', <a className={styles.action} href={company.website} target="_blank" rel="noreferrer">前往公司官網 ↗</a>]] : []),
+    ]} />
+    {facility.ownership?.note && <details className={styles.disclosure}><summary>母公司歸屬依據</summary><p>{facility.ownership.note}</p></details>}
+  </section>;
+  const recordSection = <section id="facility-records" key="facility-records">
+    <h2 className={styles.sectionTitle}>EPA 紀錄（{records.length.toLocaleString()}）</h2>
+    <details className={styles.disclosure}><summary>收錄範圍與計數方式</summary><p className={styles.fine}>{ECHO_PROGRAMS_NOTE}</p></details>
+    {records.length > 0
+      ? <EpaRecordList key={facility.facilityId} records={records} facilities={[facility]} singleFacility />
+      : <p>本站目前未收錄這座廠區的 EPA 違規與處分紀錄。</p>}
+  </section>;
+  const monitoring = <section id="monitoring" key="monitoring">
+    <h2 className={styles.sectionTitle}>環境監控項目</h2>
+    <p>{programs.length ? programs.join('、') : '來源未載明監控項目。'}</p>
+    {present(echo?.releases?.triOnSiteLb) && <p>最近申報年度的廠內有毒化學物質（TRI）排放為 {echo.releases.triOnSiteLb.toLocaleString()} 磅（約 {Math.round(echo.releases.triOnSiteLb * .4536).toLocaleString()} 公斤）。</p>}
+    {present(echo?.releases?.ghgCO2eTons) && <p>最近申報年度的溫室氣體（GHG）排放為 {echo.releases.ghgCO2eTons.toLocaleString()} 公噸 CO₂e。</p>}
+    {echo?.dfrUrl && <a className={styles.action} href={echo.dfrUrl} target="_blank" rel="noreferrer">EPA 設施報告（登記 ID {echo.registryId}）↗</a>}
+  </section>;
+  const location = <section id="location" key="location">
+    <h2 className={styles.sectionTitle}>地理位置</h2>
+    {located && <div className={styles.map}>
+      <FacilityMap lat={lat} lng={lng} name={facility.name} violationCount={records.length} city={facility.city} state={facility.state} />
+    </div>}
+    {!located && <p className={styles.fine}>來源未提供可定位這座廠區的座標。</p>}
+    <Fields entries={[['緯度',facility.coordinates?.latitude],['經度',facility.coordinates?.longitude]]} />
+    {accuracy && <p className={styles.fine}>原始座標精度為{accuracy.label}。{accuracy.showCircle && '虛線圈標示推估的誤差範圍。'}圓點顏色對應本站收錄的紀錄筆數。</p>}
+    {located && <Link className={styles.back} href={{pathname:'/map',query:{companies:company.companyCode,events:'0',camera:[lat,lng,accuracy.showCircle ? 12 : 14].join(',')}}}>在污染地圖查看此廠區 →</Link>}
+  </section>;
+  const sections = edition === 'company' ? [registry,recordSection,monitoring] : [recordSection,registry,monitoring];
+  sections.push(location);
+  const names = {'facility-profile':'廠區與母公司','facility-records':'EPA 紀錄','monitoring':'環境監控','location':'地理位置'};
+  return <Layout>
+    <Head><title>{facility.name}｜{company.name}｜Formosa Oversee</title></Head>
+    <article className={styles.page}>
+      <header className={styles.mast}><div className={styles.mastInner}>
+        <Link className={styles.back} href={back.href}>← {back.label}</Link>
+        <p className={styles.meta}><span>美國 EPA 廠區</span><Link className={styles.action} href={companyHref}>{company.name}</Link></p>
+        <h1 className={styles.title} lang="en">{facility.name}</h1>
+        <p className={styles.meta}>{[facility.address,facility.city,facility.state].filter(present).join(', ')}</p>
+        <div className={styles.mastTools}><a className={styles.action} href="#facility-records">查看本廠 {records.length.toLocaleString()} 筆紀錄</a>
+          {echo?.dfrUrl && <a className={styles.action} href={echo.dfrUrl} target="_blank" rel="noreferrer">EPA 廠區原始檔 ↗</a>}
+        </div>
+      </div></header>
+      <div className={[styles.inner,styles.content,styles.readingLayout].join(' ')}>
+        <nav className={styles.sideNav} aria-label="廠區頁段落">{sections.map(section => <a key={section.key} href={'#'+section.key}>{names[section.key]}</a>)}</nav>
+        <div className={styles.prose}>{sections}</div>
+      </div>
+    </article>
+  </Layout>;
+}
+
+export async function getStaticPaths() {
+  const paths = getAllCompanyIds().flatMap(id => (getCompanyData(id)?.facilities || [])
+    .map(facility => ({params: {id, facilityId:facility.facilityId}})));
+  return {paths, fallback:false};
+}
+
 export async function getStaticProps({ params }) {
-  const companyData = getCompanyData(params.id);
-
-  if (!companyData) {
-    return {
-      notFound: true
-    };
-  }
-
-  const facility = companyData.facilities?.find(f => f.facilityId === params.facilityId);
-
-  if (!facility) {
-    return {
-      notFound: true
-    };
-  }
-
-  return {
-    props: {
-      companyData,
-      facility
-    }
-  };
+  const company = getCompanyData(params.id);
+  const facility = company?.facilities?.find(f => f.facilityId === params.facilityId);
+  if (!facility) return {notFound:true};
+  const {id,name,companyCode,englishName,address,website} = company;
+  const records = (company.violations || []).filter(v => v.facilityId === facility.facilityId);
+  return {props:{
+    company:{id,name,companyCode,englishName:englishName || null,address:address || null,website:companyWebsite(website)},
+    facility,
+    epa: packEpaRecords(records)
+  }};
 }

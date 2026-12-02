@@ -1,13 +1,8 @@
 .wordmark {
-  display:inline-flex;align-items:center;gap:.32em;min-height:44px;white-space:nowrap;
-  font:600 clamp(22px,1.8vw,29px)/1 Georgia,serif;letter-spacing:-.052em;
+  display:inline-flex;align-items:center;gap:.38em;min-height:44px;white-space:nowrap;
+  font:normal 500 clamp(22px,1.8vw,29px)/1 Georgia,'Times New Roman',serif;letter-spacing:-.048em;
 }
-.wordmark i {font-weight:400;}
-/* The open upper half and solid shore share the outline of the initial O. */
-.mark {position:relative;flex:none;width:1.18em;aspect-ratio:1;border-radius:50%;overflow:hidden;}
-.mark::before,.mark::after {content:'';position:absolute;inset:0;}
-.mark::before {border:.13em solid currentColor;border-radius:50%;clip-path:inset(0 0 49%);}
-.mark::after {background:currentColor;clip-path:polygon(0 65%,100% 52%,100% 100%,0 100%);}
+.mark {flex:none;width:1.15em;aspect-ratio:1;background:currentColor;mask:url('/brand-mark.svg') center/contain no-repeat;}
 @media(max-width:460px) {
   .wordmark {font-size:clamp(17px,4.8vw,22px);}
 }

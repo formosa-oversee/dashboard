@@ -9,6 +9,7 @@
     "lint": "next lint",
     "export": "next export",
     "review:ui": "python3 scripts/review-ui-export.py",
+    "review:locales": "python3 scripts/review-locales.py",
     "deploy": "npm run build && touch out/.nojekyll && git add out/ && git commit -m \"Deploy to gh-pages\" && git subtree push --prefix out origin gh-pages",
     "download-epa": "CLOUDSDK_ACTIVE_CONFIG_NAME=formosa node scripts/download-epa-data.js",
     "fetch-data": "node scripts/fetch-gcs-data.js",
@@ -25,7 +26,8 @@
     "audit:echo": "python3 scripts/audit-echo-coverage.py",
     "supplement": "python3 scripts/build-echo-supplement.py",
     "programs": "python3 scripts/build-echo-programs.py",
-    "water": "python3 scripts/build-water-violations.py"
+    "water": "python3 scripts/build-water-violations.py",
+    "postbuild": "npm run review:ui && npm run review:locales"
   },
   "keywords": [],
   "author": "",
@@ -37,12 +39,11 @@
     "@emotion/styled": "^11.11.0",
     "chart.js": "^4.4.1",
     "framer-motion": "^11.0.5",
-    "leaflet": "^1.9.4",
     "next": "^14.1.0",
+    "ol": "^10.11.0",
     "react": "^18.2.0",
     "react-chartjs-2": "^5.2.0",
     "react-dom": "^18.2.0",
-    "react-icons": "^5.0.1",
-    "react-leaflet": "^4.2.1"
+    "react-icons": "^5.0.1"
   }
 }

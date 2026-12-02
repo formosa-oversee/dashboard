@@ -3,6 +3,8 @@ import { useRouter } from 'next/router';
 import { SITE } from '../lib/site';
 import { useEdition } from '../lib/edition';
 import Wordmark from './Wordmark';
+import {useContext} from 'react';
+import LanguageMenu, { LanguageContext } from './LanguageMenu';
 import css from '../styles/Site.module.css';
 
 const navigation = [
@@ -11,6 +13,7 @@ const navigation = [
 ];
 
 export default function Layout({ children }) {
+  const {code,choose}=useContext(LanguageContext);
   const router = useRouter();
   const edition = useEdition();
   const pathname = router.pathname;
@@ -23,11 +26,12 @@ export default function Layout({ children }) {
           {navigation.map(([href, label]) => <Link key={href} href={href}
             aria-current={(pathname === href || pathname.startsWith(href + '/')) ? 'page' : undefined}>{label}</Link>)}
         </nav>
+        <LanguageMenu/>
       </div>
     </header>
     <main id="page-content" tabIndex={-1} className={css.content}>{children}</main>
     <footer className={css.footer}><div className={css.footInner}>
-      <div><Wordmark /><p>{SITE.tagline}</p></div>
+      <div><Wordmark /><p>{SITE.tagline}</p>{code!=='zh-Hant' && <p>本頁為機器翻譯。 <button className={css.originalLanguage} onClick={()=>choose('zh-Hant')}>閱讀中文原文</button></p>}</div>
       <div className={css.footLinks}><Link href="/about">關於我們與資料來源</Link>
         <a href={SITE.instagramUrl}>Instagram</a><a href={'mailto:' + SITE.email}>聯絡我們</a>
         <a href={SITE.githubUrl}>原始碼與收錄規格</a></div>

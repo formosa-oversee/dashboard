@@ -1,3 +1,4 @@
+import { containsTerm } from '../lib/place-records';
 import { useMemo, useRef, useState } from 'react';
 import {
   Box, Button, Checkbox, HStack, Input, InputGroup, InputLeftElement, Popover, PopoverBody, PopoverContent,
@@ -19,7 +20,7 @@ const CompanyMultiSelect = ({ options, value, onChange }) => {
   const matches = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return options;
-    return options.filter((o) => [o.code, o.label, o.name].some((s) => s && s.toLowerCase().includes(q)));
+    return options.filter((o) => [o.code, o.label, o.name].some(s=>containsTerm(s,q)));
   }, [options, query]);
 
   // 依選項順序回傳，標籤列與勾選順序無關，比較好找
@@ -93,7 +94,8 @@ const CompanyMultiSelect = ({ options, value, onChange }) => {
         <WrapItem key={code}>
           <Tag size="md" bg="var(--control-tint)" color="var(--control-ink)" borderRadius="6px">
             <TagLabel>{code} {byCode.get(code)?.label}</TagLabel>
-            <TagCloseButton aria-label={`移除 ${byCode.get(code)?.label || code}`} onClick={() => {
+            <TagCloseButton sx={{'@media (pointer:coarse)': {minWidth:'44px', minHeight:'44px', marginInlineEnd:0}}}
+              aria-label={`移除 ${byCode.get(code)?.label || code}`} onClick={() => {
               toggle(code);
               triggerRef.current?.focus({preventScroll:true});
             }} />

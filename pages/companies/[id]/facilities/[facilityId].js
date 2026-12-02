@@ -8,7 +8,7 @@ import { getCompanyData, getAllCompanyIds } from '../../../../lib/gcs-api-server
 import { getCoordinateAccuracy } from '../../../../lib/coordinate-precision';
 import { ECHO_PROGRAMS_NOTE } from '../../../../lib/echo-programs';
 import { useEdition } from '../../../../lib/edition';
-import { recordOrigin } from '../../../../lib/record-navigation';
+import { recordOrigin, withOrigin } from '../../../../lib/record-navigation';
 import EpaRecordList, { epaRecord } from '../../../../components/EpaRecordList';
 import Layout from '../../../../components/Layout';
 import styles from '../../../../styles/Records.module.css';
@@ -71,7 +71,7 @@ export default function FacilityDetail({ company, facility, epa }) {
     {!located && <p className={styles.fine}>來源未提供可定位這座廠區的座標。</p>}
     <Fields entries={[['緯度',facility.coordinates?.latitude],['經度',facility.coordinates?.longitude]]} />
     {accuracy && <p className={styles.fine}>原始座標精度為{accuracy.label}。{accuracy.showCircle && '虛線圈標示推估的誤差範圍。'}圓點顏色對應本站收錄的紀錄筆數。</p>}
-    {located && <Link className={styles.back} href={{pathname:'/map',query:{companies:company.companyCode,events:'0',camera:[lat,lng,accuracy.showCircle ? 12 : 14].join(',')}}}>在污染地圖查看此廠區 →</Link>}
+    {located && <Link className={styles.back} href={{pathname:'/map',query:{companies:company.companyCode,events:'0',list:'facilities',pick:'f:'+company.id+'/'+facility.facilityId,from:withOrigin(companyPath+'/facilities/'+facility.facilityId,origin?.path==='/map' ? null : origin?.href,'location'),camera:[lat,lng,accuracy.showCircle ? 12 : 14].join(',')}}}>在污染地圖查看此廠區 →</Link>}
   </section>;
   const sections = edition === 'company' ? [registry,recordSection,monitoring] : [recordSection,registry,monitoring];
   sections.push(location);

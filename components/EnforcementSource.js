@@ -1,5 +1,4 @@
 import { Text, Link } from '@chakra-ui/react';
-import { VT_SNAPSHOT_NOTE } from '../lib/enforcement';
 
 export default function EnforcementSource({ snapshotDate, ...props }) {
   return (
@@ -8,7 +7,7 @@ export default function EnforcementSource({ snapshotDate, ...props }) {
       <Link href="https://violationtracker.goodjobsfirst.org/" isExternal textDecoration="underline">Violation Tracker</Link>
       {' 與 '}
       <Link href="https://violationtrackerglobal.goodjobsfirst.org/" isExternal textDecoration="underline">Violation Tracker Global</Link>
-      {snapshotDate ? `（${snapshotDate} 快照），${VT_SNAPSHOT_NOTE}。` : '。'}
+      {snapshotDate ? `（${snapshotDate} 快照）。` : '。'}
     </Text>
   );
 }

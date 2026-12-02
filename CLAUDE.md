@@ -37,7 +37,7 @@ npm run download-epa                          # 已內建該環境變數
 
 ## Violation Tracker 資料規範
 
-- **授權**：Good Jobs First 以書信同意本專案（非營利組織）使用 VT 資料（"Yes you're allow to use without profit"，使用者 2026-10-25 轉述）。VT 快照、`data/enforcement.json` 都進 git，公司頁「罰款紀錄」分頁公開顯示。網站上要標示來源（Violation Tracker, Good Jobs First）、快照日期與「經同意非營利使用」。不得用於營利。
+- **授權**：Good Jobs First 以書信同意本專案（非營利組織）使用 VT 資料（"Yes you're allow to use without profit"，使用者 2026-10-25 轉述）。VT 快照、`data/enforcement.json` 都進 git，公司頁「罰款紀錄」分頁公開顯示。網站顯示來源（Violation Tracker, Good Jobs First）與快照日期。不得用於營利。
 - **不要寫任何繞過 Cloudflare 的爬蟲**抓 violationtracker.goodjobsfirst.org 或 Global 站。其 Terms of Service §5.2 明文禁止，見 `docs/violation-tracker-data-access.md` 第 5 節。授權只涵蓋使用資料，不涵蓋規避技術阻擋。
 - 原始資料由人工瀏覽、訂閱下載或向 Good Jobs First 申請取得，放在 `data/violation-tracker/`。
 - 列表頁快照在 `data/violation-tracker/`，三種各自取最新日期（`build-enforcement.js`、`resolve-ownership.py` 都這樣讀），都是透過使用者自己的 Chrome（claude-in-chrome 擴充）正常瀏覽讀取，未繞過任何阻擋：
@@ -52,7 +52,7 @@ npm run download-epa                          # 已內建該環境變數
 - **ECHO 覆蓋率稽核**：`npm run audit:echo -- --exporter=<echo_exporter.zip>` 找台灣母公司在美國但 `facilities.csv` 沒有的工廠（見 `docs/enforcement-data-interface.md` 第 8 節）。ECHO 查詢 API 會回 429 限流，不要逐一打 API，改下載 EPA 全量檔 `echo.epa.gov/files/echodownloads/echo_exporter.zip` 在本機比對。
 - 這個 repo 是公開的，push 到 main 會觸發 GitHub Pages 部署。
 - **MOPS `mops_company_info.csv` 的「英文全稱」欄有整段錯一列的問題**（詳見 `docs/violation-tracker-data-access.md` 附錄）。做任何名稱匹配請用「英文簡稱」，或兩支腳本內已修正的英文全稱（以英文簡稱字首或縮寫字母順序判斷錯位），不要直接用原始「英文全稱」。
-- **污染事件**（公司頁「污染事件」分頁）：規格見 `docs/pollution-news-spec.md`。人工整理 `data/news-events.json`（每個事件附來源與封存網址）→ `npm run news`（`scripts/build-news.py` 驗證收錄門檻、依持股決定掛在哪些公司頁 → `data/news.json` → build-company-info → fetch-data）。兩個檔都進 git，CI 不需要 MOPS。研究與查證紀錄放 `docs/pollution-news-research/`。地圖頁 `/map` 的事件圖層讀 `news.json`（`getMapEvents`，元件 `components/MapEventLayer.js`），每個地點要有 `coordinates`；事件類型、狀態、精度的中文字典在 `lib/news-labels.js`，公司頁共用。
+- **污染事件**（公司頁「污染事件」分頁）：規格見 `docs/pollution-news-spec.md`。人工整理 `data/news-events.json`（每個事件附來源與封存網址）→ `npm run news`（`scripts/build-news.py` 驗證收錄門檻、依持股決定掛在哪些公司頁 → `data/news.json` → build-company-info → fetch-data）。兩個檔都進 git，CI 不需要 MOPS。研究與查證紀錄放 `docs/pollution-news-research/`。地圖頁 `/map` 的事件圖層讀 `news.json`（`getMapEvents`，元件 `components/AtlasCanvas.js 和 components/PollutionMap.js`），每個地點要有 `coordinates`；事件類型、狀態、精度的中文字典在 `lib/news-labels.js`，公司頁共用。
 - **公司 logo**：只用 `data/company-logos.json` 列的檔案（`public/logos/<代號>.<副檔名>`），`fetch-gcs-data.js` 的 `attachLogos` 依它設定 `logoUrl`，沒列的留 null，前端顯示公司名稱。`facilities.csv` 的「LOGO網址」外連到圖片搜尋縮圖或第三方網站，有的失效或不是該公司，不再使用。2026-11-01 取得 92／98 家：
   - 來源先用公司官網（MOPS 公司網址）：讀過 robots，禁止的不抓。robots 對 `*` 允許、只點名禁止 ClaudeBot 等 AI 爬蟲的網站（Cloudflare 預設版），使用者 2026-11-01 同意用自報身分的 UA `FormosaOversee research (non-commercial)` 抓（長興、永記、正瀚），`note` 寫明。官網 robots 禁止或只有白字 logo 的，改用維基百科條目資訊框的檔案。
   - 每筆記 `source`（圖檔網址）、`page`、`method`、`note`。

@@ -1,3 +1,4 @@
+import { containsTerm } from '../../lib/place-records';
 import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -15,9 +16,9 @@ export default function PlaceIndex({ countries }) {
   const term = search.trim().toLowerCase();
   const companiesFirst = edition === 'company';
   const matches = countries.flatMap(c => {
-    const global = !term || c.name.includes(term);
-    const events = global ? c.events : c.events.filter(e => e.sites.toLowerCase().includes(term));
-    const facilities = global ? c.facilities : c.facilities.filter(f => f.site.toLowerCase().includes(term));
+    const global = !term || containsTerm(c.name,term);
+    const events = global ? c.events : c.events.filter(e => containsTerm(e.sites,term) || containsTerm(e.title,term));
+    const facilities = global ? c.facilities : c.facilities.filter(f => containsTerm(f.site,term));
     if (!events.length && !facilities.length) return [];
     const codes = new Set([...events.flatMap(e => e.codes), ...facilities.map(f => f.code)]);
     return [{ ...c, events:events.length, facilities:facilities.length, latest:events[0]?.title || facilities[0]?.site,

@@ -1,4 +1,5 @@
 import { sourceLabel } from '../lib/news-labels';
+import {currentLocale,translate} from '../lib/language';
 import styles from '../styles/Records.module.css';
 import css from '../styles/Event.module.css';
 
@@ -18,7 +19,7 @@ function SourceRow({ source, grouped }) {
       {source.language && <span>{languages[source.language] || source.language}</span>}
     </p>
     <h3 className={styles.itemTitle}>
-      <a className={css.original} href={source.url} lang={source.language} hrefLang={source.language} target="_blank" rel="noreferrer">
+      <a className={css.original} href={source.url} lang={translate(source.title)===source.title ? source.language : currentLocale()} hrefLang={source.language} target="_blank" rel="noreferrer">
         <span>{source.title}</span><span aria-hidden="true">↗</span>
       </a>
     </h3>

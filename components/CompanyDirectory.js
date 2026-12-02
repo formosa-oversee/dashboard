@@ -1,3 +1,4 @@
+import { currentLocale, translate } from '../lib/language';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -71,6 +72,7 @@ export default function CompanyDirectory({ companies, snapshotDate, compact = fa
 
   function params(q, filter, selectedSort, count) {
     const p = new URLSearchParams();
+    if(currentLocale()!=='zh-Hant') p.set('lang',currentLocale());
     if (q.trim()) p.set('q', q.trim());
     if (filter !== 'all') p.set('source', filter);
     if (selectedSort) p.set('sort', selectedSort);
@@ -84,7 +86,7 @@ export default function CompanyDirectory({ companies, snapshotDate, compact = fa
   const term = normalize(query);
   const results = companies.filter(c =>
     (source === 'all' || c[sourceField[source]]) &&
-    (!term || [c.name, c.companyCode, c.englishName, c.industry, ...c.aliases, ...c.facilityTerms].some(value => normalize(value).includes(term)))
+    (!term || [c.name, c.companyCode, c.englishName, c.industry, ...c.aliases, ...c.facilityTerms].some(value => normalize(value).includes(term) || normalize(translate(value)).includes(term)))
   ).sort((a, b) => {
     for (const key of sortFields[order]) {
       const delta = (b[key] || 0) - (a[key] || 0);

@@ -23,6 +23,7 @@
 .rowSide span {display:block;color:#233c31;font-weight:600;margin-bottom:3px;}
 .rowBody h3 {font-size:clamp(17px,1.7vw,22px);font-weight:650;line-height:1.55;}
 .rowBody h3 a:hover {text-decoration:underline;text-underline-offset:4px;}
+.rowBody h3 a:focus-visible,.companyShortcut:focus-visible {outline:2px solid var(--control-ring);outline-offset:4px;}
 .rowBody p,.recordLinks {margin-top:7px;line-height:1.65;}
 .evidence,.companyShortcut {display:inline-flex;align-items:center;gap:6px;min-height:36px;color:#28583f;font-size:14px;text-decoration:underline;text-underline-offset:3px;}
 .companyShortcut {margin-top:10px;}

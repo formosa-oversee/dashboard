@@ -13,28 +13,30 @@ const PAGE_SIZE = 10;
 const LABEL = { event: '事件', company: '企業', all: '全部' };
 const stringParam = value => typeof value === 'string' ? value : '';
 
-function Result({ hit, from }) {
+function Result({ hit, resultsUrl }) {
   const { item } = hit;
   const company = hit.kind === 'company';
+  const anchor = 'result-' + hit.kind + '-' + item.id;
+  const from = resultsUrl + '#' + anchor;
   const href = withOrigin((company ? '/companies/' : '/events/') + item.id, from);
   const title = company ? item.aliases[0] || item.name : item.title;
   return <li className={css.row}>
     <div className={css.rowSide}>{company ? <><span>{item.companyCode}</span>{item.industry}</> :
       <><span>{item.period}</span>{item.countries.join('、')}</>}</div>
     <div className={css.rowBody}>
-      <h3><Link href={href} prefetch={false}>{title}</Link></h3>
+      <h3><Link tabIndex={0} id={anchor} href={href} prefetch={false}>{title}</Link></h3>
       {company ? <>
         {title !== item.name && <p>{item.name}</p>}
         {hit.relatedEvent && <p>相關事件 · {hit.relatedEvent}</p>}
         <div className={css.recordLinks} aria-label="企業全部紀錄">
           {[[item.newsCount, '件環境事件', 'news'], [item.enforcementCount, '筆罰款', 'enforcement'], [item.facilityCount, '座美國廠區', 'facilities']]
             .filter(([count]) => count > 0).map(([count, label, hash]) =>
-              <Link href={href + '#' + hash} key={hash} prefetch={false}>{count} {label}</Link>)}
+              <Link tabIndex={0} href={href + '#' + hash} key={hash} prefetch={false}>{count} {label}</Link>)}
         </div>
         {!item.inEpaData && <p>本站美國 EPA 資料未涵蓋這家公司</p>}
       </> : <>
         <p>{[EVENT_TYPES[item.type]?.label, EVENT_STATUSES[item.status]?.label, ...item.owners].filter(Boolean).join(' · ')}</p>
-        {item.sourceCount > 0 && <Link className={css.evidence} href={href + '#sources'} prefetch={false}
+        {item.sourceCount > 0 && <Link tabIndex={0} className={css.evidence} href={href + '#sources'} prefetch={false}
           aria-label={title + '，查閱 ' + item.sourceCount + ' 筆來源'}>查閱 {item.sourceCount} 筆來源</Link>}
       </>}
     </div>
@@ -69,12 +71,34 @@ export default function HomeDiscovery({ companies, events }) {
       a.kind === 'event' ? b.item.date.localeCompare(a.item.date) : a.item.companyCode.localeCompare(b.item.companyCode)));
   const pages = Math.ceil(rows.length / PAGE_SIZE);
   const page = Math.min(state.page, pages || 1);
-  const from = resultsPath({...state, page, view: kind}) + '#results';
+  const resultsUrl = resultsPath({...state, page, view: kind});
+  const from = resultsUrl + '#company-shortcut';
+  useEffect(() => {
+    if (!router.isReady) return;
+    const anchor = window.location.hash.slice(1);
+    if (!(anchor.startsWith('result-') || anchor === 'company-shortcut')) return;
+    const frame = requestAnimationFrame(() => {
+      const link = document.getElementById(anchor);
+      if (link) {
+        link.focus({preventScroll:true});
+        link.scrollIntoView({block:'center', behavior:'instant'});
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [router.isReady, router.asPath]);
   function path(change) { return resultsPath({...state, page:1, ...change}); }
   function update(change) { return router.push(path(change), undefined, { shallow:true, scroll:false }); }
   function newQueryPath(q) {
     const view = state.view === 'all' && !q ? '' : state.view;
-    return resultsPath({q, view: Object.hasOwn(LABEL, view) ? view : ''});
+    return resultsPath({...state, page:1, q, view: Object.hasOwn(LABEL, view) ? view : ''});
+  }
+  const recovery = [];
+  if (!rows.length && activeFilterCount && hits.event.length) {
+    const withoutCountry = hits.event.filter(({item}) => !state.type || item.type === state.type);
+    const withoutType = hits.event.filter(({item}) => !state.country || item.countries.includes(state.country));
+    if (state.country && withoutCountry.length) recovery.push(['清除地區篩選', {country:''}, withoutCountry.length]);
+    if (state.type && withoutType.length) recovery.push(['清除類型篩選', {type:''}, withoutType.length]);
+    if (!recovery.length) recovery.push(['清除兩個篩選', {country:'', type:''}, hits.event.length]);
   }
   useEffect(() => {
     if (document.activeElement !== input.current && input.current) input.current.value = state.q;
@@ -120,10 +144,10 @@ export default function HomeDiscovery({ companies, events }) {
     <div className={css.body}>
       <nav className={css.tabs} aria-label="結果類別">
         {[edition,otherKind,...(state.q ? ['all'] : [])].map(value =>
-          <Link key={value} href={path({view:value,country:'',type:''})} shallow scroll={false}
+          <Link key={value} href={path(value === kind ? {view:value} : {view:value,country:'',type:''})} shallow scroll={false}
             aria-current={kind === value ? 'page' : undefined}>{LABEL[value]} <span>{value === 'all' ? hits.event.length + hits.company.length : hits[value].length}</span></Link>)}
       </nav>
-      {directCompany && <Link className={css.companyShortcut} href={withOrigin('/companies/' + directCompany.id, from)} prefetch={false}>
+      {directCompany && <Link id="company-shortcut" className={css.companyShortcut} href={withOrigin('/companies/' + directCompany.id, from)} prefetch={false}>
         查看{directCompany.aliases[0] || directCompany.name}（{directCompany.companyCode}）的公司紀錄 <FiArrowRight aria-hidden="true" />
       </Link>}
       <div id="results" className={css.resultHead}>
@@ -141,9 +165,12 @@ export default function HomeDiscovery({ companies, events }) {
         {(state.country || state.type) && <Link href={path({country:'',type:''})} shallow scroll={false}>清除篩選</Link>}
         <span>{state.q ? '依關聯程度排列' : '依事件日期由近到遠排列'}</span>
       </div>}
-      <ul className={css.list}>{rows.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE).map(hit=><Result key={hit.kind + hit.item.id} hit={hit} from={from}/>)}</ul>
-      {!rows.length && <div className={css.empty}><h3>目前收錄的資料沒有符合項目</h3>
-        <p>可以改用地名、公司簡稱或股票代號再查一次。</p><Link href="/search">瀏覽全部紀錄 <FiArrowRight /></Link></div>}
+      <ul className={css.list}>{rows.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE).map(hit=><Result key={hit.kind + hit.item.id} hit={hit} resultsUrl={resultsUrl}/>)}</ul>
+      {!rows.length && <div className={css.empty}>
+        {recovery.length ? <><h3>目前的篩選條件沒有符合的事件</h3>
+          {recovery.map(([label, changes, count]) => <p key={label}><Link href={path(changes)} shallow scroll={false}>{label}，查看 {count} 件事件 <FiArrowRight /></Link></p>)}</> :
+          <><h3>目前收錄的資料沒有符合項目</h3><p>可以改用地名、公司簡稱或股票代號再查一次。</p><Link href="/search">瀏覽全部紀錄 <FiArrowRight /></Link></>}
+      </div>}
       {pages > 1 && <nav className={css.paging} aria-label="結果分頁">
         {page > 1 && <Link href={path({view:kind,page:page-1})+'#results'}>上一頁</Link>}
         <span>第 {page} 頁／共 {pages} 頁</span>

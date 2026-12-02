@@ -1,0 +1,7 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "jsxImportSource": "@formosa/locale",
+    "paths": { "@formosa/locale/*": ["lib/locale-runtime/*"] }
+  }
+}

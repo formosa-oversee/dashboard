@@ -5,6 +5,7 @@ import Layout from '../../components/Layout';
 import PlaceSearch, { updatePlaceQuery } from '../../components/PlaceSearch';
 import { useEdition } from '../../lib/edition';
 import { getPlaces } from '../../lib/places-server';
+import { eventMatches, facilityMatches } from '../../lib/place-records';
 import { EVENT_STATUSES } from '../../lib/news-labels';
 import { recordOrigin, withOrigin } from '../../lib/record-navigation';
 import styles from '../../styles/Places.module.css';
@@ -30,8 +31,8 @@ export default function Country({ country }) {
   const returnPath = router.asPath;
   const origin = recordOrigin(router.query.from);
   const parent = origin?.path === '/places' ? origin.href : '/places';
-  const events = country.events.filter(e => [...e.sites, e.title, ...e.companies.flatMap(c => [c.name, c.code])].join(' ').toLowerCase().includes(term));
-  const facilities = country.facilities.filter(f => [f.city,f.state,f.id,f.name,f.companyName,f.companyId].join(' ').toLowerCase().includes(term));
+  const events = country.events.filter(e => eventMatches(e.title, e.sites, e.companies, term));
+  const facilities = country.facilities.filter(f => facilityMatches(f, term));
   const companies = companiesFor(events, facilities);
   const rows = { events, companies, facilities };
   const kinds = ['events', 'companies', ...(country.facilities.length ? ['facilities'] : [])];
@@ -40,7 +41,11 @@ export default function Country({ country }) {
   const limit = Math.max(12, parseInt(router.query.n, 10) || 12);
   const collection = rows[kind];
   const totalCompanies = companiesFor(country.events, country.facilities).length;
-  const mapLink = { pathname:'/map', query:{ country:country.name, from:returnPath } };
+  const mapQuery = {country:country.name, from:returnPath};
+  if (term) mapQuery.q = search.trim();
+  if (kind === 'facilities') Object.assign(mapQuery, {list:'facilities', events:'0'});
+  if (kind === 'events') Object.assign(mapQuery, {list:'events', facilities:'0'});
+  const mapLink = {pathname:'/map', query:mapQuery};
 
   return <Layout>
     <Head><title>{country.name}的環境紀錄｜Formosa Oversee</title></Head>
@@ -48,14 +53,15 @@ export default function Country({ country }) {
       <Link href={parent} className={styles.back}>← 所有地點</Link>
       <header className={styles.header}>
         <div><h1>{country.name}的環境紀錄</h1><p>{country.events.length} 起事件 · {totalCompanies} 家台灣企業{country.facilities.length > 0 && ' · ' + country.facilities.length + ' 筆 EPA 廠區登記'}</p></div>
-        <Link className={styles.textLink} href={mapLink}>在地圖上查看 ↗</Link>
       </header>
       <PlaceSearch label="在此地區搜尋廠名、公司或事件" value={search} onChange={q => updatePlaceQuery(router, { q, n:'' })} />
       <div className={styles.tabs} role="group" aria-label="紀錄類別">{kinds.map(key =>
         <button key={key} type="button" aria-pressed={kind === key} onClick={() => updatePlaceQuery(router,{kind:key,n:''})}>
           {labels[key]} {rows[key].length}
         </button>)}</div>
-      <div className={styles.byline}><h2>{labels[kind]}</h2><span role="status">{collection.length} 筆{kind === 'events' && ' · 依事件起始日期'}</span></div>
+      <div className={styles.byline}><h2>{labels[kind]}</h2><span role="status">{collection.length} 筆{kind === 'events' && ' · 依事件起始日期'}</span>
+        {collection.length > 0 && <Link className={styles.textLink} href={mapLink}>{kind === 'companies' ? '在地圖查看相關地點' : '在地圖查看這 ' + collection.length + (kind === 'facilities' ? ' 筆廠區' : ' 起事件')} ↗</Link>}
+      </div>
       <ul className={styles.list}>
         {kind === 'events' && events.slice(0,limit).map(e =>
           <li className={styles.record} key={e.id}><span className={styles.meta}>{e.period} · {EVENT_STATUSES[e.status]?.label || e.status}</span>

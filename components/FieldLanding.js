@@ -6,6 +6,8 @@ import styles from '../styles/FieldLanding.module.css';
 
 import { scenes } from './report/field-scenes';
 import Wordmark from './Wordmark';
+import {currentLocale} from '../lib/language';
+import LanguageMenu from './LanguageMenu';
 import { withOrigin } from '../lib/record-navigation';
 
 export default function FieldLanding({
@@ -63,6 +65,7 @@ export default function FieldLanding({
         <Link href="/search?view=event">瀏覽事件</Link>
         <Link href="/reports">專題報導</Link>
       </nav>
+      <LanguageMenu/>
     </header>
 
     <section className={styles.query}>
@@ -70,12 +73,15 @@ export default function FieldLanding({
       <form action="/search" role="search" className={styles.search} onFocus={() => setSearchFocus(true)}
         onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setSearchFocus(false); }}>
         <FiSearch aria-hidden="true" />
+        {currentLocale()!=='zh-Hant' && <input type="hidden" name="lang" value={currentLocale()}/> }
         <input name="q" type="search" required aria-label="搜尋環境事件、公司或地點" placeholder="搜尋環境事件、公司或地點" />
         <button type="submit" aria-label="搜尋"><FiArrowRight /></button>
       </form>
     </section>
 
-    <footer className={styles.footer}>
+    <footer className={styles.footer} onFocus={e => {
+      if (!e.currentTarget.contains(e.relatedTarget) && e.target.matches(':focus-visible')) setPaused(true);
+    }}>
       <div className={styles.caption} key={current.name}>
         <span className={styles.location} lang="en" aria-hidden="true">{current.name}</span>
         <Link href={withOrigin('/reports/' + current.report, '/?scene=' + encodeURIComponent(current.name))} className={styles.story} aria-label={'閱讀' + current.place + '的專題報導'}>

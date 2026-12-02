@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { FiArrowRight, FiSearch } from 'react-icons/fi';
+import { FiArrowRight, FiChevronDown, FiSearch } from 'react-icons/fi';
 import { useEdition } from '../lib/edition';
 import { EVENT_STATUSES, EVENT_TYPES } from '../lib/news-labels';
 import { resultsPath, searchDirectory } from '../lib/home-discovery';
@@ -19,19 +19,23 @@ function Result({ hit, from }) {
   const title = company ? item.aliases[0] || item.name : item.title;
   return <li className={css.row}>
     <div className={css.rowSide}>{company ? <><span>{item.companyCode}</span>{item.industry}</> :
-      <><span>{item.date}</span>{item.countries.join('、')}</>}</div>
+      <><span>{item.period}</span>{item.countries.join('、')}</>}</div>
     <div className={css.rowBody}>
-      <h3><Link href={href}>{title}</Link></h3>
+      <h3><Link href={href} prefetch={false}>{title}</Link></h3>
       {company ? <>
         {title !== item.name && <p>{item.name}</p>}
         {hit.relatedEvent && <p>相關事件 · {hit.relatedEvent}</p>}
         <div className={css.recordLinks} aria-label="企業全部紀錄">
           {[[item.newsCount, '件環境事件', 'news'], [item.enforcementCount, '筆罰款', 'enforcement'], [item.facilityCount, '座美國廠區', 'facilities']]
             .filter(([count]) => count > 0).map(([count, label, hash]) =>
-              <Link href={href + '#' + hash} key={hash}>{count} {label}</Link>)}
+              <Link href={href + '#' + hash} key={hash} prefetch={false}>{count} {label}</Link>)}
         </div>
         {!item.inEpaData && <p>本站美國 EPA 資料未涵蓋這家公司</p>}
-      </> : <p>{[EVENT_TYPES[item.type]?.label, EVENT_STATUSES[item.status]?.label, ...item.owners].filter(Boolean).join(' · ')}</p>}
+      </> : <>
+        <p>{[EVENT_TYPES[item.type]?.label, EVENT_STATUSES[item.status]?.label, ...item.owners].filter(Boolean).join(' · ')}</p>
+        {item.sourceCount > 0 && <Link className={css.evidence} href={href + '#sources'} prefetch={false}
+          aria-label={title + '，查閱 ' + item.sourceCount + ' 筆來源'}>查閱 {item.sourceCount} 筆來源</Link>}
+      </>}
     </div>
   </li>;
 }
@@ -42,6 +46,7 @@ export default function HomeDiscovery({ companies, events }) {
   const input = useRef(null);
   const resultHeading = useRef(null);
   const pendingSearch = useRef(null);
+  const [showFilters, setShowFilters] = useState(null);
   const state = {
     q: stringParam(router.query.q).trim(), view: stringParam(router.query.view),
     country: stringParam(router.query.country), type: stringParam(router.query.type),
@@ -50,9 +55,14 @@ export default function HomeDiscovery({ companies, events }) {
   const hits = useMemo(() => searchDirectory(companies, events, state.q), [companies, events, state.q]);
   const otherKind = edition === 'company' ? 'event' : 'company';
   const preferred = state.q && !hits[edition].length && hits[otherKind].length ? otherKind : edition;
-  const kind = Object.hasOwn(LABEL, state.view) ? state.view : preferred;
+  const hasView = Object.hasOwn(LABEL, state.view) && (state.view !== 'all' || Boolean(state.q));
+  const kind = hasView ? state.view : (state.country || state.type ? 'event' : preferred);
+  const exactCompanies = hits.company.filter(hit => hit.exactMatch);
+  const directCompany = kind === 'event' && exactCompanies.length === 1 ? exactCompanies[0].item : null;
   const countries = useMemo(() => [...new Set(events.flatMap(event => event.countries))].sort((a,b) => a.localeCompare(b,'zh-Hant')), [events]);
   const eventRows = hits.event.filter(({item}) => (!state.country || item.countries.includes(state.country)) && (!state.type || item.type === state.type));
+  const activeFilterCount = Number(Boolean(state.country)) + Number(Boolean(state.type));
+  const filtersOpen = showFilters ?? activeFilterCount > 0;
   const rows = (kind === 'event' ? eventRows : kind === 'company' ? hits.company : [...hits.company, ...eventRows]).slice()
     .sort((a,b) => b.score - a.score || (a.kind !== b.kind ? a.kind === edition ? -1 : 1 :
       a.kind === 'event' ? b.item.date.localeCompare(a.item.date) : a.item.companyCode.localeCompare(b.item.companyCode)));
@@ -61,6 +71,10 @@ export default function HomeDiscovery({ companies, events }) {
   const from = resultsPath({...state, page, view: kind}) + '#results';
   function path(change) { return resultsPath({...state, page:1, ...change}); }
   function update(change) { return router.push(path(change), undefined, { shallow:true, scroll:false }); }
+  function newQueryPath(q) {
+    const view = state.view === 'all' && !q ? '' : state.view;
+    return resultsPath({q, view: Object.hasOwn(LABEL, view) ? view : ''});
+  }
   useEffect(() => {
     if (document.activeElement !== input.current && input.current) input.current.value = state.q;
   }, [state.q]);
@@ -80,14 +94,15 @@ export default function HomeDiscovery({ companies, events }) {
     pendingSearch.current = setTimeout(() => {
       const q = input.current?.value.trim();
       if (q !== undefined && q !== state.q) {
-        router.replace(resultsPath({q}), undefined, {shallow:true, scroll:false});
+        router.replace(newQueryPath(q), undefined, {shallow:true, scroll:false});
       }
     }, 260);
   }
   function submit(e) {
     e.preventDefault();
     clearTimeout(pendingSearch.current);
-    update({q: input.current.value.trim(), view:'', country:'', type:''}).then(() => resultHeading.current?.focus({preventScroll:true}));
+    router.push(newQueryPath(input.current.value.trim()), undefined, {shallow:true, scroll:false})
+      .then(() => resultHeading.current?.focus({preventScroll:true}));
   }
 
   return <div className={css.directory}>
@@ -107,17 +122,24 @@ export default function HomeDiscovery({ companies, events }) {
           <Link key={value} href={path({view:value,country:'',type:''})} shallow scroll={false}
             aria-current={kind === value ? 'page' : undefined}>{LABEL[value]} <span>{value === 'all' ? hits.event.length + hits.company.length : hits[value].length}</span></Link>)}
       </nav>
-      {kind === 'event' && <div className={css.filters}>
+      {directCompany && <Link className={css.companyShortcut} href={withOrigin('/companies/' + directCompany.id, from)} prefetch={false}>
+        查看{directCompany.aliases[0] || directCompany.name}（{directCompany.companyCode}）的公司紀錄 <FiArrowRight aria-hidden="true" />
+      </Link>}
+      <div id="results" className={css.resultHead}>
+        <h2 ref={resultHeading} tabIndex={-1} aria-live="polite">{state.q && <>「{state.q}」 · </>}{rows.length} {kind === 'event' ? '件事件' : kind === 'company' ? '家企業' : '筆結果'}</h2>
+        {kind === 'event' ? <button type="button" className={css.filterToggle} aria-expanded={filtersOpen}
+          aria-controls="event-filters" onClick={() => setShowFilters(!filtersOpen)}>
+          篩選事件{activeFilterCount > 0 && '（' + activeFilterCount + '）'} <FiChevronDown aria-hidden="true" />
+        </button> : <span>{state.q ? '依關聯程度' : '依股票代號'}</span>}
+      </div>
+      {kind === 'event' && <div className={css.filters} id="event-filters" hidden={!filtersOpen}>
         <label>地區<select value={state.country} onChange={e=>update({view:kind,country:e.target.value})}>
           <option value="">全部地區</option>{countries.map(v=><option key={v}>{v}</option>)}</select></label>
         <label>事件類型<select value={state.type} onChange={e=>update({view:kind,type:e.target.value})}>
           <option value="">全部類型</option>{Object.entries(EVENT_TYPES).map(([v,s])=><option key={v} value={v}>{s.label}</option>)}</select></label>
         {(state.country || state.type) && <Link href={path({country:'',type:''})} shallow scroll={false}>清除篩選</Link>}
+        <span>{state.q ? '依關聯程度排列' : '依事件日期由近到遠排列'}</span>
       </div>}
-      <div id="results" className={css.resultHead}>
-        <h2 ref={resultHeading} tabIndex={-1} aria-live="polite">{state.q && <>「{state.q}」 · </>}{rows.length} {kind === 'event' ? '件事件' : kind === 'company' ? '家企業' : '筆結果'}</h2>
-        <span>{state.q ? '依關聯程度' : kind === 'event' ? '由近到遠' : '依股票代號'}</span>
-      </div>
       <ul className={css.list}>{rows.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE).map(hit=><Result key={hit.kind + hit.item.id} hit={hit} from={from}/>)}</ul>
       {!rows.length && <div className={css.empty}><h3>目前收錄的資料沒有符合項目</h3>
         <p>可以改用地名、公司簡稱或股票代號再查一次。</p><Link href="/search">瀏覽全部紀錄 <FiArrowRight /></Link></div>}

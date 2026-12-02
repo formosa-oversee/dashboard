@@ -12,11 +12,6 @@
 .footInner {display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:24px;padding-block:32px 40px;}
 .footInner p {font-size:13px;color:#526257;}
 .footLinks {max-width:310px;gap:0 20px;}
-.editions {font-size:13px;}
-.editions > a {display:inline-flex;min-height:32px;align-items:center;text-decoration:underline;text-underline-offset:3px;}
-.editions div {display:flex;gap:2px;}
-.editions div a {padding:7px 10px;min-height:38px;display:inline-flex;align-items:center;border:1px solid #a6b6a8;}
-.editions [aria-current] {background:#254d3a;color:white;}
 .site :is(a,button,input,select,summary):focus-visible {outline:2px solid #1c6b51;outline-offset:3px;}
 .skip {position:absolute;left:12px;top:5px;z-index:5000;transform:translateY(-180%);background:white;padding:10px;}
 .skip:focus {transform:none;}

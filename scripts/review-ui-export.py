@@ -54,6 +54,17 @@ def review():
                 for key in ("url", "archiveUrl"):
                     if source.get(key) and source[key] not in pages[path].targets:
                         errors.append(f"{path} missing source link {source[key]}")
+            if event["sources"] and "sources" not in pages[path].ids:
+                errors.append(f"{path} missing the sources section targeted by search results")
+    if events and "/search" in pages:
+        targets = pages["/search"].targets
+        result_links = {href for href in targets if href.startswith("/events/") and not urlsplit(href).fragment}
+        if not result_links:
+            errors.append("the public search page needs event results in its initial HTML")
+        sourced_events = {"/events/" + event["id"] for event in events if event["sources"]}
+        for href in sorted(result_links):
+            if urlsplit(href).path in sourced_events and href + "#sources" not in targets:
+                errors.append(f"search result {href} is missing its evidence shortcut")
     required.update("/reports/" + file.stem for file in (ROOT / "content/reports").glob("*.js") if file.stem != "index")
     errors.extend(f"missing page {path}" for path in sorted(required - pages.keys()))
 
@@ -63,6 +74,8 @@ def review():
             if url.hostname != "preview.invalid":
                 continue
             local = unquote(url.path).rstrip("/") or "/"
+            if local == "/versions" and path != "/versions":
+                errors.append(f"{path} includes a design review link in the public layout")
             if local not in pages and not (OUT / local.lstrip("/")).is_file():
                 errors.append(f"{path} links to missing {target}")
     return len(pages), errors

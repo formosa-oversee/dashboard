@@ -10,6 +10,10 @@
 .tabs span,.rowSide {font-variant-numeric:tabular-nums;}
 .tabs span {font-size:.82em;}
 .filters {display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;padding:15px 0;}
+.filters[hidden] {display:none;}
+.filters>span {font-size:13px;color:#536456;}
+.filterToggle {display:inline-flex;align-items:center;justify-content:flex-end;gap:4px;min-height:44px;flex-shrink:0;color:#28583f;font-size:14px;}
+.filterToggle[aria-expanded="true"] svg {transform:rotate(180deg);}
 .filters label {display:flex;align-items:center;gap:6px;font-size:14px;}
 .filters select {background:transparent;border:1px solid #aebaae;padding:6px 4px;min-height:38px;border-radius:4px;}
 .filters a,.recordLinks a,.empty a,.paging a {color:#28583f;text-decoration:underline;text-underline-offset:3px;}
@@ -23,6 +27,8 @@
 .rowBody h3 {font-size:clamp(17px,1.7vw,22px);font-weight:650;line-height:1.55;}
 .rowBody h3 a:hover {text-decoration:underline;text-underline-offset:4px;}
 .rowBody p,.recordLinks {margin-top:7px;line-height:1.65;}
+.evidence,.companyShortcut {display:inline-flex;align-items:center;gap:6px;min-height:36px;color:#28583f;font-size:14px;text-decoration:underline;text-underline-offset:3px;}
+.companyShortcut {margin-top:10px;}
 .recordLinks,.paging {display:flex;gap:8px 20px;flex-wrap:wrap;}
 .recordLinks a,.paging {font-size:14px;}
 .paging {justify-content:center;align-items:center;padding:24px 0;}

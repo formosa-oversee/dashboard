@@ -30,16 +30,15 @@ export default function Versions({ event, company }) {
               <h3>{isEvent ? event.title : company.name}</h3>
               <p>{isEvent ? '越南河靜' : event.title}</p>
             </div>
-            <Link className={styles.choose} href={editionLink('/search?q=河靜',id)}>用這版查河靜 <FiArrowRight aria-hidden="true" /></Link>
+            <Link className={styles.choose} href={editionLink('/search?q=河靜&view=' + id,id)}>用這版查河靜 <FiArrowRight aria-hidden="true" /></Link>
             <div className={styles.links}>
-              <Link href={editionLink('/',id)}>從首頁開始</Link>
               <Link href={editionLink(record,id)}>看同一件事件</Link>
               <Link href={editionLink('/companies/tw-'+company.code,id)}>看同一家公司</Link>
             </div>
           </section>;
         })}
       </div>
-      <p className={styles.note}>內頁頁尾可以在原頁切換閱讀順序。另開兩個分頁，也可以並排比較。</p>
+      <p className={styles.note}>網站已採用「先看事件」。此頁保留兩種排法的單頁預覽。<Link href="/">前往首頁 →</Link></p>
     </div>
   </Layout>;
 }

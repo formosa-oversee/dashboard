@@ -1,6 +1,5 @@
 import { ChakraProvider } from '@chakra-ui/react';
 import theme from '../lib/theme';
-import { EditionProvider } from '../lib/edition';
 import Head from 'next/head';
 import '../styles/globals.css';
 import { useEffect } from 'react';
@@ -41,9 +40,9 @@ function MyApp({ Component, pageProps }) {
           `
         }} />
       </Head>
-      <EditionProvider><Component {...pageProps} /></EditionProvider>
+      <Component {...pageProps} />
     </ChakraProvider>
   );
 }
 
-export default MyApp; 
+export default MyApp;

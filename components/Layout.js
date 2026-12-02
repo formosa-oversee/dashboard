@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { SITE } from '../lib/site';
-import { editionLink, useEdition } from '../lib/edition';
+import { useEdition } from '../lib/edition';
 import Wordmark from './Wordmark';
 import css from '../styles/Site.module.css';
 
@@ -31,12 +31,6 @@ export default function Layout({ children }) {
       <div className={css.footLinks}><Link href="/about">關於我們與資料來源</Link>
         <a href={SITE.instagramUrl}>Instagram</a><a href={'mailto:' + SITE.email}>聯絡我們</a>
         <a href={SITE.githubUrl}>原始碼與收錄規格</a></div>
-      <div className={css.editions} role="group" aria-label="閱讀順序">
-        <Link href="/versions">比較兩個版本</Link>
-        <div>{[['event','事件優先'],['company','企業優先']].map(([id, label]) =>
-          <Link key={id} href={editionLink(router.isReady ? router.asPath : '/versions', id)}
-            scroll={false} aria-current={edition === id ? 'true' : undefined}>{label}</Link>)}</div>
-      </div>
     </div></footer>
   </div>;
 }

@@ -1,0 +1,17 @@
+{
+  "facility": "Stabilimento Siderurgico di Aosta",
+  "operator": "Cogne Acciai Speciali S.p.A.",
+  "permit": "https://www.mase.gov.it/sites/default/files/archivio/allegati/emission_trading/deliberazioni_2024/deliberazione_57_2024.pdf#page=5",
+  "ownership": "https://www.cogne.com/en/post/press-release-2",
+  "url": "https://climate.ec.europa.eu/document/download/53018483-62b3-499e-9ab9-b4a831cc44f4_en?filename=verified_emissions_2025_en.xlsx",
+  "extractedByCommission": "2026-04-01",
+  "sha256": "8f4e628d9d8d7decb0a9bae4cde067442dec9a25c12ec2a561f52687cfb6b99a",
+  "years": {
+    "2023": 87962,
+    "2024": 92893,
+    "2025": 81971
+  },
+  "registry": "IT",
+  "installation": "73",
+  "permitId": "IT-A-92"
+}

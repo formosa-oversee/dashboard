@@ -1,5 +1,7 @@
 import { useMemo } from 'react';
 import Head from 'next/head';
+import AnnualEmissions from '../../../../components/AnnualEmissions';
+import { getAnnualEmissions, annualSources } from '../../../../lib/annual-emissions-server';
 import { packEpaRecords, unpackEpaRecords, companyWebsite } from '../../../../lib/record-data';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
@@ -22,7 +24,7 @@ function Fields({ entries }) {
   )}</dl>;
 }
 
-export default function FacilityDetail({ company, facility, epa }) {
+export default function FacilityDetail({ company, facility, epa, annual, sources }) {
   const records = useMemo(() => unpackEpaRecords(epa).map(epaRecord), [epa]);
   const { query } = useRouter();
   const edition = useEdition();
@@ -74,8 +76,9 @@ export default function FacilityDetail({ company, facility, epa }) {
     {located && <Link className={styles.back} href={{pathname:'/map',query:{companies:company.companyCode,events:'0',list:'facilities',pick:'f:'+company.id+'/'+facility.facilityId,from:withOrigin(companyPath+'/facilities/'+facility.facilityId,origin?.path==='/map' ? null : origin?.href,'location'),camera:[lat,lng,accuracy.showCircle ? 12 : 14].join(',')}}}>在污染地圖查看此廠區 →</Link>}
   </section>;
   const sections = edition === 'company' ? [registry,recordSection,monitoring] : [recordSection,registry,monitoring];
+  if (annual) sections.push(<AnnualEmissions key="annual-emissions" annual={annual} sources={sources}/>);
   sections.push(location);
-  const names = {'facility-profile':'廠區與母公司','facility-records':'EPA 紀錄','monitoring':'環境監控','location':'地理位置'};
+  const names = {'annual-emissions':'逐年排放申報','facility-profile':'廠區與母公司','facility-records':'EPA 紀錄','monitoring':'環境監控','location':'地理位置'};
   return <Layout>
     <Head><title>{facility.name}｜{company.name}｜Formosa Oversee</title></Head>
     <article className={styles.page}>
@@ -111,6 +114,7 @@ export async function getStaticProps({ params }) {
   return {props:{
     company:{id,name,companyCode,englishName:englishName || null,address:address || null,website:companyWebsite(website)},
     facility,
+    annual: getAnnualEmissions(facility), sources: annualSources,
     epa: packEpaRecords(records)
   }};
 }

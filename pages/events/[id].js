@@ -5,6 +5,8 @@ import { useEdition } from '../../lib/edition';
 import styles from '../../styles/Records.module.css';
 import css from '../../styles/Event.module.css';
 import Layout from '../../components/Layout';
+import KumamotoWater from '../../components/KumamotoWater';
+import waterSamples from '../../data/kumamoto-water.json';
 import EventSources from '../../components/EventSources';
 import { EventReportLinks } from '../../components/report/CompanyReports';
 import { EVENT_STATUSES, EVENT_TYPES, eventPeriod } from '../../lib/news-labels';
@@ -20,7 +22,7 @@ export function getStaticProps({ params }) {
   if (!event) return { notFound: true };
   const related = news.events.filter(e => event.related?.eventIds?.includes(e.id))
     .map(({ id, title, dateStart, type }) => ({ id, title, dateStart, type }));
-  return { props: { event, related } };
+  return { props: { event, related, water: event.id === 'tsmc-jasm-kumamoto-pfas' ? waterSamples : null } };
 }
 
 // Add paragraph breaks only at existing sentence endings. Keep short summaries
@@ -38,7 +40,7 @@ function summaryParagraphs(text) {
   return [...paragraphs, text.slice(start)];
 }
 
-export default function EventDetail({ event, related }) {
+export default function EventDetail({ event, related, water }) {
   const { query } = useRouter();
   const edition = useEdition();
   const origin = recordOrigin(query.from);
@@ -70,9 +72,12 @@ export default function EventDetail({ event, related }) {
     <h2 id="summary-title" className={companyFirst ? styles.sectionTitle : css.srOnly}>事件摘要</h2>
     {summaryParagraphs(event.summary).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
     <EventReportLinks eventId={event.id} />
+    {event.id === 'walsin-cogne-aosta-2024-nickel-air' &&
+      <Link className={styles.nameLink} href="/emissions#it-73">查看阿奧斯塔廠逐年溫室氣體排放 →</Link>}
   </section>;
   const nav = [
     ['summary', '事件摘要'], ['sources', '查閱來源（' + event.sources.length + '）'],
+    ...(water ? [['river-samples', '坪井川上下游水質']] : []),
     ...(related.length ? [['related', '相關事件']] : []),
   ];
   const companyLink = ['companies', '台灣公司關係（' + companyCount + '）'];
@@ -96,6 +101,7 @@ export default function EventDetail({ event, related }) {
         </nav>
         <div className={css.body}>
           {companyFirst && summary}
+          {water && <KumamotoWater data={water} />}
           <EventSources sources={event.sources} eventType={event.type} />
           {related.length > 0 && <section id="related">
             <h2 className={styles.sectionTitle}>相關事件</h2>

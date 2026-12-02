@@ -1,0 +1,24 @@
+.section {scroll-margin-top:1.5rem;min-width:0;}
+.section h2 {font-size:clamp(1.4rem,3vw,2rem);margin-bottom:.6rem;font-weight:650;}
+.section h3 {font-size:1.14rem;font-weight:650;margin:1.25rem 0 .5rem;}
+.section .note {font-size:.86rem;line-height:1.6;color:#506259;margin:.65rem 0;}
+.year {display:flex;align-items:center;gap:12px;margin:1rem 0;}
+.scroller {max-width:100%;overflow:auto;border-block:1px solid #c6d0c5;}
+.scroller table {border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums;}
+.scroller th,.scroller td {padding:.55rem .7rem;text-align:end;vertical-align:top;}
+.scroller thead {background:#edf2e9;}
+.scroller tbody tr+tr {border-top:1px solid #e0e6dd;}
+.scroller th:first-child {text-align:start;min-width:11rem;}
+.scroller th:not(:first-child),.scroller td {white-space:nowrap;}
+.scroller summary {cursor:pointer;font-weight:500;}
+.scroller small {display:block;color:#59685f;font-weight:400;margin-top:.4rem;}
+.gas strong {font-size:1.5rem;font-variant-numeric:tabular-nums;}
+.section a,.directory a {text-decoration:underline;text-underline-offset:.2em;color:#245b47;}
+.all {display:inline-block;margin-block:1.2rem;}
+.directory {width:min(100% - 36px,960px);margin:auto;padding:clamp(28px,5vw,72px) 0;}
+.directory h1 {font:600 clamp(2.1rem,5vw,3.5rem)/1.15 'GenRyu Lead',serif;margin:.3em 0;}
+.directory h2 {font-size:1.3rem;margin:1.5em 0 .4em;font-weight:600;}
+.directory ul {padding:0;list-style:none;}
+.directory li {padding:.85rem 0;border-bottom:1px solid #d5dfd3;}
+.directory small {display:block;margin-top:.25em;color:#526459;}
+.links {display:flex;gap:1rem;flex-wrap:wrap;margin:1.3rem 0;}

@@ -120,6 +120,7 @@ export default function About({ stats, snapshotDate }) {
           </SimpleGrid>
           <UnorderedList spacing={2} color="gray.700" fontSize="lg" lineHeight={1.8}>
             <ListItem><b>各國政府的裁罰與通報：</b>中國大陸各地生態環境部門的處罰決定、企業環境信息依法披露系統與生態環境部通報；越南省級處分決定；南韓環境資訊公開系統；印尼 PROPER 評等。</ListItem>
+            <ListItem><a href="/emissions">查閱美國與義大利廠區的逐年排放申報 →</a></ListItem>
             <ListItem><b>美國 EPA ECHO：</b>水污染、空氣污染、有害廢棄物違規與聯邦執法案件。</ListItem>
             <ListItem>
               <b>執法與罰款紀錄：</b>美國與歐盟、南韓、香港等地的執法與罰款紀錄，以非營利用途使用。

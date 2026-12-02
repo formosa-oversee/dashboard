@@ -2,6 +2,7 @@
 import json
 import re
 import sys
+from collections import Counter
 from decimal import Decimal
 from html.parser import HTMLParser
 from pathlib import Path
@@ -78,13 +79,42 @@ for page in sorted(EXPORT.rglob("*.html")):
     for value in document.strings:
         seen.setdefault(value, page.relative_to(EXPORT))
 
+# Year selection exposes chemical names and document IDs that do not appear in
+# the latest year's server-rendered table. Review the whole published series.
+data_dir = Path(__file__).resolve().parents[1] / "data"
+annual = json.loads((data_dir / "annual-emissions.json").read_text())
+chemical_names = set()
+form_counts = Counter()
+documents = set()
+ghg_count = 0
 errors = []
+for site, years in annual["sites"].items():
+    for year, series in years.items():
+        if "ghg" in series:
+            ghg_count += 1
+        for name, chemical, unit, form, plant, doc, *quantities in series.get("tri", []):
+            if doc in documents or (form == "A" and any(q is not None for q in quantities)):
+                errors.append(f"Duplicate TRI form or quantity on Form A: {doc}")
+            if len(quantities) != 4 or unit not in {"Pounds", "Grams"}:
+                errors.append(f"Unexpected release fields: {doc}")
+            documents.add(doc)
+            form_counts[int(year)] += 1
+            chemical_names.add(name)
+            identifiers.update((chemical, plant, doc))
+for filing in annual["triFiles"]:
+    if form_counts[filing["year"]] != filing["forms"]:
+        errors.append(f"TRI form count differs from the source manifest: {filing['year']}")
+if ghg_count != annual["ghgReports"]:
+    errors.append("GHGRP report count differs from the source manifest")
+for term in chemical_names:
+    if not chinese_titles.get(term):
+        errors.append(f"zh-Hant missing a TRI chemical: {term}")
 for lang in LOCALES:
     messages = json.loads((EXPORT / "locales" / (lang + ".json")).read_text())
     for text, path in seen.items():
         if not messages.get(text):
             errors.append(f"{lang} {path} {text[:130]}")
-    for term in agency_terms | sources:
+    for term in agency_terms | sources | chemical_names:
         if not messages.get(term):
             errors.append(f"{lang} missing agency term or source title: {term[:90]}")
     for original, localized in messages.items():
@@ -110,4 +140,4 @@ for term in agency_terms:
 if errors:
     print("\n".join(errors[:50]))
     sys.exit(f"{len(errors)} missing or outdated translations")
-print(f"Verified {len(seen)} published strings, {len(agency_terms)} EPA terms and {len(identifiers)} record identifiers across six languages.")
+print(f"Verified {len(seen)} published strings, {len(agency_terms)} EPA terms, {len(chemical_names)} TRI chemical names and {len(identifiers)} record identifiers across six languages.")

@@ -161,7 +161,7 @@
     "enforcement": [],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.166Z"
+      "lastUpdated": "2026-12-02T16:57:27.359Z"
     },
     "inEpaData": true,
     "news": [],
@@ -368,7 +368,7 @@
     "enforcement": [],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.359Z"
     },
     "inEpaData": true,
     "news": [
@@ -104848,7 +104848,7 @@
     ],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.359Z"
     },
     "inEpaData": true,
     "news": [
@@ -105686,6 +105686,213 @@
         ]
       },
       {
+        "id": "formosa-ha-tinh-2016-ky-trinh-waste-burial",
+        "title": "河靜鋼鐵委外清運廢棄物遭掩埋，越南河靜省分別裁罰兩家公司",
+        "summary": "2016 年 7 月 11 日，越南河靜省人員接獲居民通報，在 Kỳ Trinh 一處農場發現來自河靜鋼鐵的廢棄物；省警方於 8 月 2 日立案調查。越南通訊社於 2017 年 12 月 16 日引述省政府處分：河靜鋼鐵因廢棄物分類與移交問題受罰，清運業者因違法掩埋另受處分。",
+        "type": "enforcement",
+        "status": "penalized",
+        "dateStart": "2016-07-11",
+        "dateEnd": "2017-12",
+        "datePrecision": "day",
+        "locations": [
+          {
+            "country": "越南",
+            "plantSite": "Kỳ Trinh，Kỳ Anh，河靜省（廢棄物掩埋地點）"
+          }
+        ],
+        "entities": [
+          {
+            "name": "Formosa Ha Tinh Steel Corporation",
+            "country": "越南"
+          }
+        ],
+        "groupControl": [
+          {
+            "group": "台塑集團",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "totalPct": 75.43,
+            "members": [
+              "1301",
+              "1303",
+              "1326",
+              "6505",
+              "1434"
+            ],
+            "basis": "公視 2023-05-30 引述台塑集團合計持有 FHS 75.431%（含麥寮汽電、FPC USA 等非上市成員）；2018 年工商時報報導為 75.45%。"
+          }
+        ],
+        "related": {
+          "eventIds": [
+            "formosa-ha-tinh-2016-marine-pollution"
+          ],
+          "echoFacilityIds": [],
+          "enforcementCaseIds": []
+        },
+        "sources": [
+          {
+            "kind": "official",
+            "outlet": "Cổng Thông tin điện tử Chính phủ",
+            "outletRegion": "local",
+            "language": "vi",
+            "title": "Khởi tố vụ án chôn lấp chất thải nguy hại của Formosa",
+            "date": "2016-08-02",
+            "url": "https://baochinhphu.vn/khoi-to-vu-an-chon-lap-chat-thai-nguy-hai-cua-formosa-102206900.htm",
+            "archiveUrl": "https://web.archive.org/web/20250730230259/https://baochinhphu.vn/khoi-to-vu-an-chon-lap-chat-thai-nguy-hai-cua-formosa-102206900.htm",
+            "verified": "opened"
+          },
+          {
+            "kind": "media",
+            "outlet": "VietnamPlus（越南通訊社）",
+            "outletRegion": "local",
+            "language": "vi",
+            "title": "Phạt trên 1 tỷ đồng vụ chôn lấp chất thải nguy hại từ Formosa Hà Tĩnh",
+            "date": "2017-12-16",
+            "url": "https://www.vietnamplus.vn/phat-tren-1-ty-dong-vu-chon-lap-chat-thai-nguy-hai-tu-formosa-ha-tinh/479987.vnp",
+            "archiveUrl": "https://web.archive.org/web/20180313115048/https://www.vietnamplus.vn/phat-tren-1-ty-dong-vu-chon-lap-chat-thai-nguy-hai-tu-formosa-ha-tinh/479987.vnp",
+            "verified": "opened",
+            "note": "越南通訊社分列省政府對鋼廠與清運業者的兩份處分決定。"
+          }
+        ],
+        "addedAt": "2026-12-03",
+        "attribution": [
+          {
+            "companyCode": "2002",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 20.45,
+            "controlSince": 2011,
+            "path": [
+              "中國鋼鐵",
+              "Formosa Ha Tinh (Cayman) Limited（20.45%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "中鋼官網 FHS 頁：經 China Steel Asia Pacific Holdings 持有 Formosa Ha Tinh (Cayman) Limited 20.45%；2011-06-21 首次投資。",
+            "companyName": "中國鋼鐵股份有限公司",
+            "companyShort": "中鋼",
+            "shown": true,
+            "reason": "own"
+          },
+          {
+            "companyCode": "1301",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 11.43,
+            "controlSince": 2008,
+            "path": [
+              "台灣塑膠工業",
+              "Formosa Ha Tinh (Cayman) Limited（11.43%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "台塑 115Q2 合併財報：持有 Formosa Ha Tinh (Cayman) Limited 11.43%（FVOCI）；台塑集團 2008 年設立 FHS。",
+            "companyName": "台灣塑膠工業股份有限公司",
+            "companyShort": "台塑",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          },
+          {
+            "companyCode": "1303",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 11.43,
+            "controlSince": 2008,
+            "path": [
+              "南亞塑膠工業",
+              "Formosa Ha Tinh (Cayman) Limited（11.43%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "各公司 2026Q2 財報與 Fubon 轉投資資料：持有 Formosa Ha Tinh (Cayman) Limited 11.43%；台塑集團 2008 年設立 FHS。",
+            "companyName": "南亞塑膠工業股份有限公司",
+            "companyShort": "南亞",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          },
+          {
+            "companyCode": "1326",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 11.43,
+            "controlSince": 2008,
+            "path": [
+              "台灣化學纖維",
+              "Formosa Ha Tinh (Cayman) Limited（11.43%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "各公司 2026Q2 財報與 Fubon 轉投資資料：持有 Formosa Ha Tinh (Cayman) Limited 11.43%；台塑集團 2008 年設立 FHS。",
+            "companyName": "台灣化學纖維股份有限公司",
+            "companyShort": "台化",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          },
+          {
+            "companyCode": "6505",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 11.43,
+            "controlSince": 2008,
+            "path": [
+              "台塑石化",
+              "Formosa Ha Tinh (Cayman) Limited（11.43%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "各公司 2026Q2 財報與 Fubon 轉投資資料：持有 Formosa Ha Tinh (Cayman) Limited 11.43%；台塑集團 2008 年設立 FHS。",
+            "companyName": "台塑石化股份有限公司",
+            "companyShort": "台塑化",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          },
+          {
+            "companyCode": "1434",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 3.85,
+            "controlSince": 2014,
+            "path": [
+              "福懋興業",
+              "Formosa Ha Tinh (Cayman) Limited（3.85%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "Fubon 轉投資資料與工商時報 2014：持有 Formosa Ha Tinh (Cayman) Limited 3.85%；2014-09 移轉持股給開曼公司。",
+            "companyName": "福懋興業股份有限公司",
+            "companyShort": "福懋",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          }
+        ],
+        "companyCodes": [
+          "1301",
+          "1303",
+          "1326",
+          "1434",
+          "2002",
+          "6505"
+        ],
+        "holdings": [
+          {
+            "companyCode": "1301",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 11.43,
+            "controlSince": 2008,
+            "path": [
+              "台灣塑膠工業",
+              "Formosa Ha Tinh (Cayman) Limited（11.43%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "台塑 115Q2 合併財報：持有 Formosa Ha Tinh (Cayman) Limited 11.43%（FVOCI）；台塑集團 2008 年設立 FHS。",
+            "companyName": "台灣塑膠工業股份有限公司",
+            "companyShort": "台塑",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          }
+        ]
+      },
+      {
         "id": "formosa-ha-tinh-2016-marine-pollution",
         "title": "越南政府認定台塑河靜鋼鐵廢水造成中部四省海洋污染",
         "summary": "2016 年 4 月 6 日起，越南河靜、廣平、廣治、承天順化四省沿海陸續出現大量死魚。越南政府 2016 年 6 月 30 日公布調查結論，認定台塑河靜鋼鐵（FHS）施工與試運轉期間的違規和事故，使含酚、氰化物的廢水排入海中；FHS 已於 6 月 28 日承認責任，承諾道歉並支付相當 5 億美元的賠償與海洋環境復原費用。Mongabay 2026 年報導，這筆賠償是 FHS 與越南政府之間的和解、由政府決定分配，許多受害者表示未獲合理補償；台塑董事長 2023 年在股東會回應，越鋼已遵守越南政府規定。",
@@ -105730,7 +105937,8 @@
         ],
         "related": {
           "eventIds": [
-            "formosa-ha-tinh-taipei-lawsuit"
+            "formosa-ha-tinh-taipei-lawsuit",
+            "formosa-ha-tinh-2016-ky-trinh-waste-burial"
           ],
           "echoFacilityIds": [],
           "enforcementCaseIds": []
@@ -106264,6 +106472,98 @@
               "Formosa Plastics Corporation, Texas（100%）"
             ],
             "basis": "台塑 115Q2 合併財報：採權益法投資 Formosa Plastics Corporation, U.S.A. 22.66%；2026-08-01 台塑工業美國（Formosa Industries Corp.）併入後增為 24.82%（MOPS 重大訊息 2026-10-12）。FPC USA 由台塑集團於 1978 年設立，Texas、Louisiana、Delaware、Illinois 廠為其全資子公司。",
+            "companyName": "台灣塑膠工業股份有限公司",
+            "companyShort": "台塑",
+            "shown": true,
+            "reason": "own"
+          }
+        ]
+      },
+      {
+        "id": "formosa-delaware-city-2005-vinyl-chloride-settlement",
+        "title": "台塑美國就德拉瓦州 PVC 廠氯乙烯排放案和解",
+        "summary": "美國司法部與德拉瓦州於 2005 年 6 月 28 日公布和解，案件涉及 Delaware City 廠氯乙烯超量排放及其他環境法規違規指控。台塑同意支付 45 萬美元民事罰款，並增設設備以降低氯乙烯排放。",
+        "type": "enforcement",
+        "status": "settled",
+        "dateStart": "2005-06-28",
+        "dateEnd": null,
+        "datePrecision": "day",
+        "locations": [
+          {
+            "country": "美國",
+            "plantSite": "DELAWARE CITY, DE, 美國",
+            "coordinates": {
+              "lat": 39.58748,
+              "lng": -75.479167,
+              "precision": "facility",
+              "source": "https://echo.epa.gov/detailed-facility-report?fid=110000338536",
+              "note": "座標取自這座廠區的 EPA ECHO 登記。"
+            }
+          }
+        ],
+        "entities": [
+          {
+            "name": "Formosa Plastics Corporation, Delaware",
+            "country": "美國"
+          }
+        ],
+        "groupControl": [],
+        "related": {
+          "eventIds": [],
+          "echoFacilityIds": [
+            "2800000009"
+          ],
+          "enforcementCaseIds": []
+        },
+        "sources": [
+          {
+            "kind": "official",
+            "outlet": "U.S. Department of Justice",
+            "outletRegion": "local",
+            "language": "en",
+            "title": "Formosa Plastics Corporation Settles Federal-State Lawsuit over Environmental Violations at Delaware City Plant",
+            "date": "2005-06-28",
+            "url": "https://www.justice.gov/archive/opa/pr/2005/June/05_enrd_345.htm",
+            "archiveUrl": "https://web.archive.org/web/20260527033116/https://www.justice.gov/archive/opa/pr/2005/June/05_enrd_345.htm",
+            "verified": "opened"
+          }
+        ],
+        "addedAt": "2026-12-03",
+        "attribution": [
+          {
+            "companyCode": "1301",
+            "entity": "Formosa Plastics Corporation, Delaware",
+            "kind": "listed",
+            "effectivePct": 24.82,
+            "controlSince": 1981,
+            "path": [
+              "台灣塑膠工業",
+              "Formosa Plastics Corporation, U.S.A.（24.82%）",
+              "Formosa Plastics Corporation, Delaware（100%）"
+            ],
+            "basis": "EPA 廠區沿革確認台塑美國德拉瓦子公司於 1981 至 2018 年經營此廠。台塑 115Q2 合併財報列台塑美國為權益法關聯企業；2026 年換股後的持股比例為 24.82%，未將該比例作為 2005 年持股證明。 https://cumulis.epa.gov/supercpad/SiteProfiles/index.cfm?fuseaction=second.cleanup&id=0300091",
+            "companyName": "台灣塑膠工業股份有限公司",
+            "companyShort": "台塑",
+            "shown": true,
+            "reason": "own"
+          }
+        ],
+        "companyCodes": [
+          "1301"
+        ],
+        "holdings": [
+          {
+            "companyCode": "1301",
+            "entity": "Formosa Plastics Corporation, Delaware",
+            "kind": "listed",
+            "effectivePct": 24.82,
+            "controlSince": 1981,
+            "path": [
+              "台灣塑膠工業",
+              "Formosa Plastics Corporation, U.S.A.（24.82%）",
+              "Formosa Plastics Corporation, Delaware（100%）"
+            ],
+            "basis": "EPA 廠區沿革確認台塑美國德拉瓦子公司於 1981 至 2018 年經營此廠。台塑 115Q2 合併財報列台塑美國為權益法關聯企業；2026 年換股後的持股比例為 24.82%，未將該比例作為 2005 年持股證明。 https://cumulis.epa.gov/supercpad/SiteProfiles/index.cfm?fuseaction=second.cleanup&id=0300091",
             "companyName": "台灣塑膠工業股份有限公司",
             "companyShort": "台塑",
             "shown": true,
@@ -163928,7 +164228,7 @@
     ],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.359Z"
     },
     "inEpaData": true,
     "news": [
@@ -164432,6 +164732,213 @@
         ]
       },
       {
+        "id": "formosa-ha-tinh-2016-ky-trinh-waste-burial",
+        "title": "河靜鋼鐵委外清運廢棄物遭掩埋，越南河靜省分別裁罰兩家公司",
+        "summary": "2016 年 7 月 11 日，越南河靜省人員接獲居民通報，在 Kỳ Trinh 一處農場發現來自河靜鋼鐵的廢棄物；省警方於 8 月 2 日立案調查。越南通訊社於 2017 年 12 月 16 日引述省政府處分：河靜鋼鐵因廢棄物分類與移交問題受罰，清運業者因違法掩埋另受處分。",
+        "type": "enforcement",
+        "status": "penalized",
+        "dateStart": "2016-07-11",
+        "dateEnd": "2017-12",
+        "datePrecision": "day",
+        "locations": [
+          {
+            "country": "越南",
+            "plantSite": "Kỳ Trinh，Kỳ Anh，河靜省（廢棄物掩埋地點）"
+          }
+        ],
+        "entities": [
+          {
+            "name": "Formosa Ha Tinh Steel Corporation",
+            "country": "越南"
+          }
+        ],
+        "groupControl": [
+          {
+            "group": "台塑集團",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "totalPct": 75.43,
+            "members": [
+              "1301",
+              "1303",
+              "1326",
+              "6505",
+              "1434"
+            ],
+            "basis": "公視 2023-05-30 引述台塑集團合計持有 FHS 75.431%（含麥寮汽電、FPC USA 等非上市成員）；2018 年工商時報報導為 75.45%。"
+          }
+        ],
+        "related": {
+          "eventIds": [
+            "formosa-ha-tinh-2016-marine-pollution"
+          ],
+          "echoFacilityIds": [],
+          "enforcementCaseIds": []
+        },
+        "sources": [
+          {
+            "kind": "official",
+            "outlet": "Cổng Thông tin điện tử Chính phủ",
+            "outletRegion": "local",
+            "language": "vi",
+            "title": "Khởi tố vụ án chôn lấp chất thải nguy hại của Formosa",
+            "date": "2016-08-02",
+            "url": "https://baochinhphu.vn/khoi-to-vu-an-chon-lap-chat-thai-nguy-hai-cua-formosa-102206900.htm",
+            "archiveUrl": "https://web.archive.org/web/20250730230259/https://baochinhphu.vn/khoi-to-vu-an-chon-lap-chat-thai-nguy-hai-cua-formosa-102206900.htm",
+            "verified": "opened"
+          },
+          {
+            "kind": "media",
+            "outlet": "VietnamPlus（越南通訊社）",
+            "outletRegion": "local",
+            "language": "vi",
+            "title": "Phạt trên 1 tỷ đồng vụ chôn lấp chất thải nguy hại từ Formosa Hà Tĩnh",
+            "date": "2017-12-16",
+            "url": "https://www.vietnamplus.vn/phat-tren-1-ty-dong-vu-chon-lap-chat-thai-nguy-hai-tu-formosa-ha-tinh/479987.vnp",
+            "archiveUrl": "https://web.archive.org/web/20180313115048/https://www.vietnamplus.vn/phat-tren-1-ty-dong-vu-chon-lap-chat-thai-nguy-hai-tu-formosa-ha-tinh/479987.vnp",
+            "verified": "opened",
+            "note": "越南通訊社分列省政府對鋼廠與清運業者的兩份處分決定。"
+          }
+        ],
+        "addedAt": "2026-12-03",
+        "attribution": [
+          {
+            "companyCode": "2002",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 20.45,
+            "controlSince": 2011,
+            "path": [
+              "中國鋼鐵",
+              "Formosa Ha Tinh (Cayman) Limited（20.45%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "中鋼官網 FHS 頁：經 China Steel Asia Pacific Holdings 持有 Formosa Ha Tinh (Cayman) Limited 20.45%；2011-06-21 首次投資。",
+            "companyName": "中國鋼鐵股份有限公司",
+            "companyShort": "中鋼",
+            "shown": true,
+            "reason": "own"
+          },
+          {
+            "companyCode": "1301",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 11.43,
+            "controlSince": 2008,
+            "path": [
+              "台灣塑膠工業",
+              "Formosa Ha Tinh (Cayman) Limited（11.43%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "台塑 115Q2 合併財報：持有 Formosa Ha Tinh (Cayman) Limited 11.43%（FVOCI）；台塑集團 2008 年設立 FHS。",
+            "companyName": "台灣塑膠工業股份有限公司",
+            "companyShort": "台塑",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          },
+          {
+            "companyCode": "1303",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 11.43,
+            "controlSince": 2008,
+            "path": [
+              "南亞塑膠工業",
+              "Formosa Ha Tinh (Cayman) Limited（11.43%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "各公司 2026Q2 財報與 Fubon 轉投資資料：持有 Formosa Ha Tinh (Cayman) Limited 11.43%；台塑集團 2008 年設立 FHS。",
+            "companyName": "南亞塑膠工業股份有限公司",
+            "companyShort": "南亞",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          },
+          {
+            "companyCode": "1326",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 11.43,
+            "controlSince": 2008,
+            "path": [
+              "台灣化學纖維",
+              "Formosa Ha Tinh (Cayman) Limited（11.43%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "各公司 2026Q2 財報與 Fubon 轉投資資料：持有 Formosa Ha Tinh (Cayman) Limited 11.43%；台塑集團 2008 年設立 FHS。",
+            "companyName": "台灣化學纖維股份有限公司",
+            "companyShort": "台化",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          },
+          {
+            "companyCode": "6505",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 11.43,
+            "controlSince": 2008,
+            "path": [
+              "台塑石化",
+              "Formosa Ha Tinh (Cayman) Limited（11.43%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "各公司 2026Q2 財報與 Fubon 轉投資資料：持有 Formosa Ha Tinh (Cayman) Limited 11.43%；台塑集團 2008 年設立 FHS。",
+            "companyName": "台塑石化股份有限公司",
+            "companyShort": "台塑化",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          },
+          {
+            "companyCode": "1434",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 3.85,
+            "controlSince": 2014,
+            "path": [
+              "福懋興業",
+              "Formosa Ha Tinh (Cayman) Limited（3.85%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "Fubon 轉投資資料與工商時報 2014：持有 Formosa Ha Tinh (Cayman) Limited 3.85%；2014-09 移轉持股給開曼公司。",
+            "companyName": "福懋興業股份有限公司",
+            "companyShort": "福懋",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          }
+        ],
+        "companyCodes": [
+          "1301",
+          "1303",
+          "1326",
+          "1434",
+          "2002",
+          "6505"
+        ],
+        "holdings": [
+          {
+            "companyCode": "1303",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 11.43,
+            "controlSince": 2008,
+            "path": [
+              "南亞塑膠工業",
+              "Formosa Ha Tinh (Cayman) Limited（11.43%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "各公司 2026Q2 財報與 Fubon 轉投資資料：持有 Formosa Ha Tinh (Cayman) Limited 11.43%；台塑集團 2008 年設立 FHS。",
+            "companyName": "南亞塑膠工業股份有限公司",
+            "companyShort": "南亞",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          }
+        ]
+      },
+      {
         "id": "formosa-ha-tinh-2016-marine-pollution",
         "title": "越南政府認定台塑河靜鋼鐵廢水造成中部四省海洋污染",
         "summary": "2016 年 4 月 6 日起，越南河靜、廣平、廣治、承天順化四省沿海陸續出現大量死魚。越南政府 2016 年 6 月 30 日公布調查結論，認定台塑河靜鋼鐵（FHS）施工與試運轉期間的違規和事故，使含酚、氰化物的廢水排入海中；FHS 已於 6 月 28 日承認責任，承諾道歉並支付相當 5 億美元的賠償與海洋環境復原費用。Mongabay 2026 年報導，這筆賠償是 FHS 與越南政府之間的和解、由政府決定分配，許多受害者表示未獲合理補償；台塑董事長 2023 年在股東會回應，越鋼已遵守越南政府規定。",
@@ -164476,7 +164983,8 @@
         ],
         "related": {
           "eventIds": [
-            "formosa-ha-tinh-taipei-lawsuit"
+            "formosa-ha-tinh-taipei-lawsuit",
+            "formosa-ha-tinh-2016-ky-trinh-waste-burial"
           ],
           "echoFacilityIds": [],
           "enforcementCaseIds": []
@@ -166557,7 +167065,7 @@
     "enforcement": [],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.359Z"
     },
     "inEpaData": true,
     "news": [
@@ -167245,7 +167753,7 @@
     "enforcement": [],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.359Z"
     },
     "inEpaData": true,
     "news": [
@@ -167410,7 +167918,7 @@
     "enforcement": [],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.359Z"
     },
     "inEpaData": true,
     "news": [],
@@ -167622,7 +168130,7 @@
     "enforcement": [],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.359Z"
     },
     "inEpaData": true,
     "news": [],
@@ -168312,7 +168820,7 @@
     "enforcement": [],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.359Z"
     },
     "inEpaData": true,
     "news": [
@@ -169633,7 +170141,7 @@
     ],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.359Z"
     },
     "inEpaData": true,
     "news": [],
@@ -172643,7 +173151,7 @@
     ],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.359Z"
     },
     "inEpaData": true,
     "news": [
@@ -172751,6 +173259,134 @@
             "reason": "own"
           }
         ]
+      },
+      {
+        "id": "continental-carbon-2015-three-us-plants-clean-air-settlement",
+        "title": "Continental Carbon 美國三座碳黑廠就空污案和解",
+        "summary": "美國 EPA 與司法部於 2015 年 3 月 23 日公布和解，涵蓋奧克拉荷馬州 Ponca City、德州 Sunray 與阿拉巴馬州 Phenix City 三座碳黑廠。Continental Carbon 同意支付 65 萬美元民事罰款，另投入 55 萬美元做環境改善，並裝設空污防制設備。聯邦法院於同年 5 月 7 日核准同意判決。",
+        "type": "enforcement",
+        "status": "settled",
+        "dateStart": "2015-03-23",
+        "dateEnd": "2015-05-07",
+        "datePrecision": "day",
+        "locations": [
+          {
+            "country": "美國",
+            "plantSite": "PONCA CITY, OK, 美國",
+            "coordinates": {
+              "lat": 36.66616,
+              "lng": -97.07163,
+              "precision": "facility",
+              "source": "https://echo.epa.gov/detailed-facility-report?fid=110000455766",
+              "note": "座標取自這座廠區的 EPA ECHO 登記。"
+            }
+          },
+          {
+            "country": "美國",
+            "plantSite": "SUNRAY, TX, 美國",
+            "coordinates": {
+              "lat": 35.981055,
+              "lng": -101.891185,
+              "precision": "facility",
+              "source": "https://echo.epa.gov/detailed-facility-report?fid=110000465728",
+              "note": "座標取自這座廠區的 EPA ECHO 登記。"
+            }
+          },
+          {
+            "country": "美國",
+            "plantSite": "PHENIX CITY, AL, 美國",
+            "coordinates": {
+              "lat": 32.431944,
+              "lng": -84.972778,
+              "precision": "facility",
+              "source": "https://echo.epa.gov/detailed-facility-report?fid=110000369798",
+              "note": "座標取自這座廠區的 EPA ECHO 登記。"
+            }
+          }
+        ],
+        "entities": [
+          {
+            "name": "Continental Carbon Company",
+            "country": "美國"
+          }
+        ],
+        "groupControl": [],
+        "related": {
+          "eventIds": [],
+          "echoFacilityIds": [
+            "110000455766",
+            "3600967495",
+            "2600022112"
+          ],
+          "enforcementCaseIds": []
+        },
+        "sources": [
+          {
+            "kind": "official",
+            "outlet": "U.S. Environmental Protection Agency",
+            "outletRegion": "local",
+            "language": "en",
+            "title": "Continental Carbon Company Clean Air Act Settlement",
+            "date": "2015-03-23",
+            "url": "https://www.epa.gov/enforcement/continental-carbon-company-clean-air-act-settlement",
+            "archiveUrl": "https://web.archive.org/web/20261104110948/https://www.epa.gov/enforcement/continental-carbon-company-clean-air-act-settlement",
+            "verified": "opened"
+          },
+          {
+            "kind": "court",
+            "outlet": "U.S. District Court for the Western District of Oklahoma",
+            "outletRegion": "local",
+            "language": "en",
+            "title": "Continental Carbon Company First Amendment to Consent Decree",
+            "date": "2017",
+            "url": "https://www.epa.gov/sites/default/files/2017-12/documents/firstamendmentcontinental-cd.pdf",
+            "archiveUrl": "https://web.archive.org/web/20260219063719/https://www.epa.gov/sites/default/files/2017-12/documents/firstamendmentcontinental-cd.pdf",
+            "verified": "opened",
+            "note": "第 3 頁載有原同意判決核准日期。"
+          }
+        ],
+        "addedAt": "2026-12-03",
+        "attribution": [
+          {
+            "companyCode": "2104",
+            "entity": "Continental Carbon Company",
+            "kind": "listed",
+            "effectivePct": 66.67,
+            "controlSince": 1995,
+            "path": [
+              "國際中橡投資控股",
+              "CCC USA Corp.（66.67%）",
+              "Continental Carbon Company（100%）"
+            ],
+            "basis": "公司資料與本專案 EPA 廠區歸屬記錄顯示中橡於 1995 年取得 Continental Carbon。持股鏈取自公開資訊觀測站，百分比對應資料快照。",
+            "companyName": "國際中橡投資控股股份有限公司",
+            "companyShort": "國際中橡",
+            "shown": true,
+            "reason": "own"
+          }
+        ],
+        "companyCodes": [
+          "2104"
+        ],
+        "holdings": [
+          {
+            "companyCode": "2104",
+            "entity": "Continental Carbon Company",
+            "kind": "listed",
+            "effectivePct": 66.67,
+            "controlSince": 1995,
+            "path": [
+              "國際中橡投資控股",
+              "CCC USA Corp.（66.67%）",
+              "Continental Carbon Company（100%）"
+            ],
+            "basis": "公司資料與本專案 EPA 廠區歸屬記錄顯示中橡於 1995 年取得 Continental Carbon。持股鏈取自公開資訊觀測站，百分比對應資料快照。",
+            "companyName": "國際中橡投資控股股份有限公司",
+            "companyShort": "國際中橡",
+            "shown": true,
+            "reason": "own"
+          }
+        ]
       }
     ],
     "enforcementSummary": {
@@ -172822,7 +173458,7 @@
     "enforcement": [],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.359Z"
     },
     "inEpaData": true,
     "news": [
@@ -173603,7 +174239,7 @@
     "enforcement": [],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.359Z"
     },
     "inEpaData": true,
     "news": [],
@@ -173985,7 +174621,7 @@
     ],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.360Z"
     },
     "inEpaData": true,
     "news": [
@@ -174431,7 +175067,7 @@
     "enforcement": [],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.360Z"
     },
     "inEpaData": true,
     "news": [],
@@ -174915,7 +175551,7 @@
     ],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.360Z"
     },
     "inEpaData": true,
     "news": [],
@@ -177481,7 +178117,7 @@
     ],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.360Z"
     },
     "inEpaData": true,
     "news": [
@@ -177934,7 +178570,7 @@
     "enforcement": [],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.360Z"
     },
     "inEpaData": true,
     "news": [],
@@ -178011,7 +178647,7 @@
     "enforcement": [],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.360Z"
     },
     "inEpaData": true,
     "news": [],
@@ -178224,7 +178860,7 @@
     ],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.360Z"
     },
     "inEpaData": true,
     "news": [],
@@ -178616,7 +179252,7 @@
     ],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.360Z"
     },
     "inEpaData": true,
     "news": [],
@@ -178952,7 +179588,7 @@
     ],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.360Z"
     },
     "inEpaData": true,
     "news": [],
@@ -179025,7 +179661,7 @@
     "enforcement": [],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.360Z"
     },
     "inEpaData": true,
     "news": [],
@@ -179102,7 +179738,7 @@
     "enforcement": [],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.360Z"
     },
     "inEpaData": true,
     "news": [],
@@ -179213,7 +179849,7 @@
     "enforcement": [],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.360Z"
     },
     "inEpaData": true,
     "news": [],
@@ -179329,7 +179965,7 @@
     "enforcement": [],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.360Z"
     },
     "inEpaData": true,
     "news": [],
@@ -179440,7 +180076,7 @@
     "enforcement": [],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.360Z"
     },
     "inEpaData": true,
     "news": [],
@@ -179565,7 +180201,7 @@
     "enforcement": [],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.360Z"
     },
     "inEpaData": true,
     "news": [],
@@ -179653,7 +180289,7 @@
     "enforcement": [],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.360Z"
     },
     "inEpaData": true,
     "news": [],
@@ -179995,7 +180631,7 @@
     "enforcement": [],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.360Z"
     },
     "inEpaData": true,
     "news": [],
@@ -180389,7 +181025,7 @@
     "enforcement": [],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.360Z"
     },
     "inEpaData": true,
     "news": [],
@@ -185377,7 +186013,7 @@
     "enforcement": [],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.360Z"
     },
     "inEpaData": true,
     "news": [
@@ -185708,7 +186344,7 @@
     "enforcement": [],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.360Z"
     },
     "inEpaData": true,
     "news": [],
@@ -186038,7 +186674,7 @@
     "enforcement": [],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.360Z"
     },
     "inEpaData": true,
     "news": [],
@@ -186385,7 +187021,7 @@
     "enforcement": [],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.360Z"
     },
     "inEpaData": true,
     "news": [],
@@ -186995,7 +187631,7 @@
     "enforcement": [],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.360Z"
     },
     "inEpaData": true,
     "news": [],
@@ -202074,7 +202710,7 @@
     "enforcement": [],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.360Z"
     },
     "inEpaData": true,
     "news": [],
@@ -202424,7 +203060,7 @@
     "enforcement": [],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.360Z"
     },
     "inEpaData": true,
     "news": [
@@ -202669,7 +203305,7 @@
     "enforcement": [],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.360Z"
     },
     "inEpaData": true,
     "news": [],
@@ -202849,7 +203485,7 @@
     "enforcement": [],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.360Z"
     },
     "inEpaData": true,
     "news": [
@@ -203131,7 +203767,7 @@
     ],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.360Z"
     },
     "inEpaData": true,
     "news": [
@@ -203634,6 +204270,213 @@
         ]
       },
       {
+        "id": "formosa-ha-tinh-2016-ky-trinh-waste-burial",
+        "title": "河靜鋼鐵委外清運廢棄物遭掩埋，越南河靜省分別裁罰兩家公司",
+        "summary": "2016 年 7 月 11 日，越南河靜省人員接獲居民通報，在 Kỳ Trinh 一處農場發現來自河靜鋼鐵的廢棄物；省警方於 8 月 2 日立案調查。越南通訊社於 2017 年 12 月 16 日引述省政府處分：河靜鋼鐵因廢棄物分類與移交問題受罰，清運業者因違法掩埋另受處分。",
+        "type": "enforcement",
+        "status": "penalized",
+        "dateStart": "2016-07-11",
+        "dateEnd": "2017-12",
+        "datePrecision": "day",
+        "locations": [
+          {
+            "country": "越南",
+            "plantSite": "Kỳ Trinh，Kỳ Anh，河靜省（廢棄物掩埋地點）"
+          }
+        ],
+        "entities": [
+          {
+            "name": "Formosa Ha Tinh Steel Corporation",
+            "country": "越南"
+          }
+        ],
+        "groupControl": [
+          {
+            "group": "台塑集團",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "totalPct": 75.43,
+            "members": [
+              "1301",
+              "1303",
+              "1326",
+              "6505",
+              "1434"
+            ],
+            "basis": "公視 2023-05-30 引述台塑集團合計持有 FHS 75.431%（含麥寮汽電、FPC USA 等非上市成員）；2018 年工商時報報導為 75.45%。"
+          }
+        ],
+        "related": {
+          "eventIds": [
+            "formosa-ha-tinh-2016-marine-pollution"
+          ],
+          "echoFacilityIds": [],
+          "enforcementCaseIds": []
+        },
+        "sources": [
+          {
+            "kind": "official",
+            "outlet": "Cổng Thông tin điện tử Chính phủ",
+            "outletRegion": "local",
+            "language": "vi",
+            "title": "Khởi tố vụ án chôn lấp chất thải nguy hại của Formosa",
+            "date": "2016-08-02",
+            "url": "https://baochinhphu.vn/khoi-to-vu-an-chon-lap-chat-thai-nguy-hai-cua-formosa-102206900.htm",
+            "archiveUrl": "https://web.archive.org/web/20250730230259/https://baochinhphu.vn/khoi-to-vu-an-chon-lap-chat-thai-nguy-hai-cua-formosa-102206900.htm",
+            "verified": "opened"
+          },
+          {
+            "kind": "media",
+            "outlet": "VietnamPlus（越南通訊社）",
+            "outletRegion": "local",
+            "language": "vi",
+            "title": "Phạt trên 1 tỷ đồng vụ chôn lấp chất thải nguy hại từ Formosa Hà Tĩnh",
+            "date": "2017-12-16",
+            "url": "https://www.vietnamplus.vn/phat-tren-1-ty-dong-vu-chon-lap-chat-thai-nguy-hai-tu-formosa-ha-tinh/479987.vnp",
+            "archiveUrl": "https://web.archive.org/web/20180313115048/https://www.vietnamplus.vn/phat-tren-1-ty-dong-vu-chon-lap-chat-thai-nguy-hai-tu-formosa-ha-tinh/479987.vnp",
+            "verified": "opened",
+            "note": "越南通訊社分列省政府對鋼廠與清運業者的兩份處分決定。"
+          }
+        ],
+        "addedAt": "2026-12-03",
+        "attribution": [
+          {
+            "companyCode": "2002",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 20.45,
+            "controlSince": 2011,
+            "path": [
+              "中國鋼鐵",
+              "Formosa Ha Tinh (Cayman) Limited（20.45%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "中鋼官網 FHS 頁：經 China Steel Asia Pacific Holdings 持有 Formosa Ha Tinh (Cayman) Limited 20.45%；2011-06-21 首次投資。",
+            "companyName": "中國鋼鐵股份有限公司",
+            "companyShort": "中鋼",
+            "shown": true,
+            "reason": "own"
+          },
+          {
+            "companyCode": "1301",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 11.43,
+            "controlSince": 2008,
+            "path": [
+              "台灣塑膠工業",
+              "Formosa Ha Tinh (Cayman) Limited（11.43%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "台塑 115Q2 合併財報：持有 Formosa Ha Tinh (Cayman) Limited 11.43%（FVOCI）；台塑集團 2008 年設立 FHS。",
+            "companyName": "台灣塑膠工業股份有限公司",
+            "companyShort": "台塑",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          },
+          {
+            "companyCode": "1303",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 11.43,
+            "controlSince": 2008,
+            "path": [
+              "南亞塑膠工業",
+              "Formosa Ha Tinh (Cayman) Limited（11.43%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "各公司 2026Q2 財報與 Fubon 轉投資資料：持有 Formosa Ha Tinh (Cayman) Limited 11.43%；台塑集團 2008 年設立 FHS。",
+            "companyName": "南亞塑膠工業股份有限公司",
+            "companyShort": "南亞",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          },
+          {
+            "companyCode": "1326",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 11.43,
+            "controlSince": 2008,
+            "path": [
+              "台灣化學纖維",
+              "Formosa Ha Tinh (Cayman) Limited（11.43%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "各公司 2026Q2 財報與 Fubon 轉投資資料：持有 Formosa Ha Tinh (Cayman) Limited 11.43%；台塑集團 2008 年設立 FHS。",
+            "companyName": "台灣化學纖維股份有限公司",
+            "companyShort": "台化",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          },
+          {
+            "companyCode": "6505",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 11.43,
+            "controlSince": 2008,
+            "path": [
+              "台塑石化",
+              "Formosa Ha Tinh (Cayman) Limited（11.43%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "各公司 2026Q2 財報與 Fubon 轉投資資料：持有 Formosa Ha Tinh (Cayman) Limited 11.43%；台塑集團 2008 年設立 FHS。",
+            "companyName": "台塑石化股份有限公司",
+            "companyShort": "台塑化",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          },
+          {
+            "companyCode": "1434",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 3.85,
+            "controlSince": 2014,
+            "path": [
+              "福懋興業",
+              "Formosa Ha Tinh (Cayman) Limited（3.85%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "Fubon 轉投資資料與工商時報 2014：持有 Formosa Ha Tinh (Cayman) Limited 3.85%；2014-09 移轉持股給開曼公司。",
+            "companyName": "福懋興業股份有限公司",
+            "companyShort": "福懋",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          }
+        ],
+        "companyCodes": [
+          "1301",
+          "1303",
+          "1326",
+          "1434",
+          "2002",
+          "6505"
+        ],
+        "holdings": [
+          {
+            "companyCode": "6505",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 11.43,
+            "controlSince": 2008,
+            "path": [
+              "台塑石化",
+              "Formosa Ha Tinh (Cayman) Limited（11.43%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "各公司 2026Q2 財報與 Fubon 轉投資資料：持有 Formosa Ha Tinh (Cayman) Limited 11.43%；台塑集團 2008 年設立 FHS。",
+            "companyName": "台塑石化股份有限公司",
+            "companyShort": "台塑化",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          }
+        ]
+      },
+      {
         "id": "formosa-ha-tinh-2016-marine-pollution",
         "title": "越南政府認定台塑河靜鋼鐵廢水造成中部四省海洋污染",
         "summary": "2016 年 4 月 6 日起，越南河靜、廣平、廣治、承天順化四省沿海陸續出現大量死魚。越南政府 2016 年 6 月 30 日公布調查結論，認定台塑河靜鋼鐵（FHS）施工與試運轉期間的違規和事故，使含酚、氰化物的廢水排入海中；FHS 已於 6 月 28 日承認責任，承諾道歉並支付相當 5 億美元的賠償與海洋環境復原費用。Mongabay 2026 年報導，這筆賠償是 FHS 與越南政府之間的和解、由政府決定分配，許多受害者表示未獲合理補償；台塑董事長 2023 年在股東會回應，越鋼已遵守越南政府規定。",
@@ -203678,7 +204521,8 @@
         ],
         "related": {
           "eventIds": [
-            "formosa-ha-tinh-taipei-lawsuit"
+            "formosa-ha-tinh-taipei-lawsuit",
+            "formosa-ha-tinh-2016-ky-trinh-waste-burial"
           ],
           "echoFacilityIds": [],
           "enforcementCaseIds": []
@@ -204103,7 +204947,7 @@
     "enforcement": [],
     "metadata": {
       "dataSource": "EPA ECHO - 台灣企業境外投資",
-      "lastUpdated": "2026-10-31T19:54:33.167Z"
+      "lastUpdated": "2026-12-02T16:57:27.360Z"
     },
     "inEpaData": true,
     "news": [],
@@ -204323,7 +205167,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -204460,7 +205304,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -205042,6 +205886,213 @@
         ]
       },
       {
+        "id": "formosa-ha-tinh-2016-ky-trinh-waste-burial",
+        "title": "河靜鋼鐵委外清運廢棄物遭掩埋，越南河靜省分別裁罰兩家公司",
+        "summary": "2016 年 7 月 11 日，越南河靜省人員接獲居民通報，在 Kỳ Trinh 一處農場發現來自河靜鋼鐵的廢棄物；省警方於 8 月 2 日立案調查。越南通訊社於 2017 年 12 月 16 日引述省政府處分：河靜鋼鐵因廢棄物分類與移交問題受罰，清運業者因違法掩埋另受處分。",
+        "type": "enforcement",
+        "status": "penalized",
+        "dateStart": "2016-07-11",
+        "dateEnd": "2017-12",
+        "datePrecision": "day",
+        "locations": [
+          {
+            "country": "越南",
+            "plantSite": "Kỳ Trinh，Kỳ Anh，河靜省（廢棄物掩埋地點）"
+          }
+        ],
+        "entities": [
+          {
+            "name": "Formosa Ha Tinh Steel Corporation",
+            "country": "越南"
+          }
+        ],
+        "groupControl": [
+          {
+            "group": "台塑集團",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "totalPct": 75.43,
+            "members": [
+              "1301",
+              "1303",
+              "1326",
+              "6505",
+              "1434"
+            ],
+            "basis": "公視 2023-05-30 引述台塑集團合計持有 FHS 75.431%（含麥寮汽電、FPC USA 等非上市成員）；2018 年工商時報報導為 75.45%。"
+          }
+        ],
+        "related": {
+          "eventIds": [
+            "formosa-ha-tinh-2016-marine-pollution"
+          ],
+          "echoFacilityIds": [],
+          "enforcementCaseIds": []
+        },
+        "sources": [
+          {
+            "kind": "official",
+            "outlet": "Cổng Thông tin điện tử Chính phủ",
+            "outletRegion": "local",
+            "language": "vi",
+            "title": "Khởi tố vụ án chôn lấp chất thải nguy hại của Formosa",
+            "date": "2016-08-02",
+            "url": "https://baochinhphu.vn/khoi-to-vu-an-chon-lap-chat-thai-nguy-hai-cua-formosa-102206900.htm",
+            "archiveUrl": "https://web.archive.org/web/20250730230259/https://baochinhphu.vn/khoi-to-vu-an-chon-lap-chat-thai-nguy-hai-cua-formosa-102206900.htm",
+            "verified": "opened"
+          },
+          {
+            "kind": "media",
+            "outlet": "VietnamPlus（越南通訊社）",
+            "outletRegion": "local",
+            "language": "vi",
+            "title": "Phạt trên 1 tỷ đồng vụ chôn lấp chất thải nguy hại từ Formosa Hà Tĩnh",
+            "date": "2017-12-16",
+            "url": "https://www.vietnamplus.vn/phat-tren-1-ty-dong-vu-chon-lap-chat-thai-nguy-hai-tu-formosa-ha-tinh/479987.vnp",
+            "archiveUrl": "https://web.archive.org/web/20180313115048/https://www.vietnamplus.vn/phat-tren-1-ty-dong-vu-chon-lap-chat-thai-nguy-hai-tu-formosa-ha-tinh/479987.vnp",
+            "verified": "opened",
+            "note": "越南通訊社分列省政府對鋼廠與清運業者的兩份處分決定。"
+          }
+        ],
+        "addedAt": "2026-12-03",
+        "attribution": [
+          {
+            "companyCode": "2002",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 20.45,
+            "controlSince": 2011,
+            "path": [
+              "中國鋼鐵",
+              "Formosa Ha Tinh (Cayman) Limited（20.45%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "中鋼官網 FHS 頁：經 China Steel Asia Pacific Holdings 持有 Formosa Ha Tinh (Cayman) Limited 20.45%；2011-06-21 首次投資。",
+            "companyName": "中國鋼鐵股份有限公司",
+            "companyShort": "中鋼",
+            "shown": true,
+            "reason": "own"
+          },
+          {
+            "companyCode": "1301",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 11.43,
+            "controlSince": 2008,
+            "path": [
+              "台灣塑膠工業",
+              "Formosa Ha Tinh (Cayman) Limited（11.43%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "台塑 115Q2 合併財報：持有 Formosa Ha Tinh (Cayman) Limited 11.43%（FVOCI）；台塑集團 2008 年設立 FHS。",
+            "companyName": "台灣塑膠工業股份有限公司",
+            "companyShort": "台塑",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          },
+          {
+            "companyCode": "1303",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 11.43,
+            "controlSince": 2008,
+            "path": [
+              "南亞塑膠工業",
+              "Formosa Ha Tinh (Cayman) Limited（11.43%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "各公司 2026Q2 財報與 Fubon 轉投資資料：持有 Formosa Ha Tinh (Cayman) Limited 11.43%；台塑集團 2008 年設立 FHS。",
+            "companyName": "南亞塑膠工業股份有限公司",
+            "companyShort": "南亞",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          },
+          {
+            "companyCode": "1326",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 11.43,
+            "controlSince": 2008,
+            "path": [
+              "台灣化學纖維",
+              "Formosa Ha Tinh (Cayman) Limited（11.43%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "各公司 2026Q2 財報與 Fubon 轉投資資料：持有 Formosa Ha Tinh (Cayman) Limited 11.43%；台塑集團 2008 年設立 FHS。",
+            "companyName": "台灣化學纖維股份有限公司",
+            "companyShort": "台化",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          },
+          {
+            "companyCode": "6505",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 11.43,
+            "controlSince": 2008,
+            "path": [
+              "台塑石化",
+              "Formosa Ha Tinh (Cayman) Limited（11.43%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "各公司 2026Q2 財報與 Fubon 轉投資資料：持有 Formosa Ha Tinh (Cayman) Limited 11.43%；台塑集團 2008 年設立 FHS。",
+            "companyName": "台塑石化股份有限公司",
+            "companyShort": "台塑化",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          },
+          {
+            "companyCode": "1434",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 3.85,
+            "controlSince": 2014,
+            "path": [
+              "福懋興業",
+              "Formosa Ha Tinh (Cayman) Limited（3.85%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "Fubon 轉投資資料與工商時報 2014：持有 Formosa Ha Tinh (Cayman) Limited 3.85%；2014-09 移轉持股給開曼公司。",
+            "companyName": "福懋興業股份有限公司",
+            "companyShort": "福懋",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          }
+        ],
+        "companyCodes": [
+          "1301",
+          "1303",
+          "1326",
+          "1434",
+          "2002",
+          "6505"
+        ],
+        "holdings": [
+          {
+            "companyCode": "1326",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 11.43,
+            "controlSince": 2008,
+            "path": [
+              "台灣化學纖維",
+              "Formosa Ha Tinh (Cayman) Limited（11.43%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "各公司 2026Q2 財報與 Fubon 轉投資資料：持有 Formosa Ha Tinh (Cayman) Limited 11.43%；台塑集團 2008 年設立 FHS。",
+            "companyName": "台灣化學纖維股份有限公司",
+            "companyShort": "台化",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          }
+        ]
+      },
+      {
         "id": "formosa-ha-tinh-2016-marine-pollution",
         "title": "越南政府認定台塑河靜鋼鐵廢水造成中部四省海洋污染",
         "summary": "2016 年 4 月 6 日起，越南河靜、廣平、廣治、承天順化四省沿海陸續出現大量死魚。越南政府 2016 年 6 月 30 日公布調查結論，認定台塑河靜鋼鐵（FHS）施工與試運轉期間的違規和事故，使含酚、氰化物的廢水排入海中；FHS 已於 6 月 28 日承認責任，承諾道歉並支付相當 5 億美元的賠償與海洋環境復原費用。Mongabay 2026 年報導，這筆賠償是 FHS 與越南政府之間的和解、由政府決定分配，許多受害者表示未獲合理補償；台塑董事長 2023 年在股東會回應，越鋼已遵守越南政府規定。",
@@ -205086,7 +206137,8 @@
         ],
         "related": {
           "eventIds": [
-            "formosa-ha-tinh-taipei-lawsuit"
+            "formosa-ha-tinh-taipei-lawsuit",
+            "formosa-ha-tinh-2016-ky-trinh-waste-burial"
           ],
           "echoFacilityIds": [],
           "enforcementCaseIds": []
@@ -205294,7 +206346,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "Violation Tracker（Good Jobs First）、污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 2,
@@ -205431,7 +206483,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -206014,6 +207066,213 @@
         ]
       },
       {
+        "id": "formosa-ha-tinh-2016-ky-trinh-waste-burial",
+        "title": "河靜鋼鐵委外清運廢棄物遭掩埋，越南河靜省分別裁罰兩家公司",
+        "summary": "2016 年 7 月 11 日，越南河靜省人員接獲居民通報，在 Kỳ Trinh 一處農場發現來自河靜鋼鐵的廢棄物；省警方於 8 月 2 日立案調查。越南通訊社於 2017 年 12 月 16 日引述省政府處分：河靜鋼鐵因廢棄物分類與移交問題受罰，清運業者因違法掩埋另受處分。",
+        "type": "enforcement",
+        "status": "penalized",
+        "dateStart": "2016-07-11",
+        "dateEnd": "2017-12",
+        "datePrecision": "day",
+        "locations": [
+          {
+            "country": "越南",
+            "plantSite": "Kỳ Trinh，Kỳ Anh，河靜省（廢棄物掩埋地點）"
+          }
+        ],
+        "entities": [
+          {
+            "name": "Formosa Ha Tinh Steel Corporation",
+            "country": "越南"
+          }
+        ],
+        "groupControl": [
+          {
+            "group": "台塑集團",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "totalPct": 75.43,
+            "members": [
+              "1301",
+              "1303",
+              "1326",
+              "6505",
+              "1434"
+            ],
+            "basis": "公視 2023-05-30 引述台塑集團合計持有 FHS 75.431%（含麥寮汽電、FPC USA 等非上市成員）；2018 年工商時報報導為 75.45%。"
+          }
+        ],
+        "related": {
+          "eventIds": [
+            "formosa-ha-tinh-2016-marine-pollution"
+          ],
+          "echoFacilityIds": [],
+          "enforcementCaseIds": []
+        },
+        "sources": [
+          {
+            "kind": "official",
+            "outlet": "Cổng Thông tin điện tử Chính phủ",
+            "outletRegion": "local",
+            "language": "vi",
+            "title": "Khởi tố vụ án chôn lấp chất thải nguy hại của Formosa",
+            "date": "2016-08-02",
+            "url": "https://baochinhphu.vn/khoi-to-vu-an-chon-lap-chat-thai-nguy-hai-cua-formosa-102206900.htm",
+            "archiveUrl": "https://web.archive.org/web/20250730230259/https://baochinhphu.vn/khoi-to-vu-an-chon-lap-chat-thai-nguy-hai-cua-formosa-102206900.htm",
+            "verified": "opened"
+          },
+          {
+            "kind": "media",
+            "outlet": "VietnamPlus（越南通訊社）",
+            "outletRegion": "local",
+            "language": "vi",
+            "title": "Phạt trên 1 tỷ đồng vụ chôn lấp chất thải nguy hại từ Formosa Hà Tĩnh",
+            "date": "2017-12-16",
+            "url": "https://www.vietnamplus.vn/phat-tren-1-ty-dong-vu-chon-lap-chat-thai-nguy-hai-tu-formosa-ha-tinh/479987.vnp",
+            "archiveUrl": "https://web.archive.org/web/20180313115048/https://www.vietnamplus.vn/phat-tren-1-ty-dong-vu-chon-lap-chat-thai-nguy-hai-tu-formosa-ha-tinh/479987.vnp",
+            "verified": "opened",
+            "note": "越南通訊社分列省政府對鋼廠與清運業者的兩份處分決定。"
+          }
+        ],
+        "addedAt": "2026-12-03",
+        "attribution": [
+          {
+            "companyCode": "2002",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 20.45,
+            "controlSince": 2011,
+            "path": [
+              "中國鋼鐵",
+              "Formosa Ha Tinh (Cayman) Limited（20.45%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "中鋼官網 FHS 頁：經 China Steel Asia Pacific Holdings 持有 Formosa Ha Tinh (Cayman) Limited 20.45%；2011-06-21 首次投資。",
+            "companyName": "中國鋼鐵股份有限公司",
+            "companyShort": "中鋼",
+            "shown": true,
+            "reason": "own"
+          },
+          {
+            "companyCode": "1301",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 11.43,
+            "controlSince": 2008,
+            "path": [
+              "台灣塑膠工業",
+              "Formosa Ha Tinh (Cayman) Limited（11.43%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "台塑 115Q2 合併財報：持有 Formosa Ha Tinh (Cayman) Limited 11.43%（FVOCI）；台塑集團 2008 年設立 FHS。",
+            "companyName": "台灣塑膠工業股份有限公司",
+            "companyShort": "台塑",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          },
+          {
+            "companyCode": "1303",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 11.43,
+            "controlSince": 2008,
+            "path": [
+              "南亞塑膠工業",
+              "Formosa Ha Tinh (Cayman) Limited（11.43%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "各公司 2026Q2 財報與 Fubon 轉投資資料：持有 Formosa Ha Tinh (Cayman) Limited 11.43%；台塑集團 2008 年設立 FHS。",
+            "companyName": "南亞塑膠工業股份有限公司",
+            "companyShort": "南亞",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          },
+          {
+            "companyCode": "1326",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 11.43,
+            "controlSince": 2008,
+            "path": [
+              "台灣化學纖維",
+              "Formosa Ha Tinh (Cayman) Limited（11.43%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "各公司 2026Q2 財報與 Fubon 轉投資資料：持有 Formosa Ha Tinh (Cayman) Limited 11.43%；台塑集團 2008 年設立 FHS。",
+            "companyName": "台灣化學纖維股份有限公司",
+            "companyShort": "台化",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          },
+          {
+            "companyCode": "6505",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 11.43,
+            "controlSince": 2008,
+            "path": [
+              "台塑石化",
+              "Formosa Ha Tinh (Cayman) Limited（11.43%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "各公司 2026Q2 財報與 Fubon 轉投資資料：持有 Formosa Ha Tinh (Cayman) Limited 11.43%；台塑集團 2008 年設立 FHS。",
+            "companyName": "台塑石化股份有限公司",
+            "companyShort": "台塑化",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          },
+          {
+            "companyCode": "1434",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 3.85,
+            "controlSince": 2014,
+            "path": [
+              "福懋興業",
+              "Formosa Ha Tinh (Cayman) Limited（3.85%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "Fubon 轉投資資料與工商時報 2014：持有 Formosa Ha Tinh (Cayman) Limited 3.85%；2014-09 移轉持股給開曼公司。",
+            "companyName": "福懋興業股份有限公司",
+            "companyShort": "福懋",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          }
+        ],
+        "companyCodes": [
+          "1301",
+          "1303",
+          "1326",
+          "1434",
+          "2002",
+          "6505"
+        ],
+        "holdings": [
+          {
+            "companyCode": "1434",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 3.85,
+            "controlSince": 2014,
+            "path": [
+              "福懋興業",
+              "Formosa Ha Tinh (Cayman) Limited（3.85%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "Fubon 轉投資資料與工商時報 2014：持有 Formosa Ha Tinh (Cayman) Limited 3.85%；2014-09 移轉持股給開曼公司。",
+            "companyName": "福懋興業股份有限公司",
+            "companyShort": "福懋",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          }
+        ]
+      },
+      {
         "id": "formosa-ha-tinh-2016-marine-pollution",
         "title": "越南政府認定台塑河靜鋼鐵廢水造成中部四省海洋污染",
         "summary": "2016 年 4 月 6 日起，越南河靜、廣平、廣治、承天順化四省沿海陸續出現大量死魚。越南政府 2016 年 6 月 30 日公布調查結論，認定台塑河靜鋼鐵（FHS）施工與試運轉期間的違規和事故，使含酚、氰化物的廢水排入海中；FHS 已於 6 月 28 日承認責任，承諾道歉並支付相當 5 億美元的賠償與海洋環境復原費用。Mongabay 2026 年報導，這筆賠償是 FHS 與越南政府之間的和解、由政府決定分配，許多受害者表示未獲合理補償；台塑董事長 2023 年在股東會回應，越鋼已遵守越南政府規定。",
@@ -206058,7 +207317,8 @@
         ],
         "related": {
           "eventIds": [
-            "formosa-ha-tinh-taipei-lawsuit"
+            "formosa-ha-tinh-taipei-lawsuit",
+            "formosa-ha-tinh-2016-ky-trinh-waste-burial"
           ],
           "echoFacilityIds": [],
           "enforcementCaseIds": []
@@ -206266,7 +207526,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "Violation Tracker（Good Jobs First）、污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 2,
@@ -206597,7 +207857,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -206724,7 +207984,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -206849,7 +208109,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -207540,7 +208800,7 @@
       {
         "id": "walsin-cogne-aosta-2024-nickel-air",
         "title": "華新義大利 Cogne 鋼廠旁空氣鎳濃度 2024 年超過目標值",
-        "summary": "義大利 Valle d'Aosta 大區環保署（ARPA）2025 年 11 月 26 日公布的 2024 年空氣品質完整報告指出，緊鄰華新麗華子公司 Cogne Acciai Speciali（CAS）廠界的 via I Maggio 工業測站，PM10 中鎳年均值為 22 ng/m³，高於 20 ng/m³ 的環境目標值（valore obiettivo，屬空氣品質目標、不是工廠排放限值），ARPA 認定鎳主要來自 CAS 鋼廠排放；同站 2023 年為 18.4 ng/m³，比 2022 年上升 25%。大區政府 2025 年 12 月 22 日核發 CAS 的 AIA 換證（P.D. 7777/2025），設立評估工廠排放對市區空氣品質影響的技術小組，並規定增產須待該小組評估通過；ARPA 2026 年 4 月 27 日公布的 2025 年報告則稱奧斯塔各站鎳濃度明顯下降，金屬均低於限值或目標值。",
+        "summary": "義大利 Valle d'Aosta 大區環保署（ARPA）2025 年 11 月 26 日公布的 2024 年空氣品質完整報告指出，緊鄰華新麗華子公司 Cogne Acciai Speciali（CAS）廠界的 via I Maggio 工業測站，PM10 中鎳年均值為 22 ng/m³，高於 20 ng/m³ 的環境目標值（valore obiettivo，屬空氣品質目標、不是工廠排放限值），ARPA 認定鎳主要來自 CAS 鋼廠排放；同站 2023 年為 18.4 ng/m³，比 2022 年上升 25%。大區政府 2025 年 12 月 22 日核發 CAS 的 AIA 換證（P.D. 7777/2025），設立評估工廠排放對市區空氣品質影響的技術小組，並規定增產須待該小組評估通過；ARPA 2026 年 4 月 27 日公布的 2025 年報告則稱奧斯塔各站鎳濃度明顯下降，金屬均低於限值或目標值。 該署 2025 年報告記載，同一測站的鎳年均值由 2024 年的 21.8 降至 13.4 ng/m³，低於 20 ng/m³ 的環境空氣目標值。",
         "type": "pollution-incident",
         "status": "concluded",
         "dateStart": "2024",
@@ -207631,6 +208891,18 @@
             "archiveUrl": "https://web.archive.org/web/20251230043344/https://aostasera.it/notizie/ambiente/la-qualita-dellaria-nel-2024-e-stata-complessivamente-buona/",
             "verified": "opened",
             "note": "轉述 ARPA 2024 年報告：via Primo Maggio 22 ng/m³，高於目標值；鎳「riconducibile prevalentemente alle emissioni dello stabilimento siderurgico」。與 ANSA 不同年份、不同報導。"
+          },
+          {
+            "kind": "official",
+            "outlet": "ARPA Valle d’Aosta",
+            "outletRegion": "local",
+            "language": "it",
+            "title": "La qualità dell’aria in Valle d’Aosta – Anno 2025",
+            "date": "2026",
+            "url": "https://www.arpa.vda.it/images/stories/ARPA/aria/datiQA/relazioniannuali/2025_relazione_annuale_QA.pdf",
+            "archiveUrl": "https://web.archive.org/web/20260520014735/https://www.arpa.vda.it/images/stories/ARPA/aria/datiQA/relazioniannuali/2025_relazione_annuale_QA.pdf",
+            "verified": "opened",
+            "note": "見報告第 22 頁、圖 23。這是廠界附近的環境空氣監測值。"
           }
         ],
         "addedAt": "2026-10-25",
@@ -207682,7 +208954,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -208156,7 +209428,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -208215,7 +209487,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "Violation Tracker（Good Jobs First）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 1,
@@ -209621,7 +210893,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -210025,7 +211297,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -210429,7 +211701,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -210774,6 +212046,212 @@
         ]
       },
       {
+        "id": "formosa-ha-tinh-2016-ky-trinh-waste-burial",
+        "title": "河靜鋼鐵委外清運廢棄物遭掩埋，越南河靜省分別裁罰兩家公司",
+        "summary": "2016 年 7 月 11 日，越南河靜省人員接獲居民通報，在 Kỳ Trinh 一處農場發現來自河靜鋼鐵的廢棄物；省警方於 8 月 2 日立案調查。越南通訊社於 2017 年 12 月 16 日引述省政府處分：河靜鋼鐵因廢棄物分類與移交問題受罰，清運業者因違法掩埋另受處分。",
+        "type": "enforcement",
+        "status": "penalized",
+        "dateStart": "2016-07-11",
+        "dateEnd": "2017-12",
+        "datePrecision": "day",
+        "locations": [
+          {
+            "country": "越南",
+            "plantSite": "Kỳ Trinh，Kỳ Anh，河靜省（廢棄物掩埋地點）"
+          }
+        ],
+        "entities": [
+          {
+            "name": "Formosa Ha Tinh Steel Corporation",
+            "country": "越南"
+          }
+        ],
+        "groupControl": [
+          {
+            "group": "台塑集團",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "totalPct": 75.43,
+            "members": [
+              "1301",
+              "1303",
+              "1326",
+              "6505",
+              "1434"
+            ],
+            "basis": "公視 2023-05-30 引述台塑集團合計持有 FHS 75.431%（含麥寮汽電、FPC USA 等非上市成員）；2018 年工商時報報導為 75.45%。"
+          }
+        ],
+        "related": {
+          "eventIds": [
+            "formosa-ha-tinh-2016-marine-pollution"
+          ],
+          "echoFacilityIds": [],
+          "enforcementCaseIds": []
+        },
+        "sources": [
+          {
+            "kind": "official",
+            "outlet": "Cổng Thông tin điện tử Chính phủ",
+            "outletRegion": "local",
+            "language": "vi",
+            "title": "Khởi tố vụ án chôn lấp chất thải nguy hại của Formosa",
+            "date": "2016-08-02",
+            "url": "https://baochinhphu.vn/khoi-to-vu-an-chon-lap-chat-thai-nguy-hai-cua-formosa-102206900.htm",
+            "archiveUrl": "https://web.archive.org/web/20250730230259/https://baochinhphu.vn/khoi-to-vu-an-chon-lap-chat-thai-nguy-hai-cua-formosa-102206900.htm",
+            "verified": "opened"
+          },
+          {
+            "kind": "media",
+            "outlet": "VietnamPlus（越南通訊社）",
+            "outletRegion": "local",
+            "language": "vi",
+            "title": "Phạt trên 1 tỷ đồng vụ chôn lấp chất thải nguy hại từ Formosa Hà Tĩnh",
+            "date": "2017-12-16",
+            "url": "https://www.vietnamplus.vn/phat-tren-1-ty-dong-vu-chon-lap-chat-thai-nguy-hai-tu-formosa-ha-tinh/479987.vnp",
+            "archiveUrl": "https://web.archive.org/web/20180313115048/https://www.vietnamplus.vn/phat-tren-1-ty-dong-vu-chon-lap-chat-thai-nguy-hai-tu-formosa-ha-tinh/479987.vnp",
+            "verified": "opened",
+            "note": "越南通訊社分列省政府對鋼廠與清運業者的兩份處分決定。"
+          }
+        ],
+        "addedAt": "2026-12-03",
+        "attribution": [
+          {
+            "companyCode": "2002",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 20.45,
+            "controlSince": 2011,
+            "path": [
+              "中國鋼鐵",
+              "Formosa Ha Tinh (Cayman) Limited（20.45%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "中鋼官網 FHS 頁：經 China Steel Asia Pacific Holdings 持有 Formosa Ha Tinh (Cayman) Limited 20.45%；2011-06-21 首次投資。",
+            "companyName": "中國鋼鐵股份有限公司",
+            "companyShort": "中鋼",
+            "shown": true,
+            "reason": "own"
+          },
+          {
+            "companyCode": "1301",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 11.43,
+            "controlSince": 2008,
+            "path": [
+              "台灣塑膠工業",
+              "Formosa Ha Tinh (Cayman) Limited（11.43%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "台塑 115Q2 合併財報：持有 Formosa Ha Tinh (Cayman) Limited 11.43%（FVOCI）；台塑集團 2008 年設立 FHS。",
+            "companyName": "台灣塑膠工業股份有限公司",
+            "companyShort": "台塑",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          },
+          {
+            "companyCode": "1303",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 11.43,
+            "controlSince": 2008,
+            "path": [
+              "南亞塑膠工業",
+              "Formosa Ha Tinh (Cayman) Limited（11.43%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "各公司 2026Q2 財報與 Fubon 轉投資資料：持有 Formosa Ha Tinh (Cayman) Limited 11.43%；台塑集團 2008 年設立 FHS。",
+            "companyName": "南亞塑膠工業股份有限公司",
+            "companyShort": "南亞",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          },
+          {
+            "companyCode": "1326",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 11.43,
+            "controlSince": 2008,
+            "path": [
+              "台灣化學纖維",
+              "Formosa Ha Tinh (Cayman) Limited（11.43%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "各公司 2026Q2 財報與 Fubon 轉投資資料：持有 Formosa Ha Tinh (Cayman) Limited 11.43%；台塑集團 2008 年設立 FHS。",
+            "companyName": "台灣化學纖維股份有限公司",
+            "companyShort": "台化",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          },
+          {
+            "companyCode": "6505",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 11.43,
+            "controlSince": 2008,
+            "path": [
+              "台塑石化",
+              "Formosa Ha Tinh (Cayman) Limited（11.43%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "各公司 2026Q2 財報與 Fubon 轉投資資料：持有 Formosa Ha Tinh (Cayman) Limited 11.43%；台塑集團 2008 年設立 FHS。",
+            "companyName": "台塑石化股份有限公司",
+            "companyShort": "台塑化",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          },
+          {
+            "companyCode": "1434",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 3.85,
+            "controlSince": 2014,
+            "path": [
+              "福懋興業",
+              "Formosa Ha Tinh (Cayman) Limited（3.85%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "Fubon 轉投資資料與工商時報 2014：持有 Formosa Ha Tinh (Cayman) Limited 3.85%；2014-09 移轉持股給開曼公司。",
+            "companyName": "福懋興業股份有限公司",
+            "companyShort": "福懋",
+            "shown": true,
+            "reason": "group",
+            "group": "台塑集團"
+          }
+        ],
+        "companyCodes": [
+          "1301",
+          "1303",
+          "1326",
+          "1434",
+          "2002",
+          "6505"
+        ],
+        "holdings": [
+          {
+            "companyCode": "2002",
+            "entity": "Formosa Ha Tinh Steel Corporation",
+            "kind": "listed",
+            "effectivePct": 20.45,
+            "controlSince": 2011,
+            "path": [
+              "中國鋼鐵",
+              "Formosa Ha Tinh (Cayman) Limited（20.45%）",
+              "Formosa Ha Tinh Steel Corporation（100%）"
+            ],
+            "basis": "中鋼官網 FHS 頁：經 China Steel Asia Pacific Holdings 持有 Formosa Ha Tinh (Cayman) Limited 20.45%；2011-06-21 首次投資。",
+            "companyName": "中國鋼鐵股份有限公司",
+            "companyShort": "中鋼",
+            "shown": true,
+            "reason": "own"
+          }
+        ]
+      },
+      {
         "id": "formosa-ha-tinh-2016-marine-pollution",
         "title": "越南政府認定台塑河靜鋼鐵廢水造成中部四省海洋污染",
         "summary": "2016 年 4 月 6 日起，越南河靜、廣平、廣治、承天順化四省沿海陸續出現大量死魚。越南政府 2016 年 6 月 30 日公布調查結論，認定台塑河靜鋼鐵（FHS）施工與試運轉期間的違規和事故，使含酚、氰化物的廢水排入海中；FHS 已於 6 月 28 日承認責任，承諾道歉並支付相當 5 億美元的賠償與海洋環境復原費用。Mongabay 2026 年報導，這筆賠償是 FHS 與越南政府之間的和解、由政府決定分配，許多受害者表示未獲合理補償；台塑董事長 2023 年在股東會回應，越鋼已遵守越南政府規定。",
@@ -210818,7 +212296,8 @@
         ],
         "related": {
           "eventIds": [
-            "formosa-ha-tinh-taipei-lawsuit"
+            "formosa-ha-tinh-taipei-lawsuit",
+            "formosa-ha-tinh-2016-ky-trinh-waste-burial"
           ],
           "echoFacilityIds": [],
           "enforcementCaseIds": []
@@ -211025,7 +212504,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "Violation Tracker（Good Jobs First）、污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 2,
@@ -211357,7 +212836,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -211480,7 +212959,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -212357,7 +213836,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -212494,7 +213973,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -212655,7 +214134,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -212714,7 +214193,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "Violation Tracker（Good Jobs First）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 1,
@@ -212837,7 +214316,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -212962,7 +214441,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -213021,7 +214500,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "Violation Tracker（Good Jobs First）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 1,
@@ -213353,7 +214832,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "Violation Tracker（Good Jobs First）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 11,
@@ -213412,7 +214891,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "Violation Tracker（Good Jobs First）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 1,
@@ -213660,7 +215139,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "Violation Tracker（Good Jobs First）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 8,
@@ -213797,7 +215276,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -214107,7 +215586,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "Violation Tracker（Good Jobs First）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 10,
@@ -214166,7 +215645,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "Violation Tracker（Good Jobs First）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 1,
@@ -214387,7 +215866,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "Violation Tracker（Good Jobs First）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 7,
@@ -214447,7 +215926,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "Violation Tracker（Good Jobs First）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 1,
@@ -214506,7 +215985,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "Violation Tracker（Good Jobs First）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 1,
@@ -214594,7 +216073,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "Violation Tracker（Good Jobs First）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 2,
@@ -214654,7 +216133,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "Violation Tracker（Good Jobs First）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 1,
@@ -214714,7 +216193,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "Violation Tracker（Good Jobs First）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 1,
@@ -214835,7 +216314,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -215006,7 +216485,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -215254,7 +216733,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "Violation Tracker（Good Jobs First）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 8,
@@ -215389,7 +216868,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -215611,7 +217090,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -215931,7 +217410,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -216066,7 +217545,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -216203,7 +217682,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -216326,7 +217805,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -216584,7 +218063,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -216646,7 +218125,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "Violation Tracker（Good Jobs First）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 1,
@@ -216894,7 +218373,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "Violation Tracker（Good Jobs First）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 8,
@@ -217244,7 +218723,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -217381,7 +218860,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -217627,7 +219106,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -217841,7 +219320,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -217978,7 +219457,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -218101,7 +219580,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -218236,7 +219715,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -218454,7 +219933,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,
@@ -218680,7 +220159,7 @@
     "inEpaData": false,
     "metadata": {
       "dataSource": "污染事件（官方文件與新聞報導）",
-      "lastUpdated": "2026-10-31T19:54:33.204Z"
+      "lastUpdated": "2026-12-02T16:57:27.383Z"
     },
     "enforcementSummary": {
       "count": 0,

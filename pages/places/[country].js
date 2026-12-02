@@ -54,6 +54,9 @@ export default function Country({ country }) {
       <header className={styles.header}>
         <div><h1>{country.name}的環境紀錄</h1><p>{country.events.length} 起事件 · {totalCompanies} 家台灣企業{country.facilities.length > 0 && ' · ' + country.facilities.length + ' 筆 EPA 廠區登記'}</p></div>
       </header>
+      {country.slug === 'us' && <Link className={styles.textLink} href="/emissions#us">所有廠區的排放申報 →</Link>}
+      {country.slug === 'it' && <Link className={styles.textLink} href="/emissions#it-73">查看阿奧斯塔廠逐年溫室氣體排放 →</Link>}
+      {country.slug === 'jp' && <Link className={styles.textLink} href="/events/tsmc-jasm-kumamoto-pfas#river-samples">坪井川上下游水質</Link>}
       <PlaceSearch label="在此地區搜尋廠名、公司或事件" value={search} onChange={q => updatePlaceQuery(router, { q, n:'' })} />
       <div className={styles.tabs} role="group" aria-label="紀錄類別">{kinds.map(key =>
         <button key={key} type="button" aria-pressed={kind === key} onClick={() => updatePlaceQuery(router,{kind:key,n:''})}>

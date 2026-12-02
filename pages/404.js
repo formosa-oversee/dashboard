@@ -1,6 +1,7 @@
 import Head from 'next/head';
 import Link from 'next/link';
 import styles from '../components/report/Publication.module.css';
+import controls from '../styles/Controls.module.css';
 import Layout from '../components/Layout';
 
 /**
@@ -28,7 +29,7 @@ export default function NotFound() {
         <p className={styles.meta}>404</p>
         <h1>找不到這個頁面</h1>
         <p className={styles.deck}>可以用公司名稱、地點或事件關鍵字查找紀錄。</p>
-        <form action="/search" role="search">
+        <form className={controls.searchField} action="/search" role="search">
           <input type="search" name="q" aria-label="查詢公司、地點或事件" placeholder="公司、地點或事件" required />
           <button type="submit">搜尋</button>
         </form>

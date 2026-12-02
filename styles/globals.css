@@ -20,6 +20,18 @@
   font-display: swap;
 }
 
+:root {
+  --control-paper: #fffefa;
+  --control-ink: #204335;
+  --control-line: #8d9e91;
+  --control-active: #244e3b;
+  --control-tint: #e6efe6;
+  --control-ring: #326c52;
+  --control-radius: 9px;
+  --control-height: 44px;
+  --control-shadow: 0 8px 26px rgba(30, 52, 39, .13), 0 1px 3px rgba(30, 52, 39, .08);
+}
+
 html,
 body {
   padding: 0;
@@ -35,4 +47,4 @@ a {
 
 * {
   box-sizing: border-box;
-} 
+}

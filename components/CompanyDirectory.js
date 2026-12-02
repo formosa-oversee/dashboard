@@ -5,6 +5,8 @@ import { withOrigin } from '../lib/record-navigation';
 import EnforcementSource from './EnforcementSource';
 import { formatUSD } from '../lib/enforcement';
 import { useEdition } from '../lib/edition';
+import FilterSelect from './FilterSelect';
+import controls from '../styles/Controls.module.css';
 import styles from '../styles/Records.module.css';
 
 const sources = { all: '全部來源', news: '有污染事件', enforcement: '有罰款紀錄', facilities: '有美國 EPA 廠區' };
@@ -104,18 +106,18 @@ export default function CompanyDirectory({ companies, snapshotDate, compact = fa
     <div className={[styles.inner, styles.content, styles.indexLayout].join(' ')}>
       <form role="search" onSubmit={submit} className={styles.siteFilters}>
         <div><label htmlFor="company-query">公司名稱、股票代號、產業或廠區</label>
-          <div className={styles.searchLine}><input id="company-query" type="search" placeholder="台積電、2330" value={query} onChange={e => update(e.target.value,source,sort)}/><button type="submit">搜尋</button></div>
+          <div className={controls.searchField}><input id="company-query" type="search" placeholder="台積電、2330" value={query} onChange={e => update(e.target.value,source,sort)}/><button type="submit">搜尋</button></div>
         </div>
-        <div><label htmlFor="company-source">收錄來源</label><select id="company-source" value={source} onChange={e => update(query,e.target.value,sort)}>
+        <div><label htmlFor="company-source">收錄來源</label><FilterSelect fullWidth id="company-source" value={source} onChange={e => update(query,e.target.value,sort)}>
           {Object.entries(sources).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-        </select></div>
+        </FilterSelect></div>
         {snapshotDate && <details className={styles.disclosure}><summary>罰款資料來源</summary><EnforcementSource snapshotDate={snapshotDate}/></details>}
       </form>
       <div className={styles.dataset}>
         <div className={styles.toolbar}><h2 ref={resultsHeading} tabIndex={-1} aria-live="polite">找到 {results.length} 家公司</h2>
-          <select className={styles.sort} aria-label="排序" value={order} onChange={e => update(query, source, e.target.value)}>
+          <FilterSelect aria-label="排序" value={order} onChange={e => update(query, source, e.target.value)}>
             <option value="code">依股票代號</option><option value="newsCount">依污染事件數</option><option value="enforcementCount">依罰款紀錄數</option>
-          </select>
+          </FilterSelect>
         </div>
         <ul className={styles.rows}>{results.slice(0, limit).map(c => <CompanyResult key={c.id} company={c} from={directoryPath + '#' + c.id} />)}</ul>
         {!results.length && <div className={styles.row}><p>目前收錄的公司中沒有符合條件的結果。</p><button type="button" className={styles.action} onClick={() => update('', 'all', sort)}>清除條件</button></div>}

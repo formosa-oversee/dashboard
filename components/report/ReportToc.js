@@ -123,7 +123,7 @@ export const MobileToc = ({ items, articleRef }) => {
           <Text as="span" fontFamily={R.serif} fontWeight={700} color={R.accent} mr={2}>{active.num}</Text>
           {active.label}
         </Text>
-        <Button size="sm" variant="outline" borderColor={R.ink} color={R.ink} borderRadius="0" fontWeight={700}
+        <Button size="sm" variant="field"
           flexShrink={0} onClick={onOpen}>
           目次
         </Button>

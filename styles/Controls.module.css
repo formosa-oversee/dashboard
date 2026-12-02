@@ -1,0 +1,57 @@
+.selectBox {position:relative;display:inline-grid;vertical-align:middle;min-width:0;max-width:100%;}
+.fullSelect {composes:selectBox;display:grid;width:100%;}
+label + .fullSelect {margin-top:4px;}
+.select,.searchField {
+  border:1px solid var(--control-line);border-radius:var(--control-radius);
+  background:var(--control-paper);color:var(--control-ink);
+}
+.select {
+  appearance:none;width:100%;min-width:0;max-width:100%;min-height:var(--control-height);
+  padding:8px 36px 8px 12px;text-overflow:ellipsis;white-space:nowrap;
+  font:inherit;font-size:.9375rem;line-height:1.4;text-align:start;cursor:pointer;
+}
+.chevron {position:absolute;pointer-events:none;inset-inline-end:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--control-active);stroke-width:1.8;}
+.selectBox:has(select:open) .chevron {transform:translateY(-50%) rotate(180deg);}
+.select:not(:disabled):hover,.searchField:hover {border-color:var(--control-active);}
+.select:focus-visible,.searchField:focus-within {outline:2px solid var(--control-ring);outline-offset:2px;}
+.select:disabled {color:#68776e;background:#eef0eb;border-color:#c4cec4;cursor:default;}
+.select:disabled + .chevron {color:#86958a;}
+@supports (appearance:base-select) and selector(select::picker(select)) {
+  @media (hover:hover) and (pointer:fine) and (forced-colors:none) {
+    .select,.select::picker(select) {appearance:base-select;}
+    .select::picker-icon {display:none;}
+    .select::picker(select) {
+      color:var(--control-ink);background:var(--control-paper);border:1px solid var(--control-line);
+      border-radius:var(--control-radius);box-shadow:var(--control-shadow);padding:4px;
+      margin-block:4px;min-inline-size:anchor-size(width);max-inline-size:calc(100vw - 24px);
+      max-block-size:min(21rem,50dvh);overflow-y:auto;overscroll-behavior:contain;
+    }
+    .select option {display:flex;align-items:center;gap:12px;min-height:36px;padding:7px 10px;border-radius:5px;line-height:1.45;white-space:normal;overflow-wrap:anywhere;}
+    .select option::checkmark {order:1;margin-inline-start:auto;color:var(--control-active);}
+    .select option:checked {background:var(--control-tint);font-weight:600;}
+    .select option:is(:hover,:focus-visible) {background:#edf2eb;outline:1px solid var(--control-line);outline-offset:-1px;}
+    .select option:disabled {color:#718077;}
+  }
+}
+.searchField {display:flex;align-items:center;gap:9px;min-height:48px;padding:3px 4px 3px 13px;min-width:0;}
+.searchField input {flex:1;min-width:0;width:100%;height:38px;background:transparent;color:inherit;font-size:1rem;border:0;}
+.searchField:focus-within input:focus-visible {outline:none;}
+.searchField input::placeholder {color:#5d6e62;opacity:1;}
+.searchField > svg {width:18px;height:18px;flex:none;color:#526b5d;}
+.searchField button[type="submit"] {
+  flex:none;min-height:38px;border-radius:6px;padding:6px 15px;
+  background:var(--control-active);color:#fff;font-size:.9375rem;font-weight:550;
+}
+.searchField button[type="submit"]:hover {background:#173d2c;}
+.choice {min-height:40px;padding:7px 13px;border:1px solid var(--control-line);border-radius:var(--control-radius);color:var(--control-ink);background:var(--control-paper);font-size:.9rem;line-height:1.4;}
+.choice[aria-pressed="true"] {color:#fff;background:var(--control-active);border-color:var(--control-active);font-weight:600;}
+.choice:hover {border-color:var(--control-active);}
+@media (pointer:coarse) {
+  .select {font-size:1rem;}
+  .choice,.searchField button[type="submit"] {min-height:44px;}
+}
+@media (forced-colors:active) {
+  .select {appearance:auto;padding-inline-end:8px;}
+  .chevron {display:none;}
+  .choice[aria-pressed="true"] {outline:2px solid Highlight;}
+}

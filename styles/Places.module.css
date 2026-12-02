@@ -1,3 +1,4 @@
+.search {composes:searchField from './Controls.module.css';max-width:42rem;margin:0 0 26px;}
 .page {max-width:76rem;margin:0 auto;padding:clamp(28px,5vw,72px) clamp(18px,5vw,72px) 90px;color:#18362e;}
 .page a:hover {text-decoration:underline;text-underline-offset:4px;}
 .header {display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:30px;}
@@ -6,10 +7,6 @@
 .textLink,.back,.smallLink {font-size:14px;color:#355e4b;text-underline-offset:4px;}
 .textLink {white-space:nowrap;text-decoration:underline;min-height:42px;display:inline-flex;align-items:center;}
 .back {display:inline-block;margin-bottom:24px;}
-.search {display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;max-width:42rem;margin:0 0 26px;padding:7px 14px;background:white;border:1px solid #96a59b;border-radius:6px;}
-.search:focus-within {outline:2px solid #486f5a;outline-offset:2px;}
-.search input {background:transparent;border:0;min-width:0;height:34px;width:100%;outline:none;}
-.search svg {color:#536d60;flex:none;}
 .search button {font-size:13px;text-decoration:underline;color:#355e4b;min-height:34px;}
 .byline {display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:12px;color:#5e6b61;font-size:14px;}
 .list {list-style:none;padding:0;margin:0;border-top:1px solid #859b8e;}
@@ -39,5 +36,4 @@
  .place svg {grid-column:2;grid-row:1 / span 2;}
  .tabs {gap:5px 14px;}
 }
-.search input:focus-visible {outline:0;}
 .search input::-webkit-search-cancel-button {display:none;}

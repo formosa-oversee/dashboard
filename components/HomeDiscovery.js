@@ -6,6 +6,7 @@ import { useEdition } from '../lib/edition';
 import { EVENT_STATUSES, EVENT_TYPES } from '../lib/news-labels';
 import { resultsPath, searchDirectory } from '../lib/home-discovery';
 import { withOrigin } from '../lib/record-navigation';
+import FilterSelect from './FilterSelect';
 import css from '../styles/Discovery.module.css';
 
 const PAGE_SIZE = 10;
@@ -132,11 +133,11 @@ export default function HomeDiscovery({ companies, events }) {
           篩選事件{activeFilterCount > 0 && '（' + activeFilterCount + '）'} <FiChevronDown aria-hidden="true" />
         </button> : <span>{state.q ? '依關聯程度' : '依股票代號'}</span>}
       </div>
-      {kind === 'event' && <div className={css.filters} id="event-filters" hidden={!filtersOpen}>
-        <label>地區<select value={state.country} onChange={e=>update({view:kind,country:e.target.value})}>
-          <option value="">全部地區</option>{countries.map(v=><option key={v}>{v}</option>)}</select></label>
-        <label>事件類型<select value={state.type} onChange={e=>update({view:kind,type:e.target.value})}>
-          <option value="">全部類型</option>{Object.entries(EVENT_TYPES).map(([v,s])=><option key={v} value={v}>{s.label}</option>)}</select></label>
+      {kind === 'event' && <div className={css.filters} id="event-filters" hidden={!filtersOpen} onFocus={() => setShowFilters(true)}>
+        <label>地區<FilterSelect value={state.country} onChange={e=>update({view:kind,country:e.target.value})}>
+          <option value="">全部地區</option>{countries.map(v=><option key={v}>{v}</option>)}</FilterSelect></label>
+        <label>事件類型<FilterSelect value={state.type} onChange={e=>update({view:kind,type:e.target.value})}>
+          <option value="">全部類型</option>{Object.entries(EVENT_TYPES).map(([v,s])=><option key={v} value={v}>{s.label}</option>)}</FilterSelect></label>
         {(state.country || state.type) && <Link href={path({country:'',type:''})} shallow scroll={false}>清除篩選</Link>}
         <span>{state.q ? '依關聯程度排列' : '依事件日期由近到遠排列'}</span>
       </div>}

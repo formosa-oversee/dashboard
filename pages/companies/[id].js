@@ -1,3 +1,5 @@
+import FilterSelect from '../../components/FilterSelect';
+import controls from '../../styles/Controls.module.css';
 import IndexedTab from '../../components/IndexedTab';
 import { useEffect, useMemo, useState } from 'react';
 import Head from 'next/head';
@@ -9,7 +11,6 @@ import {
   Table, Thead, Tbody, Tr, Th, Td, Badge, HStack, VStack, Link as ChakraLink,
   SimpleGrid, Card, CardBody, Divider, Icon,
   Alert, AlertIcon, AlertTitle, AlertDescription,
-  Select, Button
 } from '@chakra-ui/react';
 import { FaExternalLinkAlt, FaNewspaper, FaBuilding } from 'react-icons/fa';
 import { getCompanyData, getAllCompanyIds } from '../../lib/gcs-api-server';
@@ -115,9 +116,9 @@ const EnforcementPanel = ({ records, category, setCategory }) => {
       </Text>
       <HStack spacing={2} flexWrap="wrap">
         {filters.map(([k, label]) => (
-          <Button key={k} size="sm" colorScheme="green" aria-pressed={category === k} variant={category === k ? 'solid' : 'outline'} onClick={() => setCategory(k)}>
+          <button type="button" className={controls.choice} key={k} aria-pressed={category === k} onClick={() => setCategory(k)}>
             {label}
-          </Button>
+          </button>
         ))}
       </HStack>
       <Text fontWeight="semibold">
@@ -341,9 +342,9 @@ const CompanyDetail = ({ companyData, epa }) => {
                 {eventSites.length > 1 && (
                   <Box maxW="md">
                     <Text as="label" htmlFor="selectedEventSite" fontWeight="semibold">篩選廠區</Text>
-                    <Select id="selectedEventSite" value={selectedEventSite} onChange={e => updateFilter('site',e.target.value)} mt={1}>
+                    <FilterSelect fullWidth id="selectedEventSite" value={selectedEventSite} onChange={e => updateFilter('site',e.target.value)}>
                       {eventSiteOptions.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
-                    </Select>
+                    </FilterSelect>
                   </Box>
                 )}
                 {filteredEvents.length > 0 ? (
@@ -363,18 +364,17 @@ const CompanyDetail = ({ companyData, epa }) => {
                 {plantSiteOptions.length > 1 && (
                   <Box maxW="md">
                     <Text as="label" htmlFor="selectedViolationPlant" fontWeight="semibold">篩選廠區</Text>
-                    <Select id="selectedViolationPlant" value={selectedViolationPlant} onChange={e => updateFilter('plant',e.target.value)} mt={1}>
+                    <FilterSelect fullWidth id="selectedViolationPlant" value={selectedViolationPlant} onChange={e => updateFilter('plant',e.target.value)}>
                       {plantSiteOptions.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
-                    </Select>
+                    </FilterSelect>
                   </Box>
                 )}
                 {programFilters.length > 2 && (
                   <HStack spacing={2} flexWrap="wrap">
                     {programFilters.map(([k, label]) => (
-                      <Button key={k} size="sm" colorScheme={k === 'all' ? 'green' : ECHO_PROGRAMS[k].color}
-                        variant={selectedProgram === k ? 'solid' : 'outline'} aria-pressed={selectedProgram === k} onClick={() => updateFilter('program',k)}>
+                      <button type="button" className={controls.choice} key={k} aria-pressed={selectedProgram === k} onClick={() => updateFilter('program',k)}>
                         {label}
-                      </Button>
+                      </button>
                     ))}
                   </HStack>
                 )}

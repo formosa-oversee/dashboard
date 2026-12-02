@@ -16,6 +16,7 @@ class Page(HTMLParser):
         self.tags = Counter()
         self.ids = Counter()
         self.targets = set()
+        self.link_languages = set()
 
     def handle_starttag(self, tag, attrs):
         fields = dict(attrs)
@@ -25,6 +26,8 @@ class Page(HTMLParser):
         attribute = {"a": "href", "link": "href", "script": "src", "img": "src", "form": "action"}.get(tag)
         if attribute and fields.get(attribute):
             self.targets.add(fields[attribute])
+        if tag == "a" and fields.get("hreflang"):
+            self.link_languages.add((fields.get("href"), fields["hreflang"]))
 
 
 def review():
@@ -51,6 +54,8 @@ def review():
         required.add(path)
         if path in pages:
             for source in event["sources"]:
+                if source.get("language") and (source["url"], source["language"]) not in pages[path].link_languages:
+                    errors.append(f"{path} missing the document language on {source['url']}")
                 for key in ("url", "archiveUrl"):
                     if source.get(key) and source[key] not in pages[path].targets:
                         errors.append(f"{path} missing source link {source[key]}")

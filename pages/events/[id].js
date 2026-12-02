@@ -1,12 +1,13 @@
 import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { Badge } from '@chakra-ui/react';
 import { useEdition } from '../../lib/edition';
 import styles from '../../styles/Records.module.css';
+import css from '../../styles/Event.module.css';
 import Layout from '../../components/Layout';
+import EventSources from '../../components/EventSources';
 import { EventReportLinks } from '../../components/report/CompanyReports';
-import { EVENT_STATUSES, EVENT_TYPES, eventPeriod, sourceLabel } from '../../lib/news-labels';
+import { EVENT_STATUSES, EVENT_TYPES, eventPeriod } from '../../lib/news-labels';
 import { recordOrigin, nextRecord } from '../../lib/record-navigation';
 import news from '../../data/news.json';
 
@@ -17,8 +18,24 @@ export function getStaticPaths() {
 export function getStaticProps({ params }) {
   const event = news.events.find(e => e.id === params.id);
   if (!event) return { notFound: true };
-  const related = news.events.filter(e => event.related?.eventIds?.includes(e.id)).map(({ id, title }) => ({ id, title }));
+  const related = news.events.filter(e => event.related?.eventIds?.includes(e.id))
+    .map(({ id, title, dateStart, type }) => ({ id, title, dateStart, type }));
   return { props: { event, related } };
+}
+
+// Add paragraph breaks only at existing sentence endings. Keep short summaries
+// and trailing clauses together, and retain the exact text and punctuation.
+function summaryParagraphs(text) {
+  const paragraphs = [];
+  let start = 0;
+  for (const match of text.matchAll(/。+[」』”’）】]*/gu)) {
+    const end = match.index + match[0].length;
+    if (end - start >= 95 && text.length - end >= 45) {
+      paragraphs.push(text.slice(start, end));
+      start = end;
+    }
+  }
+  return [...paragraphs, text.slice(start)];
 }
 
 export default function EventDetail({ event, related }) {
@@ -31,18 +48,7 @@ export default function EventDetail({ event, related }) {
   const status = EVENT_STATUSES[event.status];
   const holdings = event.attribution.filter(a => a.shown);
   const companyCount = new Set(holdings.map(item => item.companyCode)).size;
-  const sources = <section id="sources" key="sources">
-    <h2 className={styles.sectionTitle}>查閱來源</h2>
-    <ul className={styles.rows}>
-      {event.sources.map((source, index) => <li className={styles.row} key={index}>
-        <p className={styles.meta}>{[sourceLabel(source), source.outlet, source.date].filter(Boolean).join(' · ')}</p>
-        <h3 className={styles.itemTitle}><a href={source.url} target="_blank" rel="noreferrer">{source.title} ↗</a></h3>
-        {source.archiveUrl && <a className={styles.action} href={source.archiveUrl} target="_blank" rel="noreferrer">閱讀封存版本</a>}
-        {source.note && <details><summary>來源備註</summary><p>{source.note}</p></details>}
-      </li>)}
-    </ul>
-  </section>;
-  const ownership = <section id="companies" key="companies">
+  const ownership = <section id="companies">
     <h2 className={styles.sectionTitle}>台灣公司關係</h2>
     <p className={styles.fine}>有效持股依收錄財報計算，事件當時的比例可能不同。</p>
     <ul className={styles.rows}>{holdings.map((holding, index) => {
@@ -59,36 +65,46 @@ export default function EventDetail({ event, related }) {
       </li>;
     })}</ul>
   </section>;
-  const summary = <section id="summary" key="summary">
-    <h2 className={styles.sectionTitle}>事件摘要</h2>
-    <p className={styles.lede}>{event.summary}</p>
-    <div style={{marginTop: 12}}><EventReportLinks eventId={event.id} /></div>
-  </section>;
   const companyFirst = edition === 'company';
-  const sections = companyFirst ? [ownership, summary, sources] : [summary, sources, ownership];
-  const labels = { companies: '台灣公司關係（' + companyCount + '）', summary: '事件摘要', sources: '查閱來源（' + event.sources.length + '）' };
+  const summary = <section id="summary" tabIndex={-1} aria-labelledby="summary-title" className={css.summary}>
+    <h2 id="summary-title" className={companyFirst ? styles.sectionTitle : css.srOnly}>事件摘要</h2>
+    {summaryParagraphs(event.summary).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+    <EventReportLinks eventId={event.id} />
+  </section>;
+  const nav = [
+    ['summary', '事件摘要'], ['sources', '查閱來源（' + event.sources.length + '）'],
+    ...(related.length ? [['related', '相關事件']] : []),
+  ];
+  const companyLink = ['companies', '台灣公司關係（' + companyCount + '）'];
+  if (companyFirst) nav.unshift(companyLink);
+  else nav.push(companyLink);
   return <Layout>
     <Head><title>{event.title}｜Formosa Oversee</title></Head>
-    <article className={styles.page} lang="zh-Hant-TW">
-      <header className={styles.mast}><div className={styles.mastInner}>
+    <article className={[styles.page, styles.inner, css.article].join(' ')} lang="zh-Hant-TW">
+      <header className={css.mast}>
         <Link className={styles.back} href={back.href}>← {back.label}</Link>
-        <p className={styles.meta}><span>{type?.label || event.type}</span><Badge variant="outline" colorScheme={status?.color}>{status?.label || event.status}</Badge></p>
+        <p className={css.kicker}><span>{type?.label || event.type}</span><span>{status?.label || event.status}</span></p>
         <h1 className={styles.eventTitle}>{event.title}</h1>
-        <p className={styles.meta}><span>{eventPeriod(event)}</span><span>{event.locations.map(l => l.plantSite).join('、')}</span></p>
-      </div></header>
-      <div className={[styles.inner, styles.content, styles.readingLayout].join(' ')}>
-        <nav className={styles.sideNav} aria-label="事件頁段落">
-          {sections.map(section => <a key={section.key} href={'#' + section.key}>{labels[section.key]}</a>)}
-          {related.length > 0 && <a href="#related">相關事件</a>}
+        <p className={css.dateline}><span>{eventPeriod(event)}</span><span>{event.locations.map(l => l.plantSite).join('、')}</span>
+          <a href="#sources">查閱 {event.sources.length} 筆來源 ↓</a>
+        </p>
+      </header>
+      <div className={css.layout}>
+        {companyFirst ? ownership : summary}
+        <nav className={css.nav} aria-label="事件頁段落">
+          {nav.map(([id, label]) => <a key={id} href={'#' + id}>{label}</a>)}
         </nav>
-        <div className={styles.prose}>
-          {sections}
+        <div className={css.body}>
+          {companyFirst && summary}
+          <EventSources sources={event.sources} eventType={event.type} />
           {related.length > 0 && <section id="related">
             <h2 className={styles.sectionTitle}>相關事件</h2>
             <ul className={styles.rows}>{related.map(e => <li className={styles.row} key={e.id}>
-              <Link className={styles.nameLink} href={nextRecord('/events/' + e.id, eventPath, origin)}>{e.title} →</Link>
+              <p className={styles.fine}>{[e.dateStart, EVENT_TYPES[e.type]?.label].filter(Boolean).join(' · ')}</p>
+              <Link className={styles.nameLink} href={nextRecord('/events/' + e.id, eventPath + '#related', origin)}>{e.title} →</Link>
             </li>)}</ul>
           </section>}
+          {!companyFirst && ownership}
           <Link className={styles.back} href={back.href}>← {back.label}</Link>
         </div>
       </div>

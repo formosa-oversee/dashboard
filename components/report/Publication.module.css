@@ -47,9 +47,7 @@
 .aboutWrap section { scroll-margin-top:28px; }
 .missing { min-height:60vh; padding-block:clamp(54px,9vw,145px); }
 .missing .links { margin-top:24px; }
-.missing form { display:flex; gap:8px; max-width:450px; margin:24px 0 4px; }
-.missing input { min-width:0; flex:1; border:1px solid #8c9b91; padding:10px 13px; border-radius:5px; }
-.missing button { color:#fff; background:#28543f; border-radius:5px; padding:9px 16px; }
+.missing form { max-width:450px; margin:24px 0 4px; }
 .archive :is(a,button):focus-visible,.mast a:focus-visible,.reportEnd a:focus-visible,.missing :is(a,input,button):focus-visible { outline:2px solid #35684e; outline-offset:3px; }
 @media(max-width:760px) {
   .feature,.spread { grid-template-columns:1fr; }

@@ -9,9 +9,10 @@ import { updatePlaceQuery } from '../components/PlaceSearch';
 import styles from '../styles/Atlas.module.css';
 import Head from 'next/head';
 import { Box, Text, HStack, VStack, Wrap, WrapItem, Button, ButtonGroup, Center,
-  Spinner, Icon, Checkbox, Select, Tabs, TabList, TabPanels, TabPanel } from '@chakra-ui/react';
+  Spinner, Icon, Checkbox, Tabs, TabList, TabPanels, TabPanel } from '@chakra-ui/react';
 import { FaExpand, FaCompress, FaTimes } from 'react-icons/fa';
 import Layout from '../components/Layout';
+import FilterSelect from '../components/FilterSelect';
 import CompanyMultiSelect from '../components/CompanyMultiSelect';
 import { getMapData, getMapEvents } from '../lib/gcs-api-server';
 import { POLLUTION_LEVELS } from '../lib/pollution-scale';
@@ -129,7 +130,7 @@ const MapControls = ({ showFacilities, setShowFacilities, showEvents, setShowEve
     </WrapItem>
     <WrapItem alignItems="center" gap={2}>
       <Text as="span" fontSize="xs" color="gray.600">視角</Text>
-      <ButtonGroup aria-label="地圖視角" size={size} isAttached variant="outline" bg="white">
+      <ButtonGroup aria-label="地圖視角" size={size} isAttached variant="field">
         {VIEWS.map((view) => (
           <Button key={view.key} onClick={() => onView(view)}>{view.label}</Button>
         ))}
@@ -392,9 +393,9 @@ export default function MapPage({ facilities, summary, eventPoints, eventSummary
         <div className={styles.bar}>
           <MapControls showFacilities={showFacilities} setShowFacilities={setShowFacilities} showEvents={showEvents} setShowEvents={setShowEvents} onView={changeView} />
           <label className={styles.field}>地點
-            <Select w="auto" size="sm" value={country} onChange={e => patch({country:e.target.value,region:'',camera:'',from:''})}>
+            <FilterSelect value={country} onChange={e => patch({country:e.target.value,region:'',camera:'',from:''})}>
               <option value="">所有國家或地區</option>{countries.map(c => <option key={c}>{c}</option>)}
-            </Select>
+            </FilterSelect>
           </label>
         </div>
         {!showFacilities && !showEvents && <p className={styles.note} role="status">目前已隱藏地圖標記。勾選圖層即可查看位置。</p>}
@@ -402,10 +403,10 @@ export default function MapPage({ facilities, summary, eventPoints, eventSummary
           <summary>篩選公司與美國廠區{companyCodes.length > 0 && ' · ' + companyCodes.length + ' 家企業'}{stateFilter !== 'all' && ' · '+stateFilter}{scope === 'violations' && ' · 僅有違規'}</summary>
           <div className={styles.filters}>
             <div className={styles.field}>公司 <CompanyMultiSelect options={companyOptions} value={companyCodes} onChange={codes => patch({companies:codes.join(','),region:'',camera:''})} /></div>
-            <label className={styles.field}>EPA 廠區<Select w="auto" size="sm" value={scope} isDisabled={!showFacilities} onChange={e => patch({scope:e.target.value==='all'?'':e.target.value})}>
-              <option value="all">全部廠區</option><option value="violations">僅有違規</option></Select></label>
-            <label className={styles.field}>州別<Select w="auto" size="sm" value={stateFilter} isDisabled={!showFacilities} onChange={e => patch({state:e.target.value==='all'?'':e.target.value})}>
-              <option value="all">全部州別（{stateOptions.length}）</option>{stateOptions.map(([state,count]) => <option value={state} key={state}>{state}（{count} 座）</option>)}</Select></label>
+            <label className={styles.field}>EPA 廠區<FilterSelect value={scope} disabled={!showFacilities} onChange={e => patch({scope:e.target.value==='all'?'':e.target.value})}>
+              <option value="all">全部廠區</option><option value="violations">僅有違規</option></FilterSelect></label>
+            <label className={styles.field}>州別<FilterSelect value={stateFilter} disabled={!showFacilities} onChange={e => patch({state:e.target.value==='all'?'':e.target.value})}>
+              <option value="all">全部州別（{stateOptions.length}）</option>{stateOptions.map(([state,count]) => <option value={state} key={state}>{state}（{count} 座）</option>)}</FilterSelect></label>
           </div>
           <p className={styles.summary} role="status">{eventList.length} 起事件 · {visibleFacilities.length} 座 EPA 廠區 · {visibleViolationCount.toLocaleString()} 筆 EPA 違規</p>
         </details>

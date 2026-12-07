@@ -20,8 +20,10 @@ const photographs = {
   },
 };
 
+export const getReportPhoto = report => photographs[report.slug];
+
 export function ReportPhoto({ report }) {
-  const photo = photographs[report.slug];
+  const photo = getReportPhoto(report);
   if (!photo) return null;
   return <figure className={styles.photo}>
     <img src={photo.image} alt="" style={{ objectPosition: photo.position }} />

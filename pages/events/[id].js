@@ -1,4 +1,4 @@
-import Head from 'next/head';
+import SearchMetadata from '../../components/SearchMetadata';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEdition } from '../../lib/edition';
@@ -84,7 +84,7 @@ export default function EventDetail({ event, related, water }) {
   if (companyFirst) nav.unshift(companyLink);
   else nav.push(companyLink);
   return <Layout>
-    <Head><title>{event.title}｜Formosa Oversee</title></Head>
+    <SearchMetadata path={eventPath} event={event} />
     <article className={[styles.page, styles.inner, css.article].join(' ')} lang="zh-Hant-TW">
       <header className={css.mast}>
         <Link className={styles.back} href={back.href}>← {back.label}</Link>

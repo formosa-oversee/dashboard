@@ -3,11 +3,11 @@ import { useRef } from 'react';
 import { useRouter } from 'next/router';
 import { useEdition } from '../../lib/edition';
 import styles from '../../components/report/Publication.module.css';
-import Head from 'next/head';
+import SearchMetadata from '../../components/SearchMetadata';
 import Link from 'next/link';
 import { Box, Container, Grid, GridItem, Heading, Text } from '@chakra-ui/react';
 import Layout from '../../components/Layout';
-import ReportHero from '../../components/report/ReportHero';
+import ReportHero, { getReportPhoto } from '../../components/report/ReportHero';
 import { ReportToc, MobileToc } from '../../components/report/ReportToc';
 import { StatRow } from '../../components/report/Figures';
 import { R } from '../../components/report/tokens';
@@ -66,13 +66,7 @@ export default function ReportPage({ slug, toc, keyNumbers, revisions, relations
 
   return (
     <Layout>
-      <Head>
-        <title>{`${report.headline}｜${report.title}｜Formosa Oversee`}</title>
-        <meta name="description" content={report.deck} />
-        <meta property="og:type" content="article" />
-        <meta property="og:title" content={`${report.headline}｜${report.title}`} />
-        <meta property="og:description" content={report.deck} />
-      </Head>
+      <SearchMetadata path={reportPath(report)} report={report} photo={getReportPhoto(report)} />
       <Box bg={R.paper} color={R.ink} fontFamily={R.sans}>
         <ReportHero report={report} origin={origin} sourcesId={toc.find(item => /來源|參考|附錄/.test(item.label))?.id} />
         {keyNumbers && <KeyNumbers {...keyNumbers} />}

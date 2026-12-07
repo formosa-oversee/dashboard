@@ -1,4 +1,4 @@
-import Head from 'next/head';
+import SearchMetadata from '../components/SearchMetadata';
 import Layout from '../components/Layout';
 import HomeDiscovery from '../components/HomeDiscovery';
 import news from '../data/news.json';
@@ -11,7 +11,7 @@ export function getStaticProps() {
 
 export default function SearchPage(props) {
   return <Layout>
-    <Head><title>查詢紀錄｜Formosa Oversee</title></Head>
+    <SearchMetadata path="/search" />
     <HomeDiscovery {...props} />
   </Layout>;
 }

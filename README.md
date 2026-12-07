@@ -24,7 +24,9 @@ Formosa Oversee 整理台灣上市公司海外據點的環境紀錄：污染事�
 - **UI 庫**: Chakra UI
 - **圖標**: React Icons
 - **地圖**使用 OpenLayers，區域底圖隨網站提供，詳見 [Natural Earth 1:50m](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/)。放大到街道層級時載入 CARTO 或 OpenStreetMap 圖磚。
-- **多語內容**由 `public/locales/` 的字典在讀者切換語言時載入。外文來源的中文譯文在 `lib/zh-source-text.json`，動態筆數與分頁格式在 `lib/locale-templates.js`。建置後可用 `npm run review:locales` 核對公開文字及案件欄位。
+- **多語內容**在建置時輸出六種語言的 HTML。繁中用原網址，其他語言用 `/en`、`/ja`、`/id`、`/vi`、`/th` 前綴。各語言共用自己的字典檔。外文來源的中文譯文在 `lib/zh-source-text.json`，動態筆數與分頁格式在 `lib/locale-templates.js`。建置後可用 `npm run review:locales` 核對公開文字及案件欄位。
+
+搜尋索引在建置時產生，`npm run build:search-index` 會核對每個可索引網址的六語版本、標題與事件來源。正式站每週追蹤與 AI 引用實測見[搜尋觀測說明](docs/search-observations/README.md)。
 
 ## 開始使用
 

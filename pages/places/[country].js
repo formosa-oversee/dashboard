@@ -1,4 +1,4 @@
-import Head from 'next/head';
+import SearchMetadata from '../../components/SearchMetadata';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import Layout from '../../components/Layout';
@@ -48,7 +48,7 @@ export default function Country({ country }) {
   const mapLink = {pathname:'/map', query:mapQuery};
 
   return <Layout>
-    <Head><title>{country.name}的環境紀錄｜Formosa Oversee</title></Head>
+    <SearchMetadata path={'/places/' + country.slug} place={country} />
     <div className={styles.page}>
       <Link href={parent} className={styles.back}>← 所有地點</Link>
       <header className={styles.header}>

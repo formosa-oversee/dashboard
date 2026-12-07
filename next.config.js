@@ -13,4 +13,9 @@ const nextConfig = {
   optimizeFonts: false,
 };
 
-module.exports = nextConfig;
+module.exports = phase => {
+  if (phase === 'phase-production-build' || phase === 'phase-development-server') {
+    require('./scripts/prepare-locale-assets')();
+  }
+  return nextConfig;
+};

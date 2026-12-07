@@ -1,4 +1,4 @@
-import Head from 'next/head';
+import SearchMetadata from '../../components/SearchMetadata';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import Layout from '../../components/Layout';
@@ -33,7 +33,7 @@ export default function Reports() {
   const featureId = feature && 'report-' + feature.slug;
 
   return <Layout>
-    <Head><title>專題報導｜Formosa Oversee</title><meta name="description" content="台灣企業海外據點的田野調查與深度報導。" /></Head>
+    <SearchMetadata path="/reports" />
     <div className={styles.archive}><div className={styles.width}>
       <header className={styles.indexHead}><h1>專題報導</h1><span>{shown.length} 篇</span></header>
       {companies.length > 1 && <nav aria-label="依公司篩選專題" className={styles.filters}>

@@ -2,7 +2,7 @@ import FilterSelect from '../../components/FilterSelect';
 import controls from '../../styles/Controls.module.css';
 import IndexedTab from '../../components/IndexedTab';
 import { useEffect, useMemo, useState } from 'react';
-import Head from 'next/head';
+import SearchMetadata from '../../components/SearchMetadata';
 import { useEdition } from '../../lib/edition';
 import { packEpaRecords, unpackEpaRecords, companyWebsite } from '../../lib/record-data';
 import styles from '../../styles/Records.module.css';
@@ -308,7 +308,7 @@ const CompanyDetail = ({ companyData, epa }) => {
   const back = origin || {label:'企業名錄',href:'/companies'};
   return (
     <Layout>
-      <Head><title>{companyInfo.name}｜Formosa Oversee</title></Head>
+      <SearchMetadata path={'/companies/' + companyData.id} company={companyData} />
       <article className={styles.page}>
         <header className={styles.mast}><div className={styles.mastInner}>
           <Link className={styles.back} href={back.href}>← {back.label}</Link>
@@ -482,6 +482,14 @@ const CompanyDetail = ({ companyData, epa }) => {
                 </CardBody>
               </Card>
             </SimpleGrid>
+            {tabIndex !== 3 && facilities.length > 0 && <section>
+              <h3 className={styles.sectionTitle}>美國廠區</h3>
+              <ul className={styles.companyIndex}>{facilities.map(facility =>
+                <li key={facility.facilityId}><Link prefetch={false}
+                  href={companyPath + '/facilities/' + facility.facilityId}>
+                  <span translate="no">{facility.name} ({facility.facilityId})</span>
+                </Link></li>)}</ul>
+            </section>}
           </VStack>
         )}
 

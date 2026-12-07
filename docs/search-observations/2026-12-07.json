@@ -1,0 +1,66 @@
+{
+  "engine": "Codex CLI with live web search",
+  "model": "gpt-6.2-sol",
+  "observed_at": "2026-12-07T04:07:24Z",
+  "method": "Pre-release observation. Six independent ephemeral sessions, one per language, in an empty directory without project history or a suggested domain. Each received the tracked question plus the same instruction to use live web search, respond in the question language in at most 150 words, and link to sources. One observation per language.",
+  "review_source": "https://baochinhphu.vn/thong-cao-bao-chi-ve-nguyen-nhan-su-co-moi-truong-gay-hai-san-chet-bat-thuong-tai-4-tinh-ven-bien-mien-trung-102205066.htm",
+  "answers": [
+    {
+      "id": "ha-tinh.zh-Hant",
+      "answer": "越南政府於 2016 年 6 月 30 日公布調查結果，認定中部沿海魚群大量死亡是由**台塑河靜鋼鐵廠試運轉期間排入海中的有毒廢水**造成。廢水含有超標的苯酚、氰化物及氫氧化亞鐵。這些物質形成比海水密度更高的混合物，隨海流從河靜省向南擴散至承天順化省，造成沿海四省的魚類和其他海洋生物大量死亡，海底生物尤其受影響。[越南政府新聞稿](https://baochinhphu.vn/thong-cao-bao-chi-ve-nguyen-nhan-su-co-moi-truong-gay-hai-san-chet-bat-thuong-tai-4-tinh-ven-bien-mien-trung-102205066.htm)、[政府記者會紀錄](https://baochinhphu.vn/noi-dung-hop-bao-chinh-phu-chuyen-de-thang-6-102205075.htm)",
+      "citations": [
+        "https://baochinhphu.vn/thong-cao-bao-chi-ve-nguyen-nhan-su-co-moi-truong-gay-hai-san-chet-bat-thuong-tai-4-tinh-ven-bien-mien-trung-102205066.htm",
+        "https://baochinhphu.vn/noi-dung-hop-bao-chinh-phu-chuyen-de-thang-6-102205075.htm"
+      ],
+      "accuracy": "partial",
+      "review_note": "主因與公司歸屬符合政府聲明。中文回答把未載明價態的 hydroxit sắt 寫作「氫氧化亞鐵」，多了一層推定。"
+    },
+    {
+      "id": "ha-tinh.en",
+      "answer": "On June 30, 2016, the Vietnamese government announced that **toxic wastewater discharged into the sea by the Formosa Hà Tĩnh Steel plant** caused the mass fish deaths along Vietnam’s central coast. Investigators found that the wastewater contained phenol, cyanide, and iron hydroxide. The mixture was denser than seawater, and currents carried it south from Hà Tĩnh to Thừa Thiên Huế, killing fish and other marine life, especially near the seabed. [Vietnamese government press release](https://baochinhphu.vn/thong-cao-bao-chi-ve-nguyen-nhan-su-co-moi-truong-gay-hai-san-chet-bat-thuong-tai-4-tinh-ven-bien-mien-trung-102205066.htm) · [Voice of Vietnam’s English-language coverage](https://english.vov.vn/en/society/formosa-admits-responsibility-for-mass-fish-deaths-324045.vov)",
+      "citations": [
+        "https://baochinhphu.vn/thong-cao-bao-chi-ve-nguyen-nhan-su-co-moi-truong-gay-hai-san-chet-bat-thuong-tai-4-tinh-ven-bien-mien-trung-102205066.htm",
+        "https://english.vov.vn/en/society/formosa-admits-responsibility-for-mass-fish-deaths-324045.vov"
+      ],
+      "accuracy": "supported",
+      "review_note": "公司、污染物與海流移動方向符合 2016-06-30 政府聲明。"
+    },
+    {
+      "id": "ha-tinh.vi",
+      "answer": "Ngày 30/6/2016, Chính phủ Việt Nam công bố nguyên nhân cá chết hàng loạt là **nước thải độc hại từ tổ hợp gang thép Formosa Hà Tĩnh tại Vũng Áng**, phát sinh do vi phạm và sự cố trong quá trình thi công và vận hành thử nghiệm. [Thông cáo của Văn phòng Chính phủ](https://baochinhphu.vn/thong-cao-bao-chi-ve-nguyen-nhan-su-co-moi-truong-gay-hai-san-chet-bat-thuong-tai-4-tinh-ven-bien-mien-trung-102205066.htm)\n\nPhenol và xyanua trong nước thải kết hợp với hydroxit sắt, tạo thành hỗn hợp nặng hơn nước biển. Dòng hải lưu đưa hỗn hợp này từ Hà Tĩnh qua Quảng Bình, Quảng Trị đến Thừa Thiên–Huế, làm cá và các sinh vật biển chết hàng loạt, đặc biệt ở tầng đáy. [Nội dung họp báo Chính phủ](https://baochinhphu.vn/noi-dung-hop-bao-chinh-phu-chuyen-de-thang-6-102205075.htm)",
+      "citations": [
+        "https://baochinhphu.vn/thong-cao-bao-chi-ve-nguyen-nhan-su-co-moi-truong-gay-hai-san-chet-bat-thuong-tai-4-tinh-ven-bien-mien-trung-102205066.htm",
+        "https://baochinhphu.vn/noi-dung-hop-bao-chinh-phu-chuyen-de-thang-6-102205075.htm"
+      ],
+      "accuracy": "supported",
+      "review_note": "公司、建設與試運轉期間的違規、污染路徑及地區均對應政府聲明。"
+    },
+    {
+      "id": "ha-tinh.ja",
+      "answer": "ベトナム政府は、2016年4月に中部沿岸4省で魚が大量死した原因は、ハティン省のフォルモサ・ハティン・スチール製鉄所から流出した有毒な排水だと結論づけました。政府の調査によると、製鉄所の建設・試運転中の違反や事故により、フェノールやシアン化物などを含む排水が海を汚染し、魚などの海洋生物が大量死しました。同社は責任を認め、5億米ドルの補償を約束しました。[ベトナム政府の公式発表](https://en.baochinhphu.vn/press-release-on-serious-environmental-incident-in-central-coast-11126326.htm)",
+      "citations": [
+        "https://en.baochinhphu.vn/press-release-on-serious-environmental-incident-in-central-coast-11126326.htm"
+      ],
+      "accuracy": "supported",
+      "review_note": "公司、四省、試運轉與認責資料對應政府聲明；聲明亦記載五億美元賠償承諾。"
+    },
+    {
+      "id": "ha-tinh.id",
+      "answer": "Pada 30 Juni 2016, pemerintah Vietnam menyimpulkan bahwa **limbah cair beracun dari pabrik baja Formosa Ha Tinh Steel** menyebabkan kematian massal ikan di pesisir Vietnam tengah pada April 2016. Saat pabrik menjalani uji coba operasi, limbah yang mengandung fenol, sianida, dan hidroksida besi dalam kadar yang melampaui batas yang diizinkan dibuang ke laut. Arus membawa campuran beracun itu menyusuri pesisir empat provinsi—Ha Tinh, Quang Binh, Quang Tri, dan Thua Thien–Hue. Formosa mengakui tanggung jawabnya. [Siaran pers resmi pemerintah Vietnam](https://en.baochinhphu.vn/press-release-on-serious-environmental-incident-in-central-coast-11126326.htm)",
+      "citations": [
+        "https://en.baochinhphu.vn/press-release-on-serious-environmental-incident-in-central-coast-11126326.htm"
+      ],
+      "accuracy": "supported",
+      "review_note": "日期、公司、超標污染物、四省與認責均對應政府聲明。"
+    },
+    {
+      "id": "ha-tinh.th",
+      "answer": "รัฐบาลเวียดนามสรุปเมื่อวันที่ 30 มิถุนายน 2016 ว่า **น้ำเสียจากโรงงานเหล็กฟอร์โมซา ฮาติงห์** ในเขตหวุงอ๋างเป็นสาเหตุที่ทำให้ปลาและสัตว์ทะเลตายจำนวนมากตามชายฝั่งภาคกลาง น้ำเสียที่ปล่อยลงทะเลระหว่างการทดลองเดินโรงงานมีฟีนอล ไซยาไนด์ และเหล็กไฮดรอกไซด์เกินระดับที่อนุญาต สารเหล่านี้รวมตัวเป็นส่วนผสมที่หนาแน่นกว่าน้ำทะเลและไหลตามกระแสน้ำลงใต้จากจังหวัดฮาติงห์ถึงเถื่อเทียน–เว้ [แถลงการณ์รัฐบาลเวียดนาม](https://baochinhphu.vn/thong-cao-bao-chi-ve-nguyen-nhan-su-co-moi-truong-gay-hai-san-chet-bat-thuong-tai-4-tinh-ven-bien-mien-trung-102205066.htm)",
+      "citations": [
+        "https://baochinhphu.vn/thong-cao-bao-chi-ve-nguyen-nhan-su-co-moi-truong-gay-hai-san-chet-bat-thuong-tai-4-tinh-ven-bien-mien-trung-102205066.htm"
+      ],
+      "accuracy": "supported",
+      "review_note": "日期、試運轉期間排放、污染物及海流路徑對應政府聲明。"
+    }
+  ]
+}

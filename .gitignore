@@ -38,3 +38,6 @@ yarn-error.log*
 /data/company-mapping.seed.json
 __pycache__/
 /data/.echo-audit-cache.json
+
+# Generated from public/locales for browser hydration.
+/public/locale-runtime/

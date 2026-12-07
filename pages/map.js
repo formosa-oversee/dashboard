@@ -7,7 +7,7 @@ import { useEdition } from '../lib/edition';
 import { recordOrigin, withOrigin } from '../lib/record-navigation';
 import PlaceSearch, { updatePlaceQuery } from '../components/PlaceSearch';
 import styles from '../styles/Atlas.module.css';
-import Head from 'next/head';
+import SearchMetadata from '../components/SearchMetadata';
 import { Box, Text, VStack, Center, Spinner, Tabs, TabList, TabPanels, TabPanel } from '@chakra-ui/react';
 import Layout from '../components/Layout';
 import FilterSelect from '../components/FilterSelect';
@@ -302,13 +302,7 @@ export default function MapPage({ facilities, unmappedFacilities, summary, event
 
   return (
     <Layout>
-      <Head>
-        <title>污染地圖 - Formosa Oversee</title>
-        <meta
-          name="description"
-          content="以地圖呈現台灣上市公司在美國廠區的 EPA 環境違規分布，以及在各國的污染事件"
-        />
-      </Head>
+      <SearchMetadata path="/map" />
 
       <div className={styles.page}>
         <header className={styles.top}>

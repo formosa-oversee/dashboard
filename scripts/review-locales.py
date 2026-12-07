@@ -26,18 +26,16 @@ class PageText(HTMLParser):
             self.strings.add(value)
 
     def handle_starttag(self, tag, attrs):
-        if tag in ("style", "script", "noscript"):
+        if tag in ("style", "script", "noscript", "title"):
             self.ignored += 1
         if not self.ignored:
             metadata = dict(attrs)
-            if tag == "meta" and metadata.get("name") == "description" and metadata.get("content"):
-                self.add(metadata["content"])
             for name, value in attrs:
                 if value and name in ATTRIBUTES:
                     self.add(value)
 
     def handle_endtag(self, tag):
-        if tag in ("style", "script", "noscript"):
+        if tag in ("style", "script", "noscript", "title"):
             self.ignored -= 1
 
     def handle_data(self, value):
@@ -56,6 +54,9 @@ AGENCY_FIELDS = {"violationType", "violationTypeDesc", "description", "comment",
 ID_FIELDS = {"violationId", "violationCode", "standardUnit", "parameterCode", "facilityId"}
 chinese_titles = json.loads((Path(__file__).resolve().parents[1] / "lib/zh-source-text.json").read_text())
 for page in sorted(EXPORT.rglob("*.html")):
+    # Chinese source text is the dictionary key. Foreign HTML has its own export audit.
+    if page.relative_to(EXPORT).parts[0] in LOCALES or page.stem in LOCALES:
+        continue
     document = PageText()
     html = page.read_text()
     document.feed(html)
@@ -109,8 +110,18 @@ if ghg_count != annual["ghgReports"]:
 for term in chemical_names:
     if not chinese_titles.get(term):
         errors.append(f"zh-Hant missing a TRI chemical: {term}")
+companies = json.loads((data_dir / "epa-data.json").read_text())
+facility_names = {facility["name"] for company in companies for facility in company["facilities"]}
 for lang in LOCALES:
     messages = json.loads((EXPORT / "locales" / (lang + ".json")).read_text())
+    # A stock code must retain its registered issuer and a facility its EPA identity.
+    for company in companies:
+        legal_name = company.get("englishName")
+        if legal_name and messages.get(company["name"], company["name"]) != legal_name:
+            errors.append(f'{lang} company {company["companyCode"]} does not match its registered name: {legal_name}')
+    for name in facility_names:
+        if messages.get(name, name) != name:
+            errors.append(f"{lang} changed an EPA facility name: {name}")
     for text, path in seen.items():
         if not messages.get(text):
             errors.append(f"{lang} {path} {text[:130]}")

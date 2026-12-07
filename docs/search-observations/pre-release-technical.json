@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "observed_at": "2026-12-07T04:09:13.646673+00:00",
+  "origin": "https://formosaoversee.com",
+  "revision": "d263806",
+  "technical": {
+    "sample": "formosa-ha-tinh-2016-marine-pollution",
+    "sitemap": {
+      "status": "error",
+      "error": "HTTP Error 404: Not Found"
+    },
+    "pages": [
+      {
+        "language": "zh-Hant",
+        "url": "https://formosaoversee.com/events/formosa-ha-tinh-2016-marine-pollution",
+        "status": "measured",
+        "checks": {
+          "language": true,
+          "event_title": true,
+          "canonical": false,
+          "all_alternates": false,
+          "primary_source_link": true,
+          "in_sitemap": false
+        },
+        "passed": false
+      },
+      {
+        "language": "en",
+        "url": "https://formosaoversee.com/en/events/formosa-ha-tinh-2016-marine-pollution",
+        "status": "error",
+        "error": "HTTP Error 404: Not Found",
+        "passed": false
+      },
+      {
+        "language": "vi",
+        "url": "https://formosaoversee.com/vi/events/formosa-ha-tinh-2016-marine-pollution",
+        "status": "error",
+        "error": "HTTP Error 404: Not Found",
+        "passed": false
+      },
+      {
+        "language": "ja",
+        "url": "https://formosaoversee.com/ja/events/formosa-ha-tinh-2016-marine-pollution",
+        "status": "error",
+        "error": "HTTP Error 404: Not Found",
+        "passed": false
+      },
+      {
+        "language": "id",
+        "url": "https://formosaoversee.com/id/events/formosa-ha-tinh-2016-marine-pollution",
+        "status": "error",
+        "error": "HTTP Error 404: Not Found",
+        "passed": false
+      },
+      {
+        "language": "th",
+        "url": "https://formosaoversee.com/th/events/formosa-ha-tinh-2016-marine-pollution",
+        "status": "error",
+        "error": "HTTP Error 404: Not Found",
+        "passed": false
+      }
+    ],
+    "passing_pages": 0,
+    "sample_size": 6
+  },
+  "search_console": {
+    "status": "unconfigured"
+  },
+  "ai": {
+    "status": "unmeasured",
+    "questions": {
+      "zh-Hant": "越南政府對 2016 年越南中部沿海魚群大量死亡的原因做了什麼認定？",
+      "en": "What did the Vietnamese government determine caused the mass fish deaths on Vietnam’s central coast in 2016?",
+      "vi": "Chính phủ Việt Nam xác định nguyên nhân nào gây ra hiện tượng cá chết hàng loạt ở ven biển miền Trung năm 2016?",
+      "ja": "2016年にベトナム中部沿岸で魚が大量死した原因について、ベトナム政府はどのような結論を出しましたか。",
+      "id": "Apa kesimpulan pemerintah Vietnam tentang penyebab kematian massal ikan di pesisir Vietnam tengah pada tahun 2016?",
+      "th": "รัฐบาลเวียดนามสรุปว่าสาเหตุของการตายเป็นจำนวนมากของปลาแถบชายฝั่งภาคกลางของเวียดนามในปี 2016 คืออะไร"
+    }
+  }
+}

@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import Head from 'next/head';
+import SearchMetadata from '../../../../components/SearchMetadata';
 import AnnualEmissions from '../../../../components/AnnualEmissions';
 import { getAnnualEmissions, annualSources } from '../../../../lib/annual-emissions-server';
 import { packEpaRecords, unpackEpaRecords, companyWebsite } from '../../../../lib/record-data';
@@ -80,7 +80,7 @@ export default function FacilityDetail({ company, facility, epa, annual, sources
   sections.push(location);
   const names = {'annual-emissions':'逐年排放申報','facility-profile':'廠區與母公司','facility-records':'EPA 紀錄','monitoring':'環境監控','location':'地理位置'};
   return <Layout>
-    <Head><title>{facility.name}｜{company.name}｜Formosa Oversee</title></Head>
+    <SearchMetadata path={companyPath + '/facilities/' + facility.facilityId} company={company} facility={facility} />
     <article className={styles.page}>
       <header className={styles.mast}><div className={styles.mastInner}>
         <Link className={styles.back} href={back.href}>← {back.label}</Link>

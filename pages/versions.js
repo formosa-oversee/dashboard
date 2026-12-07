@@ -1,4 +1,4 @@
-import Head from 'next/head';
+import SearchMetadata from '../components/SearchMetadata';
 import Link from 'next/link';
 import { FiArrowRight } from 'react-icons/fi';
 import Layout from '../components/Layout';
@@ -15,7 +15,7 @@ export function getStaticProps() {
 
 export default function Versions({ event, company }) {
   return <Layout>
-    <Head><title>比較閱讀版本｜Formosa Oversee</title><meta name="robots" content="noindex" /></Head>
+    <SearchMetadata path="/versions" />
     <div className={styles.wrap}>
       <header><h1>比較閱讀版本</h1><p>從同一筆越南河靜紀錄開始。兩版共用首頁、資料和出處，差別在第一步先看到什麼。</p></header>
       <div className={styles.options}>

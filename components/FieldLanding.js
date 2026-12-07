@@ -1,4 +1,5 @@
 import Head from 'next/head';
+import SearchMetadata from './SearchMetadata';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { FiArrowRight, FiPause, FiPlay, FiSearch } from 'react-icons/fi';
@@ -6,13 +7,12 @@ import styles from '../styles/FieldLanding.module.css';
 
 import { scenes } from './report/field-scenes';
 import Wordmark from './Wordmark';
-import {currentLocale} from '../lib/language';
 import LanguageMenu from './LanguageMenu';
 import { withOrigin } from '../lib/record-navigation';
 
 export default function FieldLanding({
   initiallyPaused = false,
-  title = '當台灣企業到海外設廠，當地發生了什麼？｜Formosa Oversee',
+  pagePath = '/',
 }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(initiallyPaused);
@@ -48,8 +48,8 @@ export default function FieldLanding({
 
   const current = scenes[active];
   return <main lang="zh-Hant-TW" className={styles.page} data-still={still}>
+    <SearchMetadata path={pagePath} photo={scenes[0]} />
     <Head>
-      <title>{title}</title>
       <link rel="preload" as="font" type="font/woff2" href="/fonts/genryu/lead.woff2" crossOrigin="anonymous" />
       <link rel="preload" as="image" href={scenes[0].image} />
     </Head>
@@ -74,7 +74,6 @@ export default function FieldLanding({
       <form action="/search" role="search" className={styles.search} onFocus={() => setSearchFocus(true)}
         onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setSearchFocus(false); }}>
         <FiSearch aria-hidden="true" />
-        {currentLocale()!=='zh-Hant' && <input type="hidden" name="lang" value={currentLocale()}/> }
         <input name="q" type="search" required aria-label="搜尋環境事件、公司或地點" placeholder="搜尋環境事件、公司或地點" />
         <button type="submit" aria-label="搜尋"><FiArrowRight /></button>
       </form>

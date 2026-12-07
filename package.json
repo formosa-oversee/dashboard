@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "export": "next export",
+    "build:search-index": "python3 scripts/build-search-index.py",
     "review:ui": "python3 scripts/review-ui-export.py",
     "review:locales": "python3 scripts/review-locales.py",
     "deploy": "npm run build && touch out/.nojekyll && git add out/ && git commit -m \"Deploy to gh-pages\" && git subtree push --prefix out origin gh-pages",
@@ -27,7 +28,7 @@
     "supplement": "python3 scripts/build-echo-supplement.py",
     "programs": "python3 scripts/build-echo-programs.py",
     "water": "python3 scripts/build-water-violations.py",
-    "postbuild": "npm run review:ui && npm run review:locales"
+    "postbuild": "npm run build:search-index && npm run review:ui && npm run review:locales"
   },
   "keywords": [],
   "author": "",

@@ -1,5 +1,5 @@
 import { containsTerm } from '../../lib/place-records';
-import Head from 'next/head';
+import SearchMetadata from '../../components/SearchMetadata';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FiArrowRight } from 'react-icons/fi';
@@ -25,7 +25,7 @@ export default function PlaceIndex({ countries }) {
       companies:[...codes].map(code => c.names[code]) }];
   }).sort((a,b) => companiesFirst ? b.companies.length - a.companies.length : b.events - a.events);
   return <Layout>
-    <Head><title>地點索引｜Formosa Oversee</title></Head>
+    <SearchMetadata path="/places" />
     <div className={styles.page}>
       <header className={styles.header}>
         <div><h1>地點索引</h1><p>{companiesFirst ? '依國家或地區，查閱台灣企業與當地紀錄。' : '選一個地方，閱讀當地的環境事件與調查紀錄。'}</p></div>

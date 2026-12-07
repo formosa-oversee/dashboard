@@ -1,0 +1,95 @@
+name: Search discovery observations
+
+on:
+  schedule:
+    - cron: '23 2 * * 1'
+  workflow_dispatch:
+    inputs:
+      observation_file:
+        description: 'Optional reviewed answer file under docs/search-observations/'
+        type: string
+        required: false
+      run_ai:
+        description: 'Run six billable OpenAI web-search prompts instead of importing answers'
+        type: boolean
+        default: false
+
+concurrency:
+  group: search-observations-main
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+
+jobs:
+  observe:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check citation evidence handling
+        run: python3 scripts/test_codex_observation.py
+
+      - name: Find previous observation
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          previous=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" \
+            -f name=search-observation -f per_page=30 \
+            --jq ".artifacts | map(select(.expired == false and .workflow_run.head_branch == \"main\" and .workflow_run.id < $GITHUB_RUN_ID)) | first | .workflow_run.id // empty")
+          if [[ -n "$previous" ]]; then
+            gh run download "$previous" -n search-observation -D "$RUNNER_TEMP/previous-search"
+          fi
+
+      - name: Get read-only Search Console token
+        if: vars.GSC_IDENTITY_PROVIDER != '' && vars.GSC_SERVICE_ACCOUNT != ''
+        id: gsc
+        continue-on-error: true
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        with:
+          workload_identity_provider: ${{ vars.GSC_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GSC_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/webmasters.readonly
+          create_credentials_file: false
+
+      - name: Observe public pages and available data
+        env:
+          GSC_AUTH_OUTCOME: ${{ steps.gsc.outcome }}
+          GSC_ACCESS_TOKEN: ${{ steps.gsc.outputs.access_token }}
+          GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
+          OPENAI_API_KEY: ${{ (inputs.run_ai || (github.event_name == 'schedule' && vars.SEO_AI_SCHEDULE_ENABLED == 'true')) && secrets.SEARCH_MONITOR_OPENAI_KEY || '' }}
+          SEO_AI_MODEL: ${{ vars.SEO_AI_MODEL }}
+          OBSERVATION_FILE: ${{ inputs.observation_file }}
+          RUN_AI: ${{ inputs.run_ai || (github.event_name == 'schedule' && vars.SEO_AI_SCHEDULE_ENABLED == 'true') }}
+        run: |
+          previous="$RUNNER_TEMP/previous-search/observation.json"
+          if [[ ! -f "$previous" ]]; then previous=docs/search-observations/pre-release-technical.json; fi
+          args=(--out "$RUNNER_TEMP/search-observation" --previous "$previous")
+          if [[ -n "$OBSERVATION_FILE" ]]; then
+            [[ "$OBSERVATION_FILE" =~ ^docs/search-observations/[a-zA-Z0-9_.-]+\.json$ ]]
+            args+=(--ai-observations "$OBSERVATION_FILE")
+          fi
+          if [[ "$RUN_AI" == "true" ]]; then args+=(--run-ai); fi
+          python3 scripts/track-search.py "${args[@]}"
+
+      - name: Publish measured summary
+        if: always()
+        run: |
+          if [[ -f "$RUNNER_TEMP/search-observation/summary.md" ]]; then
+            cat "$RUNNER_TEMP/search-observation/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Save measurement evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: search-observation
+          path: ${{ runner.temp }}/search-observation/
+          if-no-files-found: warn
+          retention-days: 90

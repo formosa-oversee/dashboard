@@ -1,4 +1,3 @@
-import Head from 'next/head';
 import Link from 'next/link';
 import { useState } from 'react';
 import FieldLanding from '../components/FieldLanding';
@@ -33,10 +32,7 @@ export default function TypeStudy({ samples }) {
       </div>
       <div className={styles.jumps}><a href="#landing">首頁</a><a href="#case">內頁</a></div>
     </nav>
-    <div className={styles.hero} id="landing"><FieldLanding initiallyPaused title="中文字體試排｜Formosa Oversee" /></div>
-    <Head>
-      <meta name="robots" content="noindex" />
-    </Head>
+    <div className={styles.hero} id="landing"><FieldLanding initiallyPaused pagePath="/type-study" /></div>
     <section className={styles.proof} id="case" aria-label="河靜事件字體試排">
       <div>
         <p className={styles.label}>搜尋結果 · 河靜</p>

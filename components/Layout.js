@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import { basePathname } from '../lib/locale-path';
 import { SITE } from '../lib/site';
 import { useEdition } from '../lib/edition';
 import Wordmark from './Wordmark';
@@ -16,7 +17,7 @@ export default function Layout({ children }) {
   const {code,choose}=useContext(LanguageContext);
   const router = useRouter();
   const edition = useEdition();
-  const pathname = router.pathname;
+  const pathname = basePathname(router.pathname);
   return <div className={css.site} lang="zh-Hant-TW" data-edition={edition}>
     <a className={css.skip} href="#page-content">跳至內容</a>
     <header className={css.header}>

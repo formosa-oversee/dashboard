@@ -1,4 +1,5 @@
 import Head from 'next/head';
+import SearchMetadata from '../components/SearchMetadata';
 import Link from 'next/link';
 import styles from '../components/report/Publication.module.css';
 import controls from '../styles/Controls.module.css';
@@ -21,8 +22,8 @@ const TRAILING_SLASH_REDIRECT = `(function () {
 export default function NotFound() {
   return (
     <Layout>
+      <SearchMetadata path="/404" />
       <Head>
-        <title>找不到頁面｜Formosa Oversee</title>
         <script dangerouslySetInnerHTML={{ __html: TRAILING_SLASH_REDIRECT }} />
       </Head>
       <div className={styles.infoPage}><section className={styles.missing}>

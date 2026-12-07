@@ -1,4 +1,4 @@
-import Head from 'next/head';
+import SearchMetadata from '../components/SearchMetadata';
 import styles from '../components/report/Publication.module.css';
 import enforcement from '../data/enforcement.json';
 import {
@@ -54,10 +54,7 @@ const TEAM = [
 export default function About({ stats, snapshotDate }) {
   return (
     <Layout>
-      <Head>
-        <title>關於我們 - Formosa Oversee</title>
-        <meta name="description" content={`${SITE.name}｜${SITE.tagline}：追蹤台灣上市公司在海外工廠的環境違規與污染事件。`} />
-      </Head>
+      <SearchMetadata path="/about" />
 
       <div className={styles.infoPage}><div className={styles.aboutWrap}>
         <header className={styles.aboutHead}>

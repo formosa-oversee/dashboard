@@ -1,4 +1,4 @@
-import Head from 'next/head';
+import SearchMetadata from '../components/SearchMetadata';
 import Link from 'next/link';
 import Layout from '../components/Layout';
 import aosta from '../data/aosta-ets.json';
@@ -13,7 +13,7 @@ export function getStaticProps() {
 export default function Emissions({ sites, sources }) {
   const format = new Intl.NumberFormat(currentLocale());
   const groups = [...new Set(sites.map(site => site.companyCode))];
-  return <Layout><Head><title>廠區排放申報｜Formosa Oversee</title></Head>
+  return <Layout><SearchMetadata path="/emissions" />
     <article className={styles.directory}><h1>廠區排放申報</h1>
       <p>依廠區與年度查閱美國 EPA 的化學物質、溫室氣體申報，以及歐盟排放交易登錄系統的查證排放量。</p>
       <nav className={styles.links} aria-label="選擇申報地區"><a href="#us">美國</a><a href="#it-73">義大利</a></nav>

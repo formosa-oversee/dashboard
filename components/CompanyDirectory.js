@@ -1,4 +1,4 @@
-import { currentLocale, translate } from '../lib/language';
+import { localizedHref, translate } from '../lib/language';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -72,7 +72,6 @@ export default function CompanyDirectory({ companies, snapshotDate, compact = fa
 
   function params(q, filter, selectedSort, count) {
     const p = new URLSearchParams();
-    if(currentLocale()!=='zh-Hant') p.set('lang',currentLocale());
     if (q.trim()) p.set('q', q.trim());
     if (filter !== 'all') p.set('source', filter);
     if (selectedSort) p.set('sort', selectedSort);
@@ -81,7 +80,7 @@ export default function CompanyDirectory({ companies, snapshotDate, compact = fa
   }
   function update(q, filter, selectedSort, count = size) {
     setQuery(q); setSource(filter); setSort(selectedSort); setLimit(count);
-    router.replace(router.pathname + params(q, filter, selectedSort, count), undefined, { shallow: true, scroll: false });
+    router.replace(localizedHref('/companies' + params(q, filter, selectedSort, count)), undefined, { shallow: true, scroll: false });
   }
   const term = normalize(query);
   const results = companies.filter(c =>
@@ -97,7 +96,7 @@ export default function CompanyDirectory({ companies, snapshotDate, compact = fa
   const directoryPath = '/companies' + params(query, source, sort, limit);
   function submit(e) {
     e.preventDefault();
-    if (compact) router.push(directoryPath);
+    if (compact) router.push(localizedHref(directoryPath));
     else resultsHeading.current?.focus();
   }
   return <section className={styles.page}>
@@ -126,6 +125,19 @@ export default function CompanyDirectory({ companies, snapshotDate, compact = fa
         {results.length > limit && (compact
           ? <Link className={styles.back} href={directoryPath}>查看全部 {results.length} 家 →</Link>
           : <button type="button" className={styles.back} onClick={() => update(query,source,sort,limit+size)}>再顯示 {Math.min(size, results.length - limit)} 家 ↓</button>)}
+        {!compact && !term && source === 'all' && results.length > limit && (
+          <details className={styles.disclosure}>
+            <summary>依股票代號瀏覽所有企業</summary>
+            <ul className={styles.companyIndex}>
+              {[...results].sort((a, b) => a.companyCode.localeCompare(b.companyCode)).map(company =>
+                <li key={company.id}>
+                  <Link href={'/companies/' + company.id} prefetch={false}>
+                    <span className={styles.code}>{company.companyCode}</span> {company.aliases[0] || company.name}
+                  </Link>
+                </li>)}
+            </ul>
+          </details>
+        )}
       </div>
     </div>
   </section>;

@@ -37,7 +37,7 @@ export const R = {
   alertTint: '#f5e3de',
   bar: '#c2c7c8',
 
-  serif: '"GenRyu Titles", "Songti TC", "PMingLiU", serif',
+  serif: 'var(--font-editorial-title)',
   sans: '"Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif',
 
   measure: '680px',

@@ -2,7 +2,7 @@
 .archive,.mast,.reportEnd { background:#fbfaf6; color:#172f28; }
 .archive { padding-block:clamp(40px,6vw,86px) 84px; }
 .indexHead { display:flex; align-items:baseline; gap:18px; }
-.indexHead h1,.aboutHead h1,.missing h1 { font:600 clamp(35px,4.4vw,63px)/1.18 'GenRyu Titles','Songti TC',serif; letter-spacing:-.025em; }
+.indexHead h1,.aboutHead h1,.missing h1 { font:600 clamp(35px,4.4vw,63px)/1.18 var(--font-editorial-title); letter-spacing:-.025em; }
 .indexHead span,.meta,.byline,.rowMeta,.photo figcaption { font:400 .82rem/1.6 system-ui,sans-serif; color:#54635a; }
 .filters,.links { display:flex; align-items:center; flex-wrap:wrap; gap:4px 24px; }
 .filters { border-bottom:1px solid #bfc8bd; margin:20px 0 clamp(26px,4vw,52px); }
@@ -10,7 +10,7 @@
 .filters a { border-bottom:2px solid transparent; margin-bottom:-1px; }
 .filters a[aria-current] { border-color:#285440; font-weight:650; color:#163d2d; }
 .feature,.spread { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); align-items:center; gap:clamp(24px,5vw,84px); }
-.featureCopy h2,.headline { font:600 clamp(28px,3.15vw,48px)/1.32 'GenRyu Titles','Songti TC',serif; letter-spacing:-.015em; text-wrap:balance; margin:12px 0 14px; }
+.featureCopy h2,.headline { font:600 clamp(28px,3.15vw,48px)/1.32 var(--font-editorial-title); letter-spacing:-.015em; text-wrap:balance; margin:12px 0 14px; }
 .photo,.photo img { width:100%; }
 .photo { margin:0; min-width:0; }
 .photo img { display:block; aspect-ratio:1.6; object-fit:cover; }

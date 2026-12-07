@@ -50,6 +50,7 @@ export default function FieldLanding({
   return <main lang="zh-Hant-TW" className={styles.page} data-still={still}>
     <Head>
       <title>{title}</title>
+      <link rel="preload" as="font" type="font/woff2" href="/fonts/genryu/lead.woff2" crossOrigin="anonymous" />
       <link rel="preload" as="image" href={scenes[0].image} />
     </Head>
     <div className={styles.stage} aria-hidden="true">

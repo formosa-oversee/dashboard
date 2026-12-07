@@ -12,15 +12,22 @@
   font-weight: 600;
   font-display: swap;
 }
+@font-face {
+  font-family: 'GenRyu Title Extra';
+  src: url('/fonts/genryu/titles-extra.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
 /* New event titles can use characters outside the initial title subset. */
 @font-face {
   font-family: 'GenRyu TW';
-  src: local('GenRyuMin2TW-SB'), url('/fonts/genryu/complete.woff2') format('woff2');
+  src: url('/fonts/genryu/complete.woff2') format('woff2');
   font-weight: 600;
   font-display: swap;
 }
 
 :root {
+  --font-editorial-title: 'GenRyu Titles', 'GenRyu Title Extra', 'GenRyu TW', serif;
   --control-paper: #fffefa;
   --control-ink: #204335;
   --control-line: #8d9e91;

@@ -16,7 +16,7 @@ Formosa Oversee 整理台灣上市公司海外據點的環境紀錄：污染事�
 - 罰款紀錄：Violation Tracker（Good Jobs First）。各筆來源與快照日期見紀錄頁。
 - 持股與公司基本資料：公開資訊觀測站（MOPS）
 
-資料在 build 時轉成 `data/epa-data.json`，前端不打 API。管線說明見 [`CLAUDE.md`](CLAUDE.md)。
+資料在 build 時轉成 `data/epa-data.json`，前端不打 API。管線說明見 [`AGENTS.md`](AGENTS.md)。
 
 ## 技術棧
 
